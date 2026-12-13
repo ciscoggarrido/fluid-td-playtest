@@ -1,22 +1,22 @@
 <!doctype html>
-<html data-quarry-demo data-build="dc8df09" lang="en">
+<html data-quarry-demo data-build="1167ebd" lang="en">
   <head>
 <script>
   const params = new URLSearchParams(location.search);
   const options = ['style','layout','pitch','yaw','fov','across','tx','tz','ui','hud','speed','t','jet','grid','reflect','shadows','bloom','backdrop'];
-  if (params.get('map') === 'quarry' || (!params.has('map') && options.some(key => params.has(key)))) {
-    params.set('map', 'quarry');
+  if (params.get('map') === 'caldera' || params.get('map') === 'quarry' || (!params.has('map') && options.some(key => params.has(key)))) {
+    if(!params.has('map'))params.set('map', 'quarry');
     location.replace('./meadow.html?' + params + location.hash);
   }
 </script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fdf9f1">
-    <meta name="description" content="Play the Project Goo demo. Defend Quarry against the goo, power three Gates and escape through the rift.">
-    <title>Project Goo · Quarry Demo</title>
-    <script type="module" crossorigin src="./assets/play-DFrEtwbT.js"></script>
+    <meta name="description" content="Play the Project Goo demo. Defend Quarry or Caldera Reach against the goo, charge the Gates and escape through the rift.">
+    <title>Project Goo · Demo</title>
+    <script type="module" crossorigin src="./assets/play-CwIeN4kf.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="stylesheet" crossorigin href="./assets/play-CM4ImxV2.css">
+    <link rel="stylesheet" crossorigin href="./assets/play-Tep77ZYS.css">
   </head>
   <body>
     <main>
@@ -26,7 +26,22 @@
           <canvas width="400" height="360"></canvas>
         </div>
         <h1>Project Goo <span>Demo</span></h1>
-        <a id="play" href="./meadow.html?map=quarry">Play Quarry</a>
+        <div class="maps" role="radiogroup" aria-label="Choose a map">
+          <button type="button" role="radio" data-map="quarry" aria-checked="true"
+                  data-brief="Charge all three Gates to open the rift.">
+            <span class="vista"><img alt=""></span>
+            <strong>Quarry</strong>
+            <span class="map-facts">3 Gates · 2 Meteors</span>
+          </button>
+          <button type="button" role="radio" data-map="caldera" aria-checked="false" tabindex="-1"
+                  data-brief="Kilnbacks join regular waves 7 and 10.">
+            <span class="vista"><img alt=""></span>
+            <strong>Caldera Reach</strong>
+            <span class="map-facts">4 Gates · 5 Meteors</span>
+          </button>
+        </div>
+        <p id="map-brief" aria-live="polite">Charge all three Gates to open the rift.</p>
+        <a id="play" aria-describedby="map-brief" href="./meadow.html?map=quarry">Play Quarry</a>
         <button id="news" type="button" aria-haspopup="dialog" aria-controls="updates">Updates</button>
       </div>
     </main>
@@ -52,6 +67,6 @@
           <div class="notes"><p></p><ul></ul></div>
         </details>
       </li>
-    </template>
+    </template>
   </body>
 </html>
