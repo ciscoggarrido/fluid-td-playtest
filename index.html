@@ -1,1 +1,67 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0;url=./meadow.html?map=quarry"><title>Fluid TD Playtest</title><body><p><a href="./meadow.html?map=quarry">Play Fluid TD: Quarry</a></p></body></html>
+<!doctype html>
+<html data-quarry-demo data-build="566ecef" lang="en">
+  <head>
+<script>
+  const params = new URLSearchParams(location.search);
+  const options = ['style','layout','pitch','yaw','fov','across','tx','tz','ui','hud','speed','t','jet','grid','reflect','shadows','bloom','backdrop'];
+  if (params.get('map') === 'quarry' || (!params.has('map') && options.some(key => params.has(key)))) {
+    params.set('map', 'quarry');
+    location.replace('./meadow.html?' + params + location.hash);
+  }
+</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#064987">
+    <meta name="description" content="Play the Fluid TD demo. Defend Quarry against the goo, power three Gates and escape through the rift.">
+    <title>Fluid TD · Quarry Demo</title>
+    <script type="module" crossorigin src="./assets/play-RqPWXFom.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="stylesheet" crossorigin href="./assets/play-CgyBfPi2.css">
+  </head>
+  <body>
+    <main>
+      <div class="cove" aria-hidden="true">
+        <img src="./assets/quarry-cove-hQeM7ifp.webp" alt="" width="1672" height="941" fetchpriority="high">
+        <canvas width="1672" height="941"></canvas>
+      </div>
+      <div class="controls">
+        <h1>
+          <svg role="img" aria-label="Fluid TD" viewBox="0 0 310 61" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 53V9h31M9 30h24M58 8v45m21-26v13a13 13 0 0 0 26 0V27m21 0v26"/>
+            <circle cx="126" cy="8" r="7" stroke="none" fill="currentColor"/>
+            <path d="M174 8v30a15 15 0 1 1-15-15c8 0 15 7 15 15M204 9h43m-21 0v44m40 0V9h14a22 22 0 1 1 0 44Z"/>
+          </svg>
+          <span>Demo</span>
+        </h1>
+        <button id="news" type="button" aria-haspopup="dialog" aria-controls="updates">Updates</button>
+        <a id="play" href="./meadow.html?map=quarry">
+          <svg aria-hidden="true" viewBox="0 0 20 24" fill="currentColor"><path d="M1 4Q1 0 5 2L18 10Q21 12 18 14L5 22Q1 24 1 20Z"/></svg>
+          Play Quarry
+        </a>
+      </div>
+    </main>
+    <dialog id="updates" aria-labelledby="updates-title">
+      <header>
+        <h2 id="updates-title">Updates</h2>
+        <form method="dialog">
+          <button type="submit" aria-label="Close updates" autofocus>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+          </button>
+        </form>
+      </header>
+      <ol aria-labelledby="updates-title"></ol>
+    </dialog>
+    <template id="release">
+      <li>
+        <details>
+          <summary>
+            <span class="headline"></span>
+            <span class="meta"><time></time> <span class="build"></span></span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="notes"><p></p><ul></ul></div>
+        </details>
+      </li>
+    </template>
+  </body>
+</html>
