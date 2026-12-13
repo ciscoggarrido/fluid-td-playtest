@@ -1,4 +1,4 @@
-import{$ as e,A as t,At as n,B as r,Bt as i,E as a,Et as o,F as s,H as c,Ht as l,I as u,It as d,J as f,L as p,Lt as m,M as h,O as g,Ot as _,P as v,Q as y,R as b,Rt as x,S,Tt as C,U as w,Ut as T,Vt as E,Wt as D,Y as O,Z as k,bt as A,ct as j,dt as M,et as N,g as P,ht as F,i as I,it as ee,k as te,kt as ne,l as re,p as ie,rt as L,s as ae,u as R,ut as oe,w as se,x as ce,xt as le,yt as ue,z as de,zt as fe}from"./three.module-BKGZN9D_.js";import{t as pe}from"./RoundedBoxGeometry-BT9iqql2.js";import{_ as me,a as he,c as ge,f as _e,j as ve,k as ye,o as be,p as xe,u as Se,w as Ce,x as we,y as Te}from"./lake-site-Db-crHmm.js";import{C as Ee,F as De,_ as Oe,c as ke,g as Ae,r as je,u as Me,v as Ne,w as Pe,x as Fe,y as Ie}from"./sky-D-gbpiZ4.js";import{f as Le}from"./playtest-BVabmKje.js";var Re={queued:new P(`#ffc367`),building:new P(`#71f6e1`),powered:new P(`#5ed3b3`),offline:new P(`#abc5e2`),damage:new P(`#ff866a`)},ze=new P(`#fff4bf`);function Be(e){e.onBeforeCompile=e=>{e.vertexShader=`varying vec3 iris;
+import{$ as e,A as t,At as n,B as r,Bt as i,E as a,Et as o,F as s,H as c,Ht as l,I as u,It as d,J as f,L as p,Lt as m,M as h,O as g,Ot as _,P as v,Q as y,R as b,Rt as x,S,Tt as C,U as w,Ut as T,Vt as E,Wt as D,Y as O,Z as k,bt as A,ct as j,dt as M,et as N,g as P,ht as F,i as I,it as ee,k as te,kt as ne,l as re,p as ie,rt as L,s as ae,u as R,ut as oe,w as se,x as ce,xt as le,yt as ue,z as de,zt as fe}from"./three.module-BKGZN9D_.js";import{t as pe}from"./RoundedBoxGeometry-BT9iqql2.js";import{_ as me,a as he,c as ge,f as _e,j as ve,k as ye,o as be,p as xe,u as Se,w as Ce,x as we,y as Te}from"./lake-site-Daz_93hE.js";import{C as Ee,F as De,_ as Oe,c as ke,g as Ae,r as je,u as Me,v as Ne,w as Pe,x as Fe,y as Ie}from"./sky-DGGCdF8X.js";import{f as Le}from"./playtest-D6St9ay4.js";var Re={queued:new P(`#ffc367`),building:new P(`#71f6e1`),powered:new P(`#5ed3b3`),offline:new P(`#abc5e2`),damage:new P(`#ff866a`)},ze=new P(`#fff4bf`);function Be(e){e.onBeforeCompile=e=>{e.vertexShader=`varying vec3 iris;
 `+e.vertexShader.replace(`#include <begin_vertex>`,`#include <begin_vertex>
  iris=position/vec3(.8,.52,.8);`),e.fragmentShader=`varying vec3 iris;
 `+e.fragmentShader.replace(`#include <opaque_fragment>`,`
@@ -9,7 +9,7 @@ import{$ as e,A as t,At as n,B as r,Bt as i,E as a,Et as o,F as s,H as c,Ht as l
           (vec3(1.70, .83, .20) + vec3(.87, 1.49, .20)*centre + vec3(.8, 1.5, 2.)*(line+.95*bar));
         #include <opaque_fragment>
       `)}}var Ve=new M(1,1),He=`
-  uniform float lift;
+  uniform float lift, glyph;
   varying vec2 mark;
   void main(){
     vec4 origin=modelViewMatrix[3];
@@ -18,7 +18,10 @@ import{$ as e,A as t,At as n,B as r,Bt as i,E as a,Et as o,F as s,H as c,Ht as l
     float scale=clamp(1.23,.024*viewHeight,.072*viewHeight);
     mark=vec2(uv.x-.5,uv.y*1.37-.87);
     top.x=origin.x*top.z/min(origin.z,-.01);
-    top.xy+=scale*vec2(mark.x,mark.y+.71);
+    if(glyph>3.5){
+      scale=clamp(1.82,.039*viewHeight,.095*viewHeight);
+      top.xy+=scale*vec2(mark.x,mark.y+.27);
+    }else top.xy+=scale*vec2(mark.x,mark.y+.71);
     gl_Position=projectionMatrix*top;
   }
 `,Ue=`
@@ -36,6 +39,30 @@ import{$ as e,A as t,At as n,B as r,Bt as i,E as a,Et as o,F as s,H as c,Ht as l
     float r=length(p);
     float px=clamp(fwidth(p.x),.004,.105);
     float aa=.63*px;
+    if(glyph>3.5){
+      // A damaged defense has a gauge, not a second disc competing with
+      // its firing animation. Preserve a small pause mark for a broken link.
+      float halfWidth=glyph>4.5?.377:.467;
+      vec2 q=vec2(p.x+.467-halfWidth,p.y);
+      float capsule=length(vec2(max(0.,abs(q.x)-halfWidth+.08),q.y));
+      float ink=soft(capsule-.091,aa);
+      float level=clamp(delivered,0.,1.);
+      float fill=soft(capsule-.057,aa)*soft(q.x-(2.*level-1.)*(halfWidth-.027),aa);
+      float tick=soft(abs(fract(2.*q.x/(halfWidth-.027)+.5)-.5)-.056,aa);
+      vec3 life=mix(vec3(1.8,.081,.035),vec3(1.65,.71,.041),smoothstep(.21,.56,level));
+      life=mix(life,vec3(.11,1.34,.57),smoothstep(.58,.8,level));
+      vec3 color=mix(vec3(.012,.009,.031),life*(1.+p.y*4.-.34*tick+.56*hit),fill);
+      color+=vec3(.6,.22,.11)*hit;
+      if(glyph>4.5){
+        float pause=stroke(vec2(abs(p.x-.383),p.y),vec2(.042,-.047),vec2(.042,.047),.023,aa);
+        ink=max(ink,soft(length(p-vec2(.383,0.))-.101,aa));
+        color=mix(color,vec3(1.9,.75,.19),pause);
+      }
+      gl_FragColor=vec4(color,ink);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      return;
+    }
     float wide=smoothstep(.03,.085,px);
     float arc=fract(atan(p.x,p.y+.00001)/6.2831853+1.);
     float line=.031+.022*wide;
