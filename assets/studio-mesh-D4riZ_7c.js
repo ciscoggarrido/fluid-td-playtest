@@ -116,7 +116,7 @@ import{$ as e,A as t,At as n,B as r,Bt as i,E as a,Et as o,F as s,H as c,Ht as l
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }
-`;function Ke(t){let n={hue:{value:Be.queued},lift:{value:0},glyph:{value:0},delivered:{value:0},inbound:{value:0},hit:{value:0},clock:{value:0}},r=new e(Ue,new C({transparent:!0,depthWrite:!1,uniforms:n,vertexShader:We,fragmentShader:Ge}));return r.visible=!1,r.frustumCulled=!1,r.renderOrder=3,{badge:r,meter:n,height:t===`heliport`?2.98:t===`turret`?1.24:t===`water`?1.86:t===`mortar`?2.18:t===`pole`?3.38:2.08}}var qe={place:Be.queued,ready:Be.building,damage:Be.damage,offline:Be.offline,loss:Be.damage},Je=new le(.68,1.14,40);function Ye(t){let n=new C({uniforms:{tint:{value:qe[t]},fade:{value:0}},transparent:!0,depthWrite:!1,vertexShader:`
+`;function Ke(t){let n={hue:{value:Be.queued},lift:{value:0},glyph:{value:0},delivered:{value:0},inbound:{value:0},hit:{value:0},clock:{value:0}},r=new e(Ue,new C({transparent:!0,depthWrite:!1,uniforms:n,vertexShader:We,fragmentShader:Ge}));return r.visible=!1,r.frustumCulled=!1,r.renderOrder=3,{badge:r,meter:n,height:t===`heliport`?2.98:t===`turret`?1.24:t===`water`?1.86:t===`mortar`?3.28:t===`pole`?3.38:2.08}}var qe={place:Be.queued,ready:Be.building,damage:Be.damage,offline:Be.offline,loss:Be.damage},Je=new le(.68,1.14,40);function Ye(t){let n=new C({uniforms:{tint:{value:qe[t]},fade:{value:0}},transparent:!0,depthWrite:!1,vertexShader:`
       varying vec2 pos;
       void main(){pos=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
     `,fragmentShader:`
