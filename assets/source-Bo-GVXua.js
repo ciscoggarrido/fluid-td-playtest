@@ -1,0 +1,1 @@
+var e=.5,t=1,n=e;function r(r){t=r?1.4:1,n=e*t}var i,a=!1;function o(e,t,n=!1){if(a||i)throw Error(`Quarry has already selected a level.`);r(!!e.sculpt&&!n),i={level:e,scene:t,stockPace:n}}function s(){return a=!0,i}export{t as a,n as i,o as n,e as r,s as t};

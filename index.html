@@ -1,22 +1,22 @@
 <!doctype html>
-<html data-quarry-demo data-build="b4d0751" lang="en">
+<html data-quarry-demo data-demo-map="fused" data-build="a981160" lang="en">
   <head>
 <script>
   const params = new URLSearchParams(location.search);
   const options = ['style','layout','pitch','yaw','fov','across','tx','tz','ui','hud','speed','t','jet','grid','reflect','shadows','bloom','backdrop'];
-  if (['quarry','saffron','caldera'].includes(params.get('map')) || (!params.has('map') && options.some(key => params.has(key)))) {
-    if(!params.has('map'))params.set('map', 'quarry');
+  if (params.has('map') || options.some(key => params.has(key))) {
+    // Boot canonicalizes the map and drops retired camera/draft parameters.
     location.replace('./meadow.html?' + params + location.hash);
   }
 </script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fdf9f1">
-    <meta name="description" content="Play the Project Goo demo. Defend Quarry, Saffron Steps, or Caldera Reach against the goo, charge the Gates and escape through the rift.">
-    <title>Project Goo · Demo</title>
-    <script type="module" crossorigin src="./assets/play-Dfrq9m_X.js"></script>
+    <meta name="description" content="Play the Project Goo demo. Defend Fused Shelves against the goo, charge the Gates and escape through the rift.">
+    <title>Project Goo · Demo</title>
+    <script type="module" crossorigin src="./assets/play-BQ-L5v__.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="stylesheet" crossorigin href="./assets/play-CT71q0SY.css">
+    <link rel="stylesheet" crossorigin href="./assets/play-B339xslj.css">
   </head>
   <body>
     <main>
@@ -26,31 +26,20 @@
           <canvas width="400" height="360"></canvas>
         </div>
         <h1>Project Goo <span>Demo</span></h1>
-        <div class="maps" role="radiogroup" aria-label="Choose a map">
-          <button type="button" role="radio" data-map="quarry" aria-checked="true"
-                  data-brief="Charge all three Gates to open the rift.">
-            <span class="vista"><img alt=""></span>
-            <strong>Quarry</strong>
-            <span class="map-facts">3 Gates · 2 Meteors</span>
-          </button>
-          <button type="button" role="radio" data-map="saffron" aria-checked="false" tabindex="-1"
-                  data-brief="Defend the Stairhall across a terraced coast. A dry weir can hold water.">
-            <span class="vista"><img alt=""></span>
-            <strong>Saffron Steps</strong>
-            <span class="map-facts">Small · 3 Gates</span>
-          </button>
-          <button type="button" role="radio" data-map="caldera" aria-checked="false" tabindex="-1"
-                  data-brief="Kilnbacks join regular waves 7 and 10.">
-            <span class="vista"><img alt=""></span>
-            <strong>Caldera Reach</strong>
-            <span class="map-facts">Medium · 4 Gates</span>
-          </button>
-        </div>
-        <p id="map-brief" aria-live="polite">Charge all three Gates to open the rift.</p>
-        <a id="play" aria-describedby="map-brief" href="./meadow.html?map=quarry">Play Quarry</a>
+        <div class="maps maps-single" role="radiogroup" aria-label="Demo map">
+        <button type="button" role="radio" data-map="fused" aria-checked="true"
+                data-brief="Build on the high shelves or take the flooded shortcut. Light all three Gates and escape.">
+          <span class="vista"><img alt=""></span>
+          <strong>Fused Shelves</strong>
+          <span class="map-facts">3 Gates · Voxel coast</span>
+        </button>
+      </div>
+        <p id="map-brief" aria-live="polite">Build on the high shelves or take the flooded shortcut. Light all three Gates and escape.</p>
+        <a id="play" class="long-name" aria-describedby="map-brief" href="./meadow.html?map=fused">Play Fused Shelves</a>
         <button id="news" type="button" aria-haspopup="dialog" aria-controls="updates">Updates</button>
       </div>
     </main>
+    
     <dialog id="updates" aria-labelledby="updates-title">
       <header>
         <h2 id="updates-title">Updates</h2>
@@ -73,6 +62,6 @@
           <div class="notes"><p></p><ul></ul></div>
         </details>
       </li>
-    </template>
+    </template>
   </body>
 </html>
