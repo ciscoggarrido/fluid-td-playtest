@@ -1,4 +1,4 @@
-import{a as e,i as t}from"./waterworks-Cn-aDiH9.js";var n={electro:[`#007a80`,`#38e7ce`,`#fff862`,`<path d="M34 26 23 36h7l-3 8 14-12h-8l4-6Z"/>`],pyro:[`#c61b5a`,`#ff477b`,`#ffed5c`,`<path d="M32 44q-10-1-8-11l4 3q-1-6 5-10 0 5 5 8l1-3q5 12-7 13Z"/>`],cryo:[`#2a3fd1`,`#a9beff`,`#fffef4`,`<path fill="none" stroke="#fffef4" stroke-width="3" stroke-linecap="round" d="M32 27v16m-8-12 16 8m-16 0 16-8"/>`]};function r(e){let[t,r,i,a]=n[e];return`<svg viewBox="0 0 64 58" aria-hidden="true">
+import{a as e,i as t}from"./waterworks-8XfQ8c8c.js";var n={electro:[`#007a80`,`#38e7ce`,`#fff862`,`<path d="M34 26 23 36h7l-3 8 14-12h-8l4-6Z"/>`],pyro:[`#c61b5a`,`#ff477b`,`#ffed5c`,`<path d="M32 44q-10-1-8-11l4 3q-1-6 5-10 0 5 5 8l1-3q5 12-7 13Z"/>`],cryo:[`#2a3fd1`,`#a9beff`,`#fffef4`,`<path fill="none" stroke="#fffef4" stroke-width="3" stroke-linecap="round" d="M32 27v16m-8-12 16 8m-16 0 16-8"/>`]};function r(e){let[t,r,i,a]=n[e];return`<svg viewBox="0 0 64 58" aria-hidden="true">
   <g stroke="#112039" stroke-width="2.1" stroke-linejoin="round">
     <path fill="#32425f" d="M9 18h46l6 29-3 7H6l-3-7Z"/>
     <path fill="none" stroke="#76eeff" stroke-width="5" d="M9 23V14q0-3 4-3h12"/>
@@ -266,7 +266,18 @@ import{a as e,i as t}from"./waterworks-Cn-aDiH9.js";var n={electro:[`#007a80`,`#
       <path d="M28 23Q39 19 37 30Q42 35 46 30" fill="none" stroke="#4abeef" stroke-width="2"/>
       <circle cx="36" cy="30" r="4" fill="#ecffff" stroke="#52e6ed"/>
       ${[[36,7],[16,30],[56,29],[36,52]].map(([e,t])=>`<rect x="${e-5}" y="${t-4}" width="10" height="8" rx="2" fill="#ffad25"/>`).join(``)}
-    </g>`),repair:i(`M8 49 13 35 9 21 17 11 31 7 45 10 59 13 63 26 55 31`,`
+    </g>`),radar:i(`M8 49 12 36 18 31 14 18 22 6 40 4 58 12 62 28 56 38`,`
+    <path d="M24 49 30 34H42L48 49Z" fill="#334a6e"/>
+    <path d="M27 44H45" stroke="#ffad25" stroke-width="3"/>
+    <rect x="31" y="27" width="10" height="9" rx="2" fill="#fff0d6"/>
+    <g transform="rotate(-24 36 20)">
+      <path d="M12 20Q36 44 60 20Q36 30 12 20Z" fill="#d9cdbb"/>
+      <path d="M12 20Q36 4 60 20Q36 30 12 20Z" fill="#fff4da"/>
+      <path d="M20 19Q36 9 52 19" fill="none" stroke="#b08cf0" stroke-width="2.4"/>
+      <path d="M36 23 36 9" stroke-width="2.4"/>
+      <circle cx="36" cy="8" r="3.6" fill="#c4a1ff"/>
+    </g>
+    <path d="M52 8Q58 12 59 19M56 4Q64 10 65 20" fill="none" stroke="#a882f2" stroke-width="2.4"/>`),repair:i(`M8 49 13 35 9 21 17 11 31 7 45 10 59 13 63 26 55 31`,`
     <path d="M8 49 16 22 58 24 64 49 37 57Z" fill="#49536a"/>
     <path d="M15 47 23 26M54 48 50 27M33 52 38 28" stroke="#ffd073" stroke-width="3"/>
     <path d="M10 23 15 12 26 9 54 10 62 22 60 28 40 24 19 24 10 29Z" fill="#7d9637"/>
