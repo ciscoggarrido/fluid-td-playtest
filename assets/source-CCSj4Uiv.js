@@ -1,1 +1,0 @@
-import{b as e,y as t}from"./voxels-llCgoCqk.js";var n=.5,r=1.4,i=1,a=n,o,s=!1;function c(c,l,u=!1){if(s||o)throw Error(`Quarry has already selected a level.`);(function(e){i=e?r:1,a=n*i})(!!c.sculpt&&!u),e(t(c)),o={level:c,scene:l,stockPace:u}}function l(){return s=!0,o}export{i as a,a as i,c as n,n as r,l as t};
