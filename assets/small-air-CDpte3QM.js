@@ -1,0 +1,1 @@
+export{t as smallAir}from"./small-air-CLj2NPT-.js";

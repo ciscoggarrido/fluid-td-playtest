@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-quarry-demo data-demo-map="fused" data-build="ed0e4fc" lang="en">
+<html data-quarry-demo data-demo-map="fused" data-build="b4a5425" lang="en">
   <head>
 <script>
   const params = new URLSearchParams(location.search);
@@ -12,11 +12,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#16213d">
-    <meta name="description" content="Play the Project Goo demo. Defend Fused Shelves against the goo, charge the Gates and escape through the rift.">
+    <meta name="description" content="Play the Project Goo demo. Defend Fused Shelves or the Crown Lagoon and Three Continents previews against the goo, charge the Gates and escape through the rift.">
     <title>Project Goo · Playtest</title>
-    <script type="module" crossorigin src="./assets/play-BaM5-vCD.js"></script>
+    <script type="module" crossorigin src="./assets/play-CKZ0Y5jP.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="stylesheet" crossorigin href="./assets/play-Bn1xGYOE.css">
+    <link rel="stylesheet" crossorigin href="./assets/play-uoW_lGTI.css">
   </head>
   <body>
     <!-- A real frame of Fused Shelves, drifting slowly behind the menu. -->
@@ -40,7 +40,35 @@
           <span class="map-facts">3 Gates · Voxel coast</span>
         </button>
       </div>
+        <!-- D404, D407: Mica's island maps, one 128 x 80 battlefield each, shown
+             to everyone. Add data-reveal="previews" to show them on the published
+             menu only with ?previews=1. -->
+        <div class="maps maps-preview" role="radiogroup" aria-label="Preview maps">
+          <button type="button" role="radio" data-map="crown" aria-checked="false" tabindex="-1"
+                  data-brief="Preview: hold Pottery Crossing or slip beneath its arches.">
+            <span class="vista"><img alt=""></span>
+            <strong>Crown Lagoon</strong>
+            <span class="map-facts"><b>Preview</b> · The bridge</span>
+          </button>
+          <button type="button" role="radio" data-map="xl" aria-checked="false" tabindex="-1"
+                  data-brief="Preview: pick one of six battlefields. Each is its own match.">
+            <span class="vista"><img alt=""></span>
+            <strong>Three Continents</strong>
+            <span class="map-facts"><b>Preview</b> · 6 battlefields</span>
+          </button>
+        </div>
         <p id="map-brief" aria-live="polite">Build on the high shelves or take the flooded shortcut. Light all three Gates and escape.</p>
+        <label class="area-pick" hidden>
+          <span>Battlefield</span>
+          <select id="area">
+            <option value="p1">Northwest basin</option>
+            <option value="p2">Southwest saddle</option>
+            <option value="p3" selected>Northeast shelf</option>
+            <option value="p4">Southeast ridge</option>
+            <option value="north">Shale Narrows, north</option>
+            <option value="south">Shale Narrows, south</option>
+          </select>
+        </label>
         <a id="play" class="long-name" aria-describedby="map-brief" href="./meadow.html?map=fused">Play Fused Shelves</a>
         <div class="menu-list">
           <button id="news" type="button" aria-haspopup="dialog" aria-controls="updates">
