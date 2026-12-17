@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Project Goo · Pipelines</title>
+<meta name="description" content="How Project Goo is made: every pipeline, who does each step, and the rules that keep it working.">
+<!--
+  The source of this page is docs/pipelines/index.html in the private fluid-td repo.
+  The live copy is /pipelines/ on the playtest site (gh-pages of fluid-td-playtest).
+  To change a pipeline, edit the PIPELINES data below; the diagrams and lists are drawn from it.
+  How to publish: docs/pipelines/README.md. Keep other people's art and private details off this page.
+-->
+<style>
+@font-face { font-family: Fredoka; src: url('fonts/fredoka-latin.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('fonts/atkinson-hyperlegible-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('fonts/atkinson-hyperlegible-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Barlow Semi Condensed'; src: url('fonts/barlow-semi-condensed-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+/* The game's HUD enamel (web/src/menu/menu.css): navy shells, hard dark rim, cream ink, gold for Cisco. */
+:root {
+  --ink: #17213c; --rim: #101831; --cream: #fff9df; --soft: #c3d2ec; --dim: #8fa0c4;
+  --gold: #ffda4c; --mint: #69f6d0;
+  --shell: linear-gradient(160deg, #34496ef2, #27365af2 54%, #202b4bf5);
+  --shell-shadow: inset 0 2px #a5c6ec40, inset 0 -2px #18284c80, 0 4px var(--rim), 0 14px 32px #0a122a70;
+  --type: 'Barlow Semi Condensed', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --ui: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  color: var(--cream); background: #111a33; font: 400 100%/1.5 var(--ui);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(ellipse 90% 60% at 80% -10%, #2a4470 0%, transparent 60%), #111a33; min-height: 100vh; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+a { color: var(--mint); text-underline-offset: 3px; }
+a:hover { color: var(--cream); }
+:focus-visible { outline: solid 3px var(--gold); outline-offset: 3px; }
+code { font: 400 .88em/1.3 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; color: #e8eefc; background: #0b1430; padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+
+.wrap { max-width: 1400px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem); }
+.shell { border: 2px solid var(--rim); background: var(--shell); box-shadow: var(--shell-shadow); border-radius: 24px; }
+
+header.top { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: end; margin-bottom: 1.6rem; }
+h1 { font: 650 clamp(2rem, 4.4vw, 3rem)/1 Fredoka, var(--type); text-shadow: 0 3px var(--rim); }
+h1 small { display: table; margin-bottom: .6rem; padding: 4px 10px 3px; border-radius: 8px; font: 700 .8rem/1 var(--type); letter-spacing: .22em; text-transform: uppercase; text-shadow: none; color: var(--ink); background: var(--gold); box-shadow: inset 0 1px #fff5bc, 0 2px #bb6d29; }
+.lede { margin-top: .8rem; max-width: 46rem; color: var(--soft); font-size: 1.05rem; }
+.toplinks { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; }
+.key { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem .9rem; border-radius: 12px; font: 700 .95rem/1 var(--type); letter-spacing: .02em; color: var(--cream); text-decoration: none; background: linear-gradient(#586e96, #394d72); box-shadow: inset 0 2px #ffffff40, 0 3px #0b1632; }
+.key.gold { color: var(--ink); background: linear-gradient(#ffec81, #ffc02e); box-shadow: inset 0 2px #fff7c4, 0 3px #9c5a1f; }
+.key:hover { filter: brightness(1.08); color: inherit; }
+.stamp { margin-top: .5rem; text-align: right; font: 700 .8rem/1.2 var(--type); letter-spacing: .06em; color: var(--dim); }
+
+section.block { padding: clamp(1rem, 2.4vw, 1.8rem); margin-bottom: 1.6rem; }
+h2 { font: 600 1.6rem/1.1 Fredoka, var(--type); margin-bottom: .35rem; }
+h2 + p.sub { color: var(--soft); margin-bottom: 1rem; max-width: 52rem; }
+h3 { font: 700 .82rem/1.2 var(--type); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin: 1.1rem 0 .5rem; }
+
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 16px; background: #0d1530b0; box-shadow: inset 0 0 0 1px #ffffff10; }
+.scroll svg { display: block; margin: 0 auto; }
+
+/* Who does what */
+.who { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .6rem; }
+.who div { display: grid; grid-template-columns: auto 1fr; gap: .1rem .6rem; align-items: start; padding: .65rem .8rem; border-radius: 14px; background: #0d153080; box-shadow: inset 0 0 0 1px #ffffff0d; }
+.who b { font: 700 1rem/1.2 var(--type); }
+.who span { grid-column: 2; color: var(--soft); font-size: .92rem; line-height: 1.35; }
+.dot { width: .8rem; height: .8rem; border-radius: 50%; margin-top: .2rem; grid-row: span 2; box-shadow: 0 0 0 2px #0b1430; }
+
+/* The organized list */
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th { text-align: left; font: 700 .78rem/1.2 var(--type); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); padding: .5rem .6rem; border-bottom: 2px solid #ffffff1a; }
+td { padding: .6rem; border-bottom: 1px solid #ffffff12; vertical-align: top; color: var(--soft); }
+td:first-child { color: var(--cream); }
+#list td:first-child { white-space: nowrap; }
+#list code { white-space: nowrap; overflow-wrap: normal; }
+td a { font-weight: 700; }
+tr.grp td { padding-top: 1rem; font: 700 .8rem/1 var(--type); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); border-bottom: 0; }
+.pill { display: inline-block; padding: 2px 8px 1px; border-radius: 999px; font: 700 .78rem/1.35 var(--type); letter-spacing: .04em; color: var(--ink); background: var(--soft); white-space: nowrap; }
+.pill.settled { background: var(--mint); }
+.pill.use { background: #c3d2ec; }
+.pill.new { background: var(--gold); }
+.minidots { display: inline-flex; gap: 3px; vertical-align: middle; margin-left: .2rem; }
+.minidots i { width: .55rem; height: .55rem; border-radius: 50%; display: block; }
+
+/* One pipeline */
+.pipe header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin-bottom: .4rem; }
+.pipe header h2 { margin: 0; }
+.tag { font: 700 .75rem/1 var(--type); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.pipe .sub { color: var(--soft); max-width: 56rem; margin-bottom: 1rem; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 2rem; }
+@media (max-width: 860px) { .cols { grid-template-columns: 1fr; } header.top { grid-template-columns: 1fr; } .toplinks { justify-content: flex-start; } .stamp { text-align: left; } }
+ol.steps { padding-left: 0; list-style: none; counter-reset: s; display: grid; gap: .45rem; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 1.9rem 1fr; gap: .5rem; align-items: start; }
+ol.steps li::before { content: counter(s); font: 700 .85rem/1.7rem var(--type); text-align: center; width: 1.7rem; height: 1.7rem; border-radius: 9px; background: #0b1430; color: var(--soft); box-shadow: inset 0 -2px #61769c; }
+ol.steps li.pick::before { content: '◆'; color: var(--ink); background: var(--gold); box-shadow: inset 0 -2px #bb6d29; }
+ol.steps li.pick { counter-increment: none; }
+.chips { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-right: .35rem; vertical-align: 1px; }
+.chip { font: 700 .74rem/1 var(--type); letter-spacing: .04em; padding: 3px 7px 2px; border-radius: 7px; color: var(--ink); }
+.steps b { font-weight: 700; color: var(--cream); }
+.steps span.t { color: var(--soft); }
+ul.rules { padding-left: 1.1rem; display: grid; gap: .35rem; color: var(--soft); }
+ul.rules li::marker { color: var(--gold); }
+ul.rules q { color: var(--cream); font-style: italic; }
+ul.where { padding-left: 1.1rem; display: grid; gap: .3rem; color: var(--soft); }
+.score { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+.score div { padding: .45rem .7rem; border-radius: 12px; background: #0d1530b0; box-shadow: inset 0 0 0 1px #ffffff12; font-size: .9rem; color: var(--soft); }
+.score b { display: block; font: 700 .95rem/1.2 var(--type); }
+
+footer { color: var(--dim); font-size: .9rem; padding: 0 .4rem 2rem; display: grid; gap: .4rem; }
+noscript p { padding: 1rem; background: #3a2030; border-radius: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1><small>Project Goo · how it's made</small>Pipelines</h1>
+      <p class="lede">Every way we make the game, step by step: who does each step, where Cisco picks, and the rules we learned the hard way. One list, one map of how they connect, and a diagram for each.</p>
+    </div>
+    <div>
+      <div class="toplinks">
+        <a class="key gold" href="../">Play the demo</a>
+        <a class="key" href="#list">All pipelines</a>
+      </div>
+      <p class="stamp" id="stamp"></p>
+    </div>
+  </header>
+  <noscript><p>The diagrams and lists on this page are drawn by a small script. Turn JavaScript on to see them.</p></noscript>
+
+  <section class="block shell" aria-labelledby="map-h">
+    <h2 id="map-h">The whole loop</h2>
+    <p class="sub">An idea moves left to right: think it through, make the look, build it, check it, ship it. Every step leaves files behind, and Cisco's picks and verdicts feed the next idea. Click a box to jump to its pipeline.</p>
+    <div class="scroll"><svg id="overview" role="img" aria-labelledby="overview-t"><title id="overview-t">Map of how the pipelines connect</title></svg></div>
+  </section>
+
+  <section class="block shell" aria-labelledby="who-h">
+    <h2 id="who-h">Who does what</h2>
+    <p class="sub">The colours used in every diagram. Gold is always Cisco: a gold diamond is a step where he picks, approves or signs off.</p>
+    <div class="who" id="who"></div>
+  </section>
+
+  <section class="block shell" id="list" aria-labelledby="list-h">
+    <h2 id="list-h">All pipelines</h2>
+    <p class="sub">Grouped by where they sit in the loop. The dots show who takes part.</p>
+    <table>
+      <thead><tr><th>Pipeline</th><th>What it's for</th><th>State</th><th>Main doc in the repo</th></tr></thead>
+      <tbody id="list-body"></tbody>
+    </table>
+  </section>
+
+  <div id="pipes"></div>
+
+  <section class="block shell" id="files" aria-labelledby="files-h">
+    <header class="pipe"><span class="tag">Keep</span></header>
+    <h2 id="files-h">Files and backups</h2>
+    <p class="sub">Where each kind of file lives, so nothing exists in only one chat. The repo is the source of truth: anything an agent needs is in it or linked from it.</p>
+    <table>
+      <thead><tr><th>What</th><th>Lives in</th><th>Backup and rules</th></tr></thead>
+      <tbody id="files-body"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p><b>How to change this page:</b> edit <code>docs/pipelines/index.html</code> in the repo (the <code>PIPELINES</code> list near the bottom draws every diagram), merge it, then copy the folder to <code>pipelines/</code> on the playtest site. Steps: <code>docs/pipelines/README.md</code>.</p>
+    <p>Other people's reference art and private details stay off this page. Fonts: Fredoka, Atkinson Hyperlegible and Barlow Semi Condensed under the SIL Open Font License (<a href="fonts/Fredoka-OFL.txt">Fredoka</a>, <a href="fonts/Atkinson-Hyperlegible-OFL.txt">Atkinson</a>, <a href="fonts/Barlow-OFL.txt">Barlow</a>).</p>
+  </footer>
+</div>
+
+<script>
+// ---------------------------------------------------------------------------
+// The data. Edit here. Each pipeline's diagram and step list come from `stages`.
+// A stage is either { boxes: [{ who, label }], text } (one step; several boxes =
+// the same step done by several hands at once) or { pick: 'label', text } (Cisco
+// picks, approves or signs off: a gold diamond). `back: { to: index, label }`
+// draws a dashed return arrow to an earlier stage (indexes count from 0).
+// ---------------------------------------------------------------------------
+const UPDATED = '17 Dec 2026';
+
+const WHO = {
+  cisco:  { name: 'Cisco',          color: '#ffda4c', role: 'The designer. Taste, names and scope are his calls, and so is every pick.' },
+  claude: { name: 'Claude',         color: '#ff9e7a', role: 'Runs the pipelines: briefs, code, harnesses, tests, merges, releases, notes. One thread per try.' },
+  gpt:    { name: 'GPT',            color: '#69f6d0', role: 'ChatGPT. Concepts, 3D blockouts and builds (won 3 of 5 bake-off steps), blind research takes.' },
+  gemini: { name: 'Gemini',         color: '#8fb8ff', role: 'The Gemini app and API. Paintovers and review sheets (won 2 of 5), page reading, Deep Research.' },
+  veo:    { name: 'Veo',            color: '#c9a3ff', role: 'Video in the Gemini app. Short animation reference clips of a finished build.' },
+  mica:   { name: 'Mica',           color: '#ff92c8', role: 'Cisco\u2019s other agent, in ChatGPT. Levels and new buildings (D191), on her own branches.' },
+  yamato: { name: 'Yamato',         color: '#b6e36b', role: 'Cisco\u2019s PC with a real GPU. Frame times are measured there, only after asking him.' },
+  auto:   { name: 'Repo & scripts', color: '#c3d2ec', role: 'GitHub and the repo\u2019s own tools: builds, unit tests, sims, fuzz, browser tests, the probe.' },
+};
+const LANE_ORDER = ['cisco', 'claude', 'gpt', 'gemini', 'veo', 'mica', 'yamato', 'auto'];
+
+const GROUPS = [
+  { id: 'think', name: 'Think' },
+  { id: 'make',  name: 'Make the look' },
+  { id: 'build', name: 'Build' },
+  { id: 'check', name: 'Check' },
+  { id: 'ship',  name: 'Ship' },
+  { id: 'keep',  name: 'Keep' },
+];
+
+const PIPELINES = [
+  {
+    id: 'research', group: 'think', title: 'Research with outside eyes', state: ['use', 'In use'],
+    doc: '<code>docs/concept-workflow.md</code> (an example)',
+    summary: 'Any research question. Several AIs look at it separately, Claude checks every claim, and the write-up ends with who found what.',
+    stages: [
+      { boxes: [{ who: 'cisco', label: 'Asks a question' }], text: 'Cisco asks one question, in his own words.' },
+      { boxes: [{ who: 'claude', label: 'Library first' }], text: 'Claude reads what we already have: repo docs, past research, our concept rounds and the project notes.' },
+      { boxes: [{ who: 'claude', label: 'Searches the web' }, { who: 'gemini', label: 'Reads pages, watches talks' }], text: 'Claude searches and opens sources; Gemini reads the long pages and watches talks at the same time.' },
+      { boxes: [{ who: 'gpt', label: 'Blind take' }, { who: 'gemini', label: 'Deep Research' }], text: 'GPT gives an independent take without seeing Claude\u2019s (Deep research when the app offers it, otherwise web search). Gemini Deep Research runs the same brief.' },
+      { boxes: [{ who: 'gpt', label: 'Draws it' }, { who: 'gemini', label: 'Draws it' }], text: 'When the answer is visual, both draw it (see Concept rounds).' },
+      { boxes: [{ who: 'claude', label: 'Checks every claim' }], text: 'Claude checks the claims against their sources and says which failed.' },
+      { boxes: [{ who: 'claude', label: 'Write-up' }], text: 'A repo doc and a live doc, recommendation first, ending with who did what.' },
+      { pick: 'decides', text: 'Cisco decides. His call goes into docs/decisions.md, dated, in his words, with the next D number.' },
+    ],
+    rules: [
+      'The GPT take is blind: it never sees Claude\u2019s draft. If ChatGPT\u2019s memory already knows our names, the write-up says it wasn\u2019t fully blind.',
+      'Gemini Deep Research runs on the Hydrogen High mode (Cisco\u2019s rule). Ending the brief with "Keep the research plan to five steps, one per question." keeps its plan short.',
+      'Never run Gemini image generation while Deep Research runs in another tab: both fail.',
+      'Every claim gets a source. Free tiers only: a paid key or plan needs Cisco\u2019s yes.',
+    ],
+    where: ['Skill <code>research-with-outside-eyes</code>', 'Write-ups in <code>docs/</code>, e.g. <code>docs/concept-workflow.md</code>, <code>docs/graphics-vocabulary.md</code>', 'Raw notes in the Claude project\u2019s files'],
+  },
+  {
+    id: 'concepts', group: 'think', title: 'Concept rounds', state: ['use', '50 rounds'],
+    doc: '<code>references/concepts/README.md</code>',
+    summary: 'Pictures that decide a look before anything is built. GPT and Gemini draw the same brief blind; Cisco picks. Concepts 01 to 193 so far.',
+    stages: [
+      { boxes: [{ who: 'cisco', label: 'Subject' }], text: 'Cisco names the subject: one subject and a few elements per image.' },
+      { boxes: [{ who: 'claude', label: 'Prompt + game frame' }], text: 'Claude writes one prompt with a deliberate light, and attaches a frame of the game when there is one (image-to-image worked best). Saved in prompts-roundN.json.' },
+      { boxes: [{ who: 'gpt', label: 'Draws' }, { who: 'gemini', label: 'Draws' }], text: 'Both draw blind from the same prompt, in Cisco\u2019s browser: ChatGPT\u2019s Create image and the Gemini app on its deeper mode.' },
+      { boxes: [{ who: 'claude', label: 'Numbers + board' }], text: 'GPT\u2019s image is number NN, Gemini\u2019s NNb. A board puts them side by side with one line of notes each.' },
+      { pick: 'picks', back: { to: 2, label: 'redraw' }, text: 'Cisco approves, picks or rejects. Nothing is built on an image he hasn\u2019t approved.' },
+      { boxes: [{ who: 'claude', label: 'Files it' }, { who: 'auto', label: 'PR, merged' }], text: 'Images and prompts into references/concepts/ with their state in its README, the board into docs/img/, the pick into decisions.md.' },
+    ],
+    rules: [
+      'One subject per image. <q>Once you start adding too much, then it starts weirding out</q> (Cisco, round 5).',
+      'Light is a deliberate choice per image, never a default golden hour.',
+      '"Stylized 3D game render, not a 2D painting" gives real 3D renders; text-only style prompts came out painterly.',
+      'Relighting a finished game frame drifts the materials (D389): check a paintover beside the live frame before recommending it.',
+      'Leave faces and eyes off machines. For goo sources say "a black bubbling crack, no fire, no lava".',
+      'Other people\u2019s reference art reaches the apps as chat images only, never the repo or this site. Claude closes every browser tab it opened.',
+    ],
+    where: ['<code>references/concepts/</code>: images, <code>prompts-roundN.json</code>, the README table with each state and the next free number', 'Boards: <code>docs/img/rN-*.jpg</code>'],
+  },
+  {
+    id: 'concept-3d', group: 'make', title: 'Concept to 3D', state: ['settled', 'Settled 17 Dec'],
+    doc: '<code>docs/concept-workflow.md</code>',
+    summary: 'From a brief to a building in the game. Each AI does the step it won in Cisco\u2019s blind bake-off on one HQ, and Claude runs the pipeline. The first real building is not picked yet.',
+    score: [['Concept', 'GPT'], ['3D blockout', 'GPT'], ['Paintover', 'Gemini'], ['In-game build', 'GPT'], ['Review sheet', 'Gemini']],
+    stages: [
+      { boxes: [{ who: 'cisco', label: 'Brief' }], text: 'What it does, its footprint, its one idea, its upgrade path. One subject.' },
+      { boxes: [{ who: 'gpt', label: 'Concept' }, { who: 'gemini', label: 'Second concept' }], text: 'GPT draws the concept; Gemini gives a second option. Claude shows them on a blind, numbered board.' },
+      { pick: 'picks', text: 'Cisco picks a concept.' },
+      { boxes: [{ who: 'gpt', label: '3D blockout in Three.js' }, { who: 'claude', label: 'Renders it at the game camera' }], text: 'GPT writes the blockout code, with one fix pass from a render of its own code. Claude runs it at the real footprint and game camera.' },
+      { pick: 'approves', text: 'Cisco approves the blockout.' },
+      { boxes: [{ who: 'gemini', label: 'Paintover' }, { who: 'gpt', label: 'Paintover' }], text: 'Both paint over the approved blockout frame. The brief says "a paintover, not a redraw" (without it Gemini redrew the concept).' },
+      { pick: 'picks', text: 'Cisco picks a paintover.' },
+      { boxes: [{ who: 'gpt', label: 'In-game build' }, { who: 'claude', label: 'Into the game' }], text: 'GPT dresses its own blockout code into the build. Claude puts it in the game behind a test switch, tags its paint roles and bakes the edge wear.' },
+      { boxes: [{ who: 'gemini', label: 'Review sheet' }], text: 'Gemini\u2019s review sheet is code, so it runs on every building: silhouette, greyscale, play zoom, far zoom, beside goo, base beside upgrade.' },
+      { pick: 'signs off', back: { to: 5, label: 'fails: back to the paintover' }, text: 'Cisco signs it off in the game. A fail goes back to the paintover.' },
+      { boxes: [{ who: 'veo', label: 'Animation clips' }], text: 'Veo films reference clips of the build: idle, entrance, working, hit (see Animation clips).' },
+      { boxes: [{ who: 'mica', label: 'Final model + animation' }], text: 'Mica builds the final model and animates it from the clips, with its paint parts tagged.' },
+    ],
+    rules: [
+      'Claude\u2019s job: briefs, carrying code and pictures between the chats, rendering every entry on one page, measuring, and putting the winner in the game. Claude\u2019s own entries lost every round.',
+      'Boards are blind: numbered entries, the answer key kept until the reveal.',
+      'Side and top views come from the 3D, never from AI turnarounds (round 48: GPT\u2019s turnaround couldn\u2019t be modelled from).',
+      'No AI pixel ships: AI images live only in <code>references/concepts/</code>, never in the game, not even as a placeholder.',
+      'Prompts name our own anchors and style sheet, never another game. Third-party style references stay out of the repo and off this site.',
+      'New models keep the paint system and tag their paint parts (D422). Test builds stay behind a switch or in a lab until Cisco signs off.',
+    ],
+    where: ['<code>docs/concept-workflow.md</code>, section "Bake-off: which AI for each step"', 'Bake-off boards and code: the Claude project\u2019s files (they include a third-party style reference, so not in the repo)'],
+  },
+  {
+    id: 'animation', group: 'make', title: 'Animation clips', state: ['new', 'First run 17 Dec'],
+    doc: '<code>docs/concept-workflow.md</code>',
+    summary: 'Short reference videos of a finished build moving, so Mica can animate it.',
+    stages: [
+      { boxes: [{ who: 'claude', label: 'Start frame' }], text: 'Claude renders the approved build at the game camera and attaches it to the Gemini app\u2019s Create video, in Cisco\u2019s browser.' },
+      { boxes: [{ who: 'veo', label: '10 s clips' }], text: 'Veo makes one 10-second, 720p clip per prompt: idle, departure, working, hit and destroyed.' },
+      { boxes: [{ who: 'claude', label: 'Contact sheet' }], text: 'Claude pulls frames from each clip onto one sheet. The entrance is the departure played backwards.' },
+      { pick: 'keeps', text: 'Cisco keeps the clips he wants.' },
+      { boxes: [{ who: 'claude', label: 'Into Drive' }], text: 'Clips, contact sheet and start frame go into Cisco\u2019s game Drive, folder Project Goo (not Downloads).' },
+      { boxes: [{ who: 'mica', label: 'Animates' }], text: 'Mica animates the model from them.' },
+    ],
+    rules: [
+      'About 4 clips a day on the current plan. Never turn on paid extra usage.',
+      'Veo can\u2019t make an entrance from a finished frame: ask for a take-off and play it backwards.',
+      'Every prompt shares one block: locked game camera, no cuts.',
+      'Veo draws generic sparks and fire for damage, not our goo: use hit clips for timing only.',
+    ],
+    where: ['Prompts and contact sheet: the Claude project\u2019s files', 'Clips: Drive, Project Goo'],
+  },
+  {
+    id: 'paint', group: 'make', title: 'Paint and palettes', state: ['settled', 'Built, D377 to D383'],
+    doc: '<code>docs/tries/03R-paint-roles.md</code>',
+    summary: 'Every player model is repainted from one palette by role, so colours change in one place instead of in every model. Kept for the redone models (D422).',
+    stages: [
+      { boxes: [{ who: 'mica', label: 'Model (.glb)' }, { who: 'gpt', label: 'Model (Three.js)' }], text: 'A model arrives: one of Mica\u2019s .glb files, or a GPT build.' },
+      { boxes: [{ who: 'claude', label: 'Tags 9 paint roles' }], text: 'Body, Frame, Metal, two accents, Signal, Lamps, Tech, Leaf. Matched by colour, so the model file itself is never edited.' },
+      { boxes: [{ who: 'claude', label: 'Bakes edge wear' }], text: 'Hard edges are baked per model so wear chips sit on real corners (D422).' },
+      { boxes: [{ who: 'claude', label: 'Palette lab' }], text: 'The paint lab shows the models in each palette, with dials for grain, seams and sheen.' },
+      { pick: 'tries palettes', text: 'Cisco tries palettes and dials, and copies his settings into the thread.' },
+      { boxes: [{ who: 'claude', label: 'Into the game' }, { who: 'auto', label: 'Tests' }], text: 'Claude puts the palettes in the game and checks them with unit tests and in-game shots.' },
+      { pick: 'accepts', text: 'Cisco accepts the in-game result.' },
+    ],
+    rules: [
+      'Base kit: off-white, rubber grey, one tab colour and a little orange (D378).',
+      'Class colours only on the HQ core and the level 5 variants; the HQ shell stays neutral (D378, D383).',
+      'New models should come with their paint parts tagged.',
+      'The page host serves no .glb, so the lab\u2019s models are injected when it is published. No bloom in the game; lamps glow only in the lab.',
+    ],
+    where: ['<code>web/src/paint/</code> (roles, palettes, paint, edges), <code>web/src/quarry/class-paint.ts</code>', 'The lab: <code>web/paint.html</code>', 'Tests: <code>web/test/paint.test.ts</code>, <code>class-paint.test.ts</code>'],
+  },
+  {
+    id: 'tries', group: 'build', title: 'Tries', state: ['use', 'Since 11 Dec'],
+    doc: '<code>docs/tries/README.md</code>',
+    summary: 'How anything gets built: one small try per question, one thread, one pull request.',
+    stages: [
+      { boxes: [{ who: 'cisco', label: 'Asks' }], text: 'Cisco asks for something. One question per try.' },
+      { boxes: [{ who: 'claude', label: 'A thread per try' }], text: 'A Claude thread takes it and reads STATE.md, CLAUDE.md and the README map first.' },
+      { boxes: [{ who: 'claude', label: 'Builds on a branch' }], text: 'All work on its own branch off main.' },
+      { boxes: [{ who: 'auto', label: 'Build, tests, screenshot' }], text: 'npm run build, the sim\u2019s unit tests, and a Playwright screenshot of anything visual.' },
+      { boxes: [{ who: 'claude', label: 'Try page' }], text: 'docs/tries/: the question, screenshots, the live page, and later the verdict.' },
+      { boxes: [{ who: 'auto', label: 'PR, merged' }], text: 'Merged once the work is done and the checks pass, without asking (D62). Cisco is told.' },
+      { pick: 'verdict', text: 'Cisco gives his verdict, in the game or on the live page.' },
+      { boxes: [{ who: 'claude', label: 'Logs the call' }], text: 'docs/decisions.md (dated, his words, next D number) and STATE.md (next free D and Q).' },
+    ],
+    rules: [
+      'One to two days and one question per try. Past its time a try stops and shows what it has.',
+      'Fetch main right before pushing: parallel threads collide. Take a D number only after checking main.',
+      'STATE.md stays about 20 lines, with at most 3 questions open.',
+      'Names Cisco gives are used exactly as typed. No secrets in the repo, ever.',
+    ],
+    where: ['<code>docs/roadmap.md</code>, <code>docs/tries/</code> (index and template)', '<code>docs/decisions.md</code>, <code>STATE.md</code>, <code>CLAUDE.md</code>'],
+  },
+  {
+    id: 'labs', group: 'build', title: 'Labs with Copy settings', state: ['use', 'In use'],
+    doc: '<code>docs/tools.md</code> (skill visual-lab)',
+    summary: 'When a look needs Cisco\u2019s eye, Claude builds a lab page with sliders instead of guessing numbers. Used for the fog, paint, grass, light, threat bar, level-up window and Gate beam.',
+    stages: [
+      { boxes: [{ who: 'cisco', label: 'Wants a look tuned' }], text: 'Cisco wants to tune a look himself.' },
+      { boxes: [{ who: 'claude', label: 'Lab page with sliders' }], text: 'Claude ports the game\u2019s own shader or scene into a page with sliders (heavy scenes run on frames baked from the game) and publishes it privately.' },
+      { boxes: [{ who: 'cisco', label: 'Plays, Copy settings' }], text: 'Cisco moves the sliders, presses Copy settings and pastes the text into the thread.' },
+      { boxes: [{ who: 'claude', label: 'Into the game' }], text: 'Claude ports the numbers into the game\u2019s constants under the slider names (e.g. FOG_LOOK).' },
+      { boxes: [{ who: 'auto', label: 'Before / after shots' }], text: 'Shots of the game before and after, from the same camera.' },
+      { pick: 'accepts', back: { to: 2, label: 'not yet: back to the lab' }, text: 'Cisco accepts, and the call is logged (D390 fog, D409 grass, D406 light).' },
+    ],
+    rules: [
+      'The lab runs the game\u2019s real shader, so what Cisco sets is what the game shows.',
+      'A preset "Before your settings" keeps the old look one click away.',
+      'Rebake the lab\u2019s frames when the game\u2019s light or grade changes.',
+      'Skill visual-lab: references first, variants, a live lab with Copy settings, one critique pass before Cisco sees it.',
+    ],
+    where: ['Labs in the repo: <code>web/paint.html</code>, <code>threatbar.html</code>, <code>levelup.html</code>, <code>gatebeam.html</code>', 'Live labs: private claude.ai pages, linked from their try pages'],
+  },
+  {
+    id: 'mica', group: 'build', title: 'Hand-off to Mica', state: ['use', 'Since 14 Dec (D191)'],
+    doc: '<code>AGENTS.md</code>, Ready for Mica',
+    summary: 'Levels and new buildings are Mica\u2019s lane; Claude threads do concepts and retuning (D191). Work reaches her as a brief in the repo.',
+    stages: [
+      { boxes: [{ who: 'claude', label: 'Brief in the repo' }], text: 'Approved concepts, what stays untouched, numbered build steps, files and checks.' },
+      { boxes: [{ who: 'claude', label: 'Ready for Mica line' }], text: 'A line in AGENTS.md pointing to the brief.' },
+      { boxes: [{ who: 'claude', label: 'Posts in her chat' }], text: 'Claude posts it in her ChatGPT chat in Cisco\u2019s browser and says which thread it is. If Cisco is mid-conversation there, the text goes to him instead.' },
+      { boxes: [{ who: 'mica', label: 'Builds' }], text: 'Mica builds it on her own branches.' },
+      { pick: 'approves', text: 'Cisco approves her work.' },
+      { boxes: [{ who: 'mica', label: 'Merges to main' }], text: 'Mica merges on his word.' },
+    ],
+    rules: [
+      'Mica can\u2019t read the Claude project\u2019s files: everything she needs is in the repo.',
+      'Other people\u2019s art goes to her as chat images, never into the repo.',
+      'Her reply buttons are Cisco\u2019s to click.',
+      'One trunk and one decision log: merge into main, branch off main. New buildings go through the economy sim before a release.',
+    ],
+    where: ['<code>AGENTS.md</code>: Work lanes, Ready for Mica', 'Briefs in <code>docs/</code>, e.g. <code>gates.md</code>, <code>turrets.md</code>, <code>water-look.md</code>, <code>goo-strategies.md</code>'],
+  },
+  {
+    id: 'tests', group: 'check', title: 'Tests, sims and fuzz', state: ['use', 'In use'],
+    doc: '<code>docs/testing.md</code>',
+    summary: 'Any agent can test a change thoroughly with the same tools, on the same seven named Fused Shelves bases.',
+    stages: [
+      { boxes: [{ who: 'claude', label: 'Change on a branch' }], text: 'A change to placement, water, pipes, belts, the goo or the sim step.' },
+      { boxes: [{ who: 'auto', label: 'Unit tests' }], text: 'npm test, with rules checked on named bases placed like a player.' },
+      { boxes: [{ who: 'auto', label: '30-min matches' }], text: 'Headless matches with one JSON report each (match-run.ts), e.g. the late and dense bases with line hits.' },
+      { boxes: [{ who: 'auto', label: 'Network fuzz' }], text: 'Random building and damage on 24 seeds against the self-laying pipes and belts (net-fuzz.mjs).' },
+      { boxes: [{ who: 'auto', label: 'Side by side with main' }], text: 'The same runs on a checkout of main, at the same time.' },
+      { boxes: [{ who: 'auto', label: 'Browser tests' }], text: 'web/test/e2e/*.mjs in the cloud\u2019s Chromium, with screenshots.' },
+      { boxes: [{ who: 'claude', label: 'Reports vs main' }], text: 'What changed against main, not raw numbers.' },
+    ],
+    rules: [
+      'A thorough pass: npm test, the 24-seed fuzz and two 30-minute stress matches, each side by side with main.',
+      'Fix the layout, not the test: when a base test fails, a piece lost its spot.',
+      'Time one process at a time: four at once doubles the spikes.',
+      '<q>Keep it to 3 sims before we find something compelling</q> (Cisco). Rough balance numbers while big pieces are missing.',
+      'The cloud renders WebGL in software: screenshots yes, frame times never.',
+    ],
+    where: ['<code>docs/testing.md</code>', '<code>web/test/bases/</code>, <code>web/scripts/match-run.ts</code>, <code>base-map.ts</code>, <code>net-fuzz.mjs</code>, <code>web/test/e2e/</code>'],
+  },
+  {
+    id: 'perf', group: 'check', title: 'Frame times on Yamato', state: ['use', 'In use'],
+    doc: '<code>docs/testing.md</code>, Measure frame times',
+    summary: 'Speed is measured on a real GPU, never in the cloud.',
+    stages: [
+      { boxes: [{ who: 'auto', label: 'Cloud probe' }], text: 'perf-probe.mjs in the cloud: draw calls, GL traffic, CPU profiles and pixel comparisons, but no frame times.' },
+      { pick: 'OKs Yamato', text: 'Claude asks Cisco before using his PC.' },
+      { boxes: [{ who: 'yamato', label: 'Remote Control session' }], text: 'A Claude session on Yamato, in its own probe checkout (not the main repo folder).' },
+      { boxes: [{ who: 'yamato', label: 'Probe on the GPU' }], text: 'Four views (home, base, close, wide), GPU time per pass, and switches that price one part at a time.' },
+      { boxes: [{ who: 'yamato', label: 'A B A B' }], text: 'Old and new builds interleaved in one sitting, with the probe window in front.' },
+      { boxes: [{ who: 'claude', label: 'Report + frames' }], text: 'Numbers plus before and after frames.' },
+      { pick: 'trade-offs', text: 'Anything that would change the look is Cisco\u2019s call (D423 kept the grass at 46 layers).' },
+    ],
+    rules: [
+      'The look must not change: before and after frames are compared pixel by pixel.',
+      'Compare builds only within one sitting: the same build read 6 ms or 30 ms depending on what else the PC was doing.',
+      'Always ask Cisco before using Yamato.',
+    ],
+    where: ['<code>web/scripts/perf-probe.mjs</code> (its header lists every option)', '<code>docs/testing.md</code>, "Measure frame times"'],
+  },
+  {
+    id: 'clips', group: 'check', title: 'Gameplay clips', state: ['use', 'Since 15 Dec'],
+    doc: '<code>web/test/e2e/record-pitches.mjs</code>',
+    summary: 'Staged fights filmed as MP4 in the cloud, to show what a building does instead of describing it.',
+    stages: [
+      { boxes: [{ who: 'cisco', label: 'Wants to see it' }], text: 'Cisco wants to see a building in action.' },
+      { boxes: [{ who: 'claude', label: 'Stages the fight' }], text: 'Built straight in the sim worker: the building, goo poured near it, enemies spawned, buildings set so they can\u2019t die.' },
+      { boxes: [{ who: 'auto', label: 'Steps the clock' }], text: 'Playwright\u2019s fake clock, installed before the page loads, steps 1/30 s per frame.' },
+      { boxes: [{ who: 'auto', label: 'Frames to MP4' }], text: '1280\u00d7720 frames into an MP4, several scenes in parallel.' },
+      { boxes: [{ who: 'claude', label: 'Page of clips' }], text: 'The clips on one page, each with what the building is for.' },
+      { pick: 'verdict', text: 'Cisco judges from the clips.' },
+    ],
+    rules: [
+      'Install the fake clock before the page loads, or buildings vanish mid-fade.',
+      'One new page per scene: the clock carries across navigations.',
+      'Keep poured goo small or the map floods.',
+    ],
+    where: ['<code>web/test/e2e/record-pitches.mjs</code>'],
+  },
+  {
+    id: 'release', group: 'ship', title: 'Playtest release', state: ['use', 'In use'],
+    doc: '<code>web/README.md</code>, Publish the main demo',
+    summary: 'How a build reaches the public playtest at ciscoggarrido.github.io/fluid-td-playtest.',
+    stages: [
+      { boxes: [{ who: 'cisco', label: 'Says "deploy"' }], text: 'Cisco\u2019s word "deploy" (or "push live") approves a release.' },
+      { boxes: [{ who: 'claude', label: 'Checks live + main' }], text: 'Claude reads the live build.json and fetches main: another thread may have deployed minutes before.' },
+      { boxes: [{ who: 'claude', label: 'Updates entry' }], text: 'A new top entry in web/src/menu/updates.ts: UTC date, build, title, an in-game WebP with alt text. The previous entry is frozen to its live build ID, and the release test follows the new entry.' },
+      { boxes: [{ who: 'auto', label: 'Merge to main' }], text: 'Merged into main.' },
+      { boxes: [{ who: 'auto', label: 'Build + stage' }], text: 'npm run build -- --manifest, then stage-demo.mjs copies only the menu, the game, its worker, assets and licences.' },
+      { boxes: [{ who: 'auto', label: 'Test the stage' }], text: 'fused-public-release.mjs and island-preview.mjs on the staged copy.' },
+      { boxes: [{ who: 'auto', label: 'Push gh-pages' }], text: 'The stage replaces only the demo\u2019s files on the playtest repo\u2019s gh-pages branch. No force push.' },
+      { boxes: [{ who: 'auto', label: 'Test live' }], text: 'Wait for build.json to show the new build, then run both tests against the live site.' },
+    ],
+    rules: [
+      'A deploy ships all of main: the entry mentions other threads\u2019 player-visible work, and leaves out private work and plans.',
+      'Every player-visible release gets a dated, build-identified Updates entry with an in-game picture.',
+      'Never force-push. Keep the existing URL and old map links working.',
+      'This page lives in <code>pipelines/</code> beside the game; deploys leave it alone.',
+    ],
+    where: ['<code>AGENTS.md</code>, "Public playtest releases" (the rules)', '<code>web/README.md</code>, "Publish the main demo" (the steps)', '<code>web/src/menu/updates.ts</code>, <code>web/scripts/stage-demo.mjs</code>'],
+  },
+  {
+    id: 'library', group: 'keep', title: 'Art library', state: ['use', 'Since 16 Dec'],
+    doc: '<code>tools/art-library/README.md</code>',
+    summary: 'Every picture of the game on one private page: concepts, boards, screenshots, icons, mocks, models and references, with copies merged.',
+    stages: [
+      { boxes: [{ who: 'claude', label: 'Gathers' }], text: 'Repo pictures, the project\u2019s files, Cisco\u2019s uploads, a copy of his reference folder, UI icons, building portraits and 3D model renders.' },
+      { boxes: [{ who: 'auto', label: 'build.py' }], text: 'catalog.json labels and merges copies; thumbnails and previews are packed for the page.' },
+      { boxes: [{ who: 'claude', label: 'Publishes privately' }], text: 'A private claude.ai page, with links to the game and the design board.' },
+      { boxes: [{ who: 'cisco', label: 'Browses' }], text: 'Cisco browses and shares it as he likes.' },
+    ],
+    rules: [
+      'Private only: it holds other people\u2019s art, so it never goes on this public site.',
+      'The host takes 256 MiB per version and no .bin files.',
+      'Rebuild from full git history: a shallow clone gives wrong "added" dates.',
+    ],
+    where: ['<code>tools/art-library/</code> (its README has the rebuild and publish steps)'],
+  },
+];
+
+const FILES = [
+  ['Code, docs, approved concepts, decisions', 'The private GitHub repo <code>fluid-td</code>, branch main', 'The source of truth. Every thread merges into main. Old branches are tagged <code>archive/&lt;date&gt;/&lt;name&gt;</code> before deletion (<code>docs/archive.md</code>).'],
+  ['The public demo and this page', 'The <code>gh-pages</code> branch of <code>fluid-td-playtest</code>', 'Built from main. This page\u2019s source is <code>docs/pipelines/</code> in the repo.'],
+  ['Raw captures, boards, scripts, outside research', 'The Claude project\u2019s shared files', 'Only Claude threads reach them; anything that matters is copied into the repo. Other people\u2019s art stays here or on Yamato.'],
+  ['Claude\u2019s working notes', 'The Claude project\u2019s memory', 'One note per subject. The repo wins where they differ.'],
+  ['Videos, references for Mica, big files', 'Google Drive: Cisco\u2019s game account, folder Project Goo', 'Not Downloads. The Drive connector signs in to another account, so files hop: upload there, share, copy into Project Goo, trash the hop copy.'],
+  ['Live pages: the GDD, design board, labs, art library', 'claude.ai pages, folder Project Goo (and its archive)', 'Private; Cisco shares them. Retired pages move to the archive folder, links keep working.'],
+  ['Cisco\u2019s ideas and reference pictures', 'Yamato, his game studio folder', 'ideas.md is copied into the repo (<code>docs/ideas.md</code>). The reference pictures are other people\u2019s art: never committed or published.'],
+  ['Mica\u2019s unpushed work', 'Her worktrees on Yamato', 'Pushed to her branches when Cisco asks; the repo is the source of truth.'],
+];
+
+// ---------------------------------------------------------------------------
+// Drawing. Nothing below needs editing to change a pipeline.
+// ---------------------------------------------------------------------------
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const html = (tag, attrs = {}, inner = '') => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  e.innerHTML = inner;
+  return e;
+};
+const measure = document.createElement('canvas').getContext('2d');
+function wrap(text, font, max) {
+  measure.font = font;
+  const words = text.split(' '), lines = [];
+  let line = '';
+  for (const w of words) {
+    const t = line ? line + ' ' + w : w;
+    if (measure.measureText(t).width > max && line) { lines.push(line); line = w; } else line = t;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function lanesOf(p) {
+  const used = new Set();
+  for (const s of p.stages) { if (s.pick) used.add('cisco'); for (const b of s.boxes || []) used.add(b.who); }
+  return LANE_ORDER.filter(w => used.has(w));
+}
+function tint(hex, a) { return hex + Math.round(a * 255).toString(16).padStart(2, '0'); }
+
+const BOX_FONT = "700 14px 'Barlow Semi Condensed', system-ui, sans-serif";
+function drawPipeline(svg, p) {
+  const lanes = lanesOf(p);
+  const LANE_H = 64, GUT = 112, COL = 142, PICK = 58, BOX_W = 122, BOX_H = 46, PAD = 14;
+  const backs = p.stages.filter(s => s.back).length;
+  const height = PAD + lanes.length * LANE_H + (backs ? 40 : 0) + PAD;
+  // Column x positions.
+  let x = GUT + 8; const cols = [];
+  for (const s of p.stages) { const w = s.pick ? PICK : COL; cols.push({ x, w, cx: x + w / 2 }); x += w; }
+  const width = x + 26;
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  svg.setAttribute('width', width); svg.setAttribute('height', height);
+  svg.style.minWidth = Math.round(width * 0.85) + 'px';
+  svg.style.width = '100%'; svg.style.maxWidth = width + 'px'; svg.style.height = 'auto';
+  const laneY = w => PAD + lanes.indexOf(w) * LANE_H + LANE_H / 2;
+  const defs = el('defs', {}, svg);
+  const mk = (id, color) => {
+    const m = el('marker', { id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+    el('path', { d: 'M0,0 L10,5 L0,10 z', fill: color }, m);
+  };
+  mk('ar-' + p.id, '#c3d2ecb0'); mk('ab-' + p.id, '#ffda4cc0');
+  // Lane bands and labels.
+  lanes.forEach((w, i) => {
+    const y = PAD + i * LANE_H;
+    if (i % 2 === 0) el('rect', { x: 6, y, width: width - 12, height: LANE_H, rx: 10, fill: '#ffffff07' }, svg);
+    el('circle', { cx: 20, cy: y + LANE_H / 2, r: 5, fill: WHO[w].color }, svg);
+    const t = el('text', { x: 32, y: y + LANE_H / 2 + 4.5, fill: WHO[w].color, 'font-family': "'Barlow Semi Condensed', system-ui, sans-serif", 'font-weight': 700, 'font-size': 13.5 }, svg);
+    t.textContent = WHO[w].name;
+  });
+  // Nodes per column.
+  const nodes = p.stages.map((s, i) => {
+    const c = cols[i];
+    if (s.pick) return [{ who: 'cisco', pick: true, x0: c.cx - 17, x1: c.cx + 17, y: laneY('cisco'), cx: c.cx, label: s.pick }];
+    return s.boxes.map(b => ({ ...b, x0: c.cx - BOX_W / 2, x1: c.cx + BOX_W / 2, y: laneY(b.who), cx: c.cx }));
+  });
+  // Arrows between neighbouring columns (orthogonal, rounded corners).
+  const g = el('g', { fill: 'none', stroke: '#c3d2ec80', 'stroke-width': 1.6 }, svg);
+  const R = 7;
+  for (let i = 0; i + 1 < nodes.length; i++) {
+    for (const a of nodes[i]) for (const b of nodes[i + 1]) {
+      const sx = a.x1, sy = a.y, tx = b.x0 - 2, ty = b.y, mx = (sx + tx) / 2;
+      let d;
+      if (Math.abs(sy - ty) < 1) d = `M${sx},${sy} H${tx}`;
+      else {
+        const dir = ty > sy ? 1 : -1, r = Math.min(R, Math.abs(ty - sy) / 2, (tx - sx) / 2);
+        d = `M${sx},${sy} H${mx - r} Q${mx},${sy} ${mx},${sy + dir * r} V${ty - dir * r} Q${mx},${ty} ${mx + r},${ty} H${tx}`;
+      }
+      el('path', { d, 'marker-end': `url(#ar-${p.id})` }, g);
+    }
+  }
+  // Return arrows, along the bottom.
+  const by = PAD + lanes.length * LANE_H + 20;
+  p.stages.forEach((s, i) => {
+    if (!s.back) return;
+    const a = nodes[i][0], b = nodes[s.back.to][0];
+    const ay = a.y + (a.pick ? 17 : BOX_H / 2), bY = b.y + (b.pick ? 17 : BOX_H / 2) + 3;
+    const d = `M${a.cx},${ay} V${by - 8} Q${a.cx},${by} ${a.cx - 8},${by} H${b.cx + 8} Q${b.cx},${by} ${b.cx},${by - 8} V${bY}`;
+    el('path', { d, fill: 'none', stroke: '#ffda4cb0', 'stroke-width': 1.6, 'stroke-dasharray': '5 4', 'marker-end': `url(#ab-${p.id})` }, svg);
+    const lx = (a.cx + b.cx) / 2;
+    measure.font = "700 12px 'Barlow Semi Condensed', system-ui, sans-serif";
+    const lw = measure.measureText(s.back.label).width + 14;
+    el('rect', { x: lx - lw / 2, y: by - 9, width: lw, height: 18, rx: 9, fill: '#1a2546' }, svg);
+    const t = el('text', { x: lx, y: by + 4, 'text-anchor': 'middle', fill: '#ffda4c', 'font-family': "'Barlow Semi Condensed', system-ui, sans-serif", 'font-weight': 700, 'font-size': 12 }, svg);
+    t.textContent = s.back.label;
+  });
+  // Boxes and diamonds on top.
+  nodes.flat().forEach(n => {
+    if (n.pick) {
+      el('rect', { x: n.cx - 12, y: n.y - 12, width: 24, height: 24, rx: 4, transform: `rotate(45 ${n.cx} ${n.y})`, fill: '#ffda4c', stroke: '#bb6d29', 'stroke-width': 1.5 }, svg);
+      const t = el('text', { x: n.cx, y: n.y + 30, 'text-anchor': 'middle', fill: '#ffda4c', 'font-family': "'Barlow Semi Condensed', system-ui, sans-serif", 'font-weight': 700, 'font-size': 12 }, svg);
+      t.textContent = n.label;
+      return;
+    }
+    const c = WHO[n.who].color, gold = n.who === 'cisco';
+    el('rect', { x: n.x0, y: n.y - BOX_H / 2, width: BOX_W, height: BOX_H, rx: 11, fill: gold ? c : tint(c, .16), stroke: c, 'stroke-width': 1.6 }, svg);
+    const lines = wrap(n.label, BOX_FONT, BOX_W - 14).slice(0, 2);
+    const t = el('text', { x: n.cx, 'text-anchor': 'middle', fill: gold ? '#17213c' : '#fff9df', 'font-family': "'Barlow Semi Condensed', system-ui, sans-serif", 'font-weight': 700, 'font-size': 14 }, svg);
+    lines.forEach((ln, k) => {
+      const ts = el('tspan', { x: n.cx, y: n.y + 4.5 + (k - (lines.length - 1) / 2) * 15 }, t);
+      ts.textContent = ln;
+    });
+  });
+  const desc = p.stages.map((s, i) => s.pick ? `Cisco ${s.pick}` : s.boxes.map(b => `${WHO[b.who].name}: ${b.label}`).join(' and ')).join(', then ');
+  svg.setAttribute('aria-label', `${p.title}: ${desc}.`);
+}
+
+function drawOverview(svg) {
+  const COLW = 214, NODE_W = 190, NODE_H = 48, TOP = 54, ROW = 64, LEFT = 34;
+  const byGroup = GROUPS.map(gp => PIPELINES.filter(p => p.group === gp.id).concat(gp.id === 'keep' ? [{ id: 'files', title: 'Files and backups', group: 'keep', stages: [] }] : []));
+  const rows = Math.max(...byGroup.map(l => l.length));
+  const loopY = TOP + rows * ROW + 22;
+  const width = LEFT + GROUPS.length * COLW, height = loopY + 34;
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  svg.setAttribute('width', width); svg.setAttribute('height', height);
+  svg.style.minWidth = Math.round(width * 0.7) + 'px'; svg.style.width = '100%'; svg.style.maxWidth = width + 'px'; svg.style.height = 'auto';
+  const defs = el('defs', {}, svg);
+  const m = el('marker', { id: 'ov-ar', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+  el('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#c3d2ecc0' }, m);
+  const mg = el('marker', { id: 'ov-ag', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+  el('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#ffda4c' }, mg);
+  const pos = {};
+  GROUPS.forEach((gp, i) => {
+    const x = LEFT + i * COLW;
+    el('rect', { x: x - 6, y: 10, width: NODE_W + 12, height: TOP + rows * ROW - 14, rx: 14, fill: '#ffffff06' }, svg);
+    const t = el('text', { x: x + 4, y: 34, fill: '#ffda4c', 'font-family': "'Barlow Semi Condensed', system-ui, sans-serif", 'font-weight': 700, 'font-size': 13, 'letter-spacing': '2.4' }, svg);
+    t.textContent = gp.name.toUpperCase();
+    byGroup[i].forEach((p, j) => { pos[p.id] = { x, y: TOP + j * ROW, p }; });
+  });
+  const edge = (a, b, label) => {
+    const A = pos[a], B = pos[b];
+    let d;
+    if (A.x === B.x) { // same column, one row apart
+      const down = B.y > A.y, cx = A.x + NODE_W / 2;
+      d = down ? `M${cx},${A.y + NODE_H} V${B.y - 2}` : `M${cx},${A.y - 1} V${B.y + NODE_H + 2}`;
+    } else {
+      const sx = A.x + NODE_W, sy = A.y + NODE_H / 2, tx = B.x - 2, ty = B.y + NODE_H / 2, mx = (sx + tx) / 2;
+      d = `M${sx},${sy} C${mx},${sy} ${mx},${ty} ${tx},${ty}`;
+    }
+    el('path', { d, fill: 'none', stroke: '#c3d2ec90', 'stroke-width': 1.8, 'marker-end': 'url(#ov-ar)' }, svg);
+  };
+  [['research', 'concepts'], ['concepts', 'concept-3d'], ['concept-3d', 'animation'], ['concept-3d', 'mica'], ['animation', 'mica'], ['paint', 'tries'],
+   ['labs', 'tries'], ['tries', 'tests'], ['mica', 'tests'], ['tests', 'perf'], ['tests', 'release'], ['perf', 'release']].forEach(e => edge(...e));
+  // Feedback loop: Cisco's picks and verdicts feed the next idea.
+  const r = pos.release, s = pos.research;
+  const sx = r.x + NODE_W / 2, tx = s.x + NODE_W / 2;
+  const ex = LEFT - 20, ey = s.y + NODE_H / 2;
+  el('path', { d: `M${sx},${r.y + NODE_H} V${loopY - 10} Q${sx},${loopY} ${sx - 10},${loopY} H${ex + 10} Q${ex},${loopY} ${ex},${loopY - 10} V${ey + 10} Q${ex},${ey} ${ex + 10},${ey} H${s.x - 2}`,
+    fill: 'none', stroke: '#ffda4c', 'stroke-width': 1.8, 'stroke-dasharray': '6 5', 'marker-end': 'url(#ov-ag)' }, svg);
+  const lx = (sx + ex) / 2, label = 'Cisco plays it, picks and decides: his calls go into decisions.md and start the next idea';
+  measure.font = "700 13px 'Barlow Semi Condensed', system-ui, sans-serif";
+  const lw = measure.measureText(label).width + 18;
+  el('rect', { x: lx - lw / 2, y: loopY - 10, width: lw, height: 20, rx: 10, fill: '#1a2546' }, svg);
+  const lt = el('text', { x: lx, y: loopY + 4.5, 'text-anchor': 'middle', fill: '#ffda4c', 'font-family': "'Barlow Semi Condensed', system-ui, sans-serif", 'font-weight': 700, 'font-size': 13 }, svg);
+  lt.textContent = label;
+  // Keep collects from every step.
+  const k = pos.files, note = el('text', { x: k.x + NODE_W / 2, y: k.y + NODE_H + 30, 'text-anchor': 'middle', fill: '#8fa0c4', 'font-family': "'Barlow Semi Condensed', system-ui, sans-serif", 'font-weight': 700, 'font-size': 13 }, svg);
+  note.textContent = 'every step leaves its files here';
+  // Nodes.
+  for (const { x, y, p } of Object.values(pos)) {
+    const a = el('a', { href: '#' + p.id }, svg);
+    el('rect', { x, y, width: NODE_W, height: NODE_H, rx: 12, fill: '#2b3b62', stroke: '#101831', 'stroke-width': 2 }, a);
+    el('rect', { x: x + 1, y: y + 1, width: NODE_W - 2, height: 2, rx: 1, fill: '#a5c6ec50' }, a);
+    const t = el('text', { x: x + 12, y: y + 20, fill: '#fff9df', 'font-family': "'Barlow Semi Condensed', system-ui, sans-serif", 'font-weight': 700, 'font-size': 15 }, a);
+    t.textContent = p.title;
+    const lanes = p.id === 'files' ? ['claude', 'cisco', 'auto'] : lanesOf(p);
+    lanes.forEach((w, k) => el('circle', { cx: x + 17 + k * 13, cy: y + 34, r: 4.5, fill: WHO[w].color }, a));
+  }
+}
+
+function chips(whos) {
+  return '<span class="chips">' + whos.map(w => `<span class="chip" style="background:${WHO[w].color}">${WHO[w].name}</span>`).join('') + '</span>';
+}
+function dots(whos) {
+  return '<span class="minidots" aria-hidden="true">' + whos.map(w => `<i style="background:${WHO[w].color}"></i>`).join('') + '</span>';
+}
+
+function build() {
+  document.getElementById('stamp').textContent = 'Updated ' + UPDATED + ' · ' + PIPELINES.length + ' pipelines';
+  // Who does what.
+  const who = document.getElementById('who');
+  for (const w of LANE_ORDER) who.appendChild(html('div', {}, `<i class="dot" style="background:${WHO[w].color}"></i><b>${WHO[w].name}</b><span>${WHO[w].role}</span>`));
+  // The list.
+  const body = document.getElementById('list-body');
+  for (const gp of GROUPS) {
+    body.appendChild(html('tr', { class: 'grp' }, `<td colspan="4">${gp.name}</td>`));
+    for (const p of PIPELINES.filter(q => q.group === gp.id))
+      body.appendChild(html('tr', {}, `<td><a href="#${p.id}">${p.title}</a> ${dots(lanesOf(p))}</td><td>${p.summary}</td><td><span class="pill ${p.state[0]}">${p.state[1]}</span></td><td>${p.doc}</td>`));
+    if (gp.id === 'keep') body.appendChild(html('tr', {}, `<td><a href="#files">Files and backups</a></td><td>Where each kind of file lives and how it is backed up.</td><td><span class="pill use">In use</span></td><td><code>README.md</code>, Outside the repo</td>`));
+  }
+  // Each pipeline.
+  const pipes = document.getElementById('pipes');
+  for (const p of PIPELINES) {
+    const sec = html('section', { class: 'block shell pipe', id: p.id, 'aria-labelledby': p.id + '-h' });
+    const group = GROUPS.find(g => g.id === p.group).name;
+    let steps = '';
+    for (const s of p.stages) {
+      if (s.pick) steps += `<li class="pick"><span>${chips(['cisco'])}<b>${s.pick[0].toUpperCase() + s.pick.slice(1)}.</b> <span class="t">${s.text}</span></span></li>`;
+      else steps += `<li><span>${chips([...new Set(s.boxes.map(b => b.who))])}<b>${[...new Set(s.boxes.map(b => b.label))].join(' / ')}.</b> <span class="t">${s.text}</span></span></li>`;
+    }
+    const score = p.score ? `<div class="score">${p.score.map(([step, w]) => `<div>${step}<b style="color:${WHO[w.toLowerCase()].color}">${w}</b></div>`).join('')}</div>` : '';
+    sec.innerHTML = `
+      <header><span class="tag">${group}</span><h2 id="${p.id}-h">${p.title}</h2><span class="pill ${p.state[0]}">${p.state[1]}</span></header>
+      <p class="sub">${p.summary}</p>
+      <div class="scroll"><svg role="img"></svg></div>
+      ${score ? '<h3>Who won each step of the bake-off</h3>' + score : ''}
+      <div class="cols">
+        <div><h3>Steps</h3><ol class="steps">${steps}</ol></div>
+        <div><h3>Rules</h3><ul class="rules">${p.rules.map(r => `<li>${r}</li>`).join('')}</ul>
+        <h3>Where it lives</h3><ul class="where">${p.where.map(r => `<li>${r}</li>`).join('')}</ul></div>
+      </div>`;
+    pipes.appendChild(sec);
+    drawPipeline(sec.querySelector('svg'), p);
+  }
+  // Files.
+  const fb = document.getElementById('files-body');
+  for (const [what, where, note] of FILES) fb.appendChild(html('tr', {}, `<td>${what}</td><td>${where}</td><td>${note}</td>`));
+  drawOverview(document.getElementById('overview'));
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+// Load the fonts before measuring labels, so boxes wrap with the real widths.
+const FONTS = ["700 13.5px 'Barlow Semi Condensed'", "400 16px 'Atkinson Hyperlegible'", "700 16px 'Atkinson Hyperlegible'", "600 16px Fredoka"];
+Promise.all(document.fonts ? FONTS.map(f => document.fonts.load(f).catch(() => null)) : []).then(build, build);
+</script>
+</body>
+</html>
