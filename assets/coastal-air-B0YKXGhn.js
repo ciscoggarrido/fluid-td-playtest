@@ -7,16 +7,17 @@ import{E as e,Gn as t,Ir as n,Lr as r,Lt as i,N as a,O as o,X as s,_t as c,cn as
   float caDriftMask=smoothstep(-.12,.29,fsMeadow.y+.42*caGround.x+.17*fsLow.x);
   float caBent=caDriftMask*(.6+.4*caGust)*(1.-caWall);
   vec2 caLocks=caWorld+caGround*.83+.12*fsLow+.06*caLee*caGust;
+  vec4 caBlades=texture2D(caBladeMap,caLocks/24.);
+  // Under the fur coat (island-turf.ts) the painted blades, weeds and
+  // flowers stay out of the ground and its bake: the coat draws its own
+  // flowers (D415), and painted marks only showed through as blotches.
+  #ifdef GRASS_COAT
+    caBlades*=1.-grassCoat(here.xz);
+  #endif
   #ifdef GRASS_BAKE
-    // The bake under the fur coat reads the sharpest brush, so each small
-    // flower still marks its own texel (grass-field.ts groundAlbedo).
-    vec4 caBlades=texture2D(caBladeMap,caLocks/24.,-8.*grassBake);
-  #else
-    vec4 caBlades=texture2D(caBladeMap,caLocks/24.);
+    caBlades*=1.-grassBake;
   #endif
   float caLavish=(.22+.78*caDriftMask)*(1.-caWall);
-  #define GRASS_FLOWERS
-  float grassFlower=caLavish*max(caBlades.b,caBlades.a);
   fsGreen*=1.+(.135*caGust-.043)*caDriftMask;
   fsGreen*=1.-caLavish*.51*caBlades.r;
   fsGreen+=vec3(.385,.31,.043)*caBlades.g*caBent;

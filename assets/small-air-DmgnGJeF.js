@@ -1,4 +1,4 @@
-import{J as e,Lr as t,Lt as n,Ot as r,a as i,cn as a,jt as o,kt as s,nt as c,rr as l,u}from"./three.core-CEy7EBSR.js";import{t as d}from"./coastal-air-DphgHDdh.js";function f(e,t,n){let r=e.onBeforeCompile,i=e.customProgramCacheKey,a=i.call(e)+`-shelves-`+t;return e.customProgramCacheKey=()=>a,e.onBeforeCompile=function(e,t){r.call(this,e,t),n.call(this,e,t)},e.needsUpdate=!0,()=>{e.dispose(),e.onBeforeCompile=r,e.customProgramCacheKey=i,e.needsUpdate=!0}}var p=`
+import{J as e,Lr as t,Lt as n,Ot as r,a as i,cn as a,jt as o,kt as s,nt as c,rr as l,u}from"./three.core-CEy7EBSR.js";import{t as d}from"./coastal-air-B0YKXGhn.js";function f(e,t,n){let r=e.onBeforeCompile,i=e.customProgramCacheKey,a=i.call(e)+`-shelves-`+t;return e.customProgramCacheKey=()=>a,e.onBeforeCompile=function(e,t){r.call(this,e,t),n.call(this,e,t)},e.needsUpdate=!0,()=>{e.dispose(),e.onBeforeCompile=r,e.customProgramCacheKey=i,e.needsUpdate=!0}}var p=`
   #if defined(USE_INSTANCING) || defined(USE_BATCHING)
     #ifdef USE_BATCHING
       mat4 saMatrix=batchingMatrix;
