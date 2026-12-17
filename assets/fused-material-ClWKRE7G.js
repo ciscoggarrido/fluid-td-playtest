@@ -195,9 +195,9 @@ import{Ir as e,Lt as t,O as n,_t as r,qn as i,vt as a}from"./three.core-CEy7EBSR
 `+t.vertexShader.replace(`#include <begin_vertex>`,`#include <begin_vertex>
 here=position; fsFace=facies; fsEdge=contour; fsIndigo=indigoDepth;`),t.fragmentShader=m+h+t.fragmentShader,r&&(t.uniforms.uPoolCut={value:r},t.fragmentShader=`uniform vec3 uPoolCut;
 `+t.fragmentShader.replace(`#include <color_fragment>`,`#include <color_fragment>
-if(length(here.xz-uPoolCut.xy)<uPoolCut.z) discard;`)),a)a.compile(t);else{let e=u.get(o);t.uniforms.groundPigment={value:(e?.pigment??p)()},t.fragmentShader=`uniform sampler2D groundPigment;
+if(length(here.xz-uPoolCut.xy)<uPoolCut.z) discard;`)),!a||a.keepTurf){let e=u.get(o);t.uniforms.groundPigment={value:(e?.pigment??p)()},t.fragmentShader=`uniform sampler2D groundPigment;
 `+t.fragmentShader.replace(`#include <roughnessmap_fragment>`,`#include <roughnessmap_fragment>
-`+(e?.glsl??g))}t.fragmentShader=t.fragmentShader.replace(`// SPILLWAY_BANK_MATERIAL`,_).replace(`#include <emissivemap_fragment>`,`#include <emissivemap_fragment>
+`+(e?.glsl??g))}a?.compile(t),t.fragmentShader=t.fragmentShader.replace(`// SPILLWAY_BANK_MATERIAL`,_).replace(`#include <emissivemap_fragment>`,`#include <emissivemap_fragment>
 float mineralEdge=sin(here.x*21.+here.z*18.+here.y*14.);
 totalEmissiveRadiance+=vec3(.18,.032,.46)*smoothstep(.13,.5,fsIndigo)*(1.-smoothstep(.61,.96,fsIndigo))*(.21+.23*mineralEdge*mineralEdge);`).replace(`#include <normal_fragment_maps>`,`#include <normal_fragment_maps>
 normal=fsRelief(normal,-vViewPosition,fsBump*2.);`),i?.(t)},{material:o,setGrid:e=>{s.value=+e},dispose:()=>{l.dispose(),o.dispose()}}}export{u as n,v as t};

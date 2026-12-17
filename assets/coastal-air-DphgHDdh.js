@@ -1,4 +1,4 @@
-import{E as e,Gn as t,Ir as n,Lr as r,Lt as i,N as a,O as o,X as s,_t as c,cn as l,jt as u,kt as d,nt as f,qn as p,s as m,vt as h}from"./three.core-CEy7EBSR.js";import{c as g,i as _,n as v,s as y}from"./island-light-BYQujw2z.js";import{n as b,t as x}from"./ground-pigment-UR7lflG2.js";import{n as S}from"./fused-material-_A9fJKuF.js";var C=512,w;function T(){let e=new Uint8Array(C*C*4),{min:t,max:n,floor:r,ceil:i,abs:a,sin:o,cos:s,sqrt:c}=Math,l=0x75d146a7;function u(){return l=Math.imul(l,1664525)+0x3c6ef35f>>>0,l/4294967296}function d(l,u,d,f,p,m,h){let g=s(p),_=o(p),v=a(d*g)+a(f*_)+1,y=a(d*_)+a(f*g)+1;for(let a=r(u-y);a<=i(u+y);a++)for(let o=r(l-v);o<=i(l+v);o++){let r=o-l,i=a-u,s=(r*g+i*_)/d,p=(i*g-r*_)/f,v=1-c(s*s+p*p);if(v<-.5)continue;let y=4*((a&511)*C+(o&511))+m;e[y]=n(e[y],Math.round(h*t(1,n(0,v*t(d,f)+.5))))}}for(let e=0;e<190;e++){let t=u()*C,n=u()*C,i=-.44+.4*(u()-.5),a=3+r(13*u());for(let r=0;r<a;r++){let r=t+56*(u()-.5),a=n+22*(u()-.5)-.38*(r-t),c=2+u()*3.2;d(r-1,a+1,c*1.7,2.4,i,0,180);for(let e=0;e<3;e++){let t=i+(e-1)*.52+.22*(u()-.5),n=c*(.52+.5*u());d(r+n*s(t),a+n*o(t),n,1.22,t,1,125+130*u())}if(!(e%4||u()<.52)){for(let e=0;e<3;e++){let t=e*2.0944+.3;d(r+1.6*s(t),a-1.6+1.6*o(t),1.6,1.19,t,2,245)}d(r,a-1.5,1.46,1.4,0,3,255)}}}return e}function E(){let e=new o(w??=T(),C,C);return e.name=`Island grass and flowers`,e.generateMipmaps=!0,e.wrapS=e.wrapT=p,e.minFilter=h,e.magFilter=c,e.needsUpdate=!0,e}var D=`
+import{E as e,Gn as t,Ir as n,Lr as r,Lt as i,N as a,O as o,X as s,_t as c,cn as l,jt as u,kt as d,nt as f,qn as p,s as m,vt as h}from"./three.core-CEy7EBSR.js";import{c as g,i as _,n as v,s as y}from"./island-light-BYQujw2z.js";import{n as b,t as x}from"./ground-pigment-UR7lflG2.js";import{n as S}from"./fused-material-ClWKRE7G.js";var C=512,w;function T(){let e=new Uint8Array(C*C*4),{min:t,max:n,floor:r,ceil:i,abs:a,sin:o,cos:s,sqrt:c}=Math,l=0x75d146a7;function u(){return l=Math.imul(l,1664525)+0x3c6ef35f>>>0,l/4294967296}function d(l,u,d,f,p,m,h){let g=s(p),_=o(p),v=a(d*g)+a(f*_)+1,y=a(d*_)+a(f*g)+1;for(let a=r(u-y);a<=i(u+y);a++)for(let o=r(l-v);o<=i(l+v);o++){let r=o-l,i=a-u,s=(r*g+i*_)/d,p=(i*g-r*_)/f,v=1-c(s*s+p*p);if(v<-.5)continue;let y=4*((a&511)*C+(o&511))+m;e[y]=n(e[y],Math.round(h*t(1,n(0,v*t(d,f)+.5))))}}for(let e=0;e<190;e++){let t=u()*C,n=u()*C,i=-.44+.4*(u()-.5),a=3+r(13*u());for(let r=0;r<a;r++){let r=t+56*(u()-.5),a=n+22*(u()-.5)-.38*(r-t),c=2+u()*3.2;d(r-1,a+1,c*1.7,2.4,i,0,180);for(let e=0;e<3;e++){let t=i+(e-1)*.52+.22*(u()-.5),n=c*(.52+.5*u());d(r+n*s(t),a+n*o(t),n,1.22,t,1,125+130*u())}if(!(e%4||u()<.52)){for(let e=0;e<3;e++){let t=e*2.0944+.3;d(r+1.6*s(t),a-1.6+1.6*o(t),1.6,1.19,t,2,245)}d(r,a-1.5,1.46,1.4,0,3,255)}}}return e}function E(){let e=new o(w??=T(),C,C);return e.name=`Island grass and flowers`,e.generateMipmaps=!0,e.wrapS=e.wrapT=p,e.minFilter=h,e.magFilter=c,e.needsUpdate=!0,e}var D=`
   vec2 caLee=vec2(.92,-.39);
   float caAlong=dot(caWorld,caLee);
   float caAcross=dot(caWorld,vec2(.39,.92));
@@ -7,8 +7,16 @@ import{E as e,Gn as t,Ir as n,Lr as r,Lt as i,N as a,O as o,X as s,_t as c,cn as
   float caDriftMask=smoothstep(-.12,.29,fsMeadow.y+.42*caGround.x+.17*fsLow.x);
   float caBent=caDriftMask*(.6+.4*caGust)*(1.-caWall);
   vec2 caLocks=caWorld+caGround*.83+.12*fsLow+.06*caLee*caGust;
-  vec4 caBlades=texture2D(caBladeMap,caLocks/24.);
+  #ifdef GRASS_BAKE
+    // The bake under the fur coat reads the sharpest brush, so each small
+    // flower still marks its own texel (grass-field.ts groundAlbedo).
+    vec4 caBlades=texture2D(caBladeMap,caLocks/24.,-8.*grassBake);
+  #else
+    vec4 caBlades=texture2D(caBladeMap,caLocks/24.);
+  #endif
   float caLavish=(.22+.78*caDriftMask)*(1.-caWall);
+  #define GRASS_FLOWERS
+  float grassFlower=caLavish*max(caBlades.b,caBlades.a);
   fsGreen*=1.+(.135*caGust-.043)*caDriftMask;
   fsGreen*=1.-caLavish*.51*caBlades.r;
   fsGreen+=vec3(.385,.31,.043)*caBlades.g*caBent;
@@ -23,7 +31,7 @@ import{E as e,Gn as t,Ir as n,Lr as r,Lt as i,N as a,O as o,X as s,_t as c,cn as
   `},A=`
   uniform vec2 caOrigin,caBedSize;
   uniform sampler2D caBed,caHorizon,caBladeMap;
-  uniform float caClock, caIsland;
+  uniform float caClock, caIsland, caPaintedClouds;
   uniform highp sampler3D caSpray;
   uniform vec3 caMin, caExtent;
 `,j=`
@@ -146,7 +154,9 @@ import{E as e,Gn as t,Ir as n,Lr as r,Lt as i,N as a,O as o,X as s,_t as c,cn as
   // Broad thin cloud shadows stay below combat contrast. Reduced motion
   // freezes them via the existing scene clock.
   vec2 caWindFront=caWorld*vec2(.049,.035)-vec2(.018,.012)*caClock;
-  float caCloud=smoothstep(.03,.46,fsDye(caWindFront+vec2(.71,.22)).x+.088*caGround.y);
+  // The mission's E1 weather casts real cloud shadows on Preview maps, so
+  // these painted ones stand down there (caPaintedClouds 0).
+  float caCloud=caPaintedClouds*smoothstep(.03,.46,fsDye(caWindFront+vec2(.71,.22)).x+.088*caGround.y);
   caMat*=mix(vec3(1.),vec3(.931,.954,.984),caCloud*(1.-.54*caRain));
   diffuseColor.rgb=mix(caMat,diffuseColor.rgb,smoothstep(.0,.15,fsIndigo));
   roughnessFactor=mix(roughnessFactor,.49,caWet*.87);
@@ -163,6 +173,6 @@ import{E as e,Gn as t,Ir as n,Lr as r,Lt as i,N as a,O as o,X as s,_t as c,cn as
       dot(normalize(instanceMatrix[2].xyz),draft));
     transformed.xz+=axis*(bend*wave);
   #endif
-`;function P(e,t,r,o,c){let p=r.getObjectByName(`Quarry wall faces`);if(!(p instanceof d)||!(p.material instanceof i))return;let m=p.material,h=[];for(let e of t.children){if(e instanceof a){let t=e.color.clone(),n=e.intensity,r=e.shadow.radius;e.color.setHex(0xffedcc),e.intensity=2.73,e.shadow.radius=1.86,h.push(()=>{e.color.copy(t),e.intensity=n,e.shadow.radius=r})}if(e instanceof s){let t=e.color.clone(),n=e.groundColor.clone(),r=e.intensity;e.color.setHex(0xb2deff),e.groundColor.setHex(0xe0b9a2),e.intensity=1.31,h.push(()=>{e.color.copy(t),e.groundColor.copy(n),e.intensity=r})}}let y=O(c),b={value:new n(e.x,e.z)},x={value:0},C={value:e.map===`small`?0:e.map===`crown`?1:2},w={value:y.texture},T={value:y.origin},D={value:y.span},P=_(m),F={value:E()};h.push(()=>F.value.dispose()),S.set(m,k),h.push(()=>{g.delete(m),S.delete(m)});let I=m.onBeforeCompile,L=m.customProgramCacheKey;m.customProgramCacheKey=()=>L.call(m)+`-coastal-air-6`,m.onBeforeCompile=function(e,t){I.call(this,e,t),Object.assign(e.uniforms,{caBladeMap:F,caHorizon:v(m),caBed:P.map,caBedSize:P.size,caOrigin:b,caClock:x,caIsland:C,caSpray:w,caMin:T,caExtent:D}),e.fragmentShader=A+e.fragmentShader.replace(`// COAST_PIGMENT`,j).replace(`// COAST_WEATHER`,M)},m.needsUpdate=!0,h.push(()=>{m.dispose(),m.onBeforeCompile=I,m.customProgramCacheKey=L,m.needsUpdate=!0});for(let e of o.children){if(!(e instanceof f)||!/(oat|jade|iris)$/.test(e.name))continue;let t=new u({depthPacking:l,side:2}),n=e.customDepthMaterial;e.customDepthMaterial=t;for(let n of[e.material,t]){let e=n.customProgramCacheKey,t=n.onBeforeCompile;h.push(()=>{n.customProgramCacheKey=e,n.onBeforeCompile=t,n.needsUpdate=!0}),n.customProgramCacheKey=()=>`waterside-breeze`,n.onBeforeCompile=e=>{Object.assign(e.uniforms,{caOrigin:b,caClock:x}),e.vertexShader=`uniform vec2 caOrigin;uniform float caClock;
+`,P={value:1};function F(e,t,r,o,c){let p=r.getObjectByName(`Quarry wall faces`);if(!(p instanceof d)||!(p.material instanceof i))return;let m=p.material,h=[];for(let e of t.children){if(e instanceof a){let t=e.color.clone(),n=e.intensity,r=e.shadow.radius;e.color.setHex(0xffedcc),e.intensity=2.73,e.shadow.radius=1.86,h.push(()=>{e.color.copy(t),e.intensity=n,e.shadow.radius=r})}if(e instanceof s){let t=e.color.clone(),n=e.groundColor.clone(),r=e.intensity;e.color.setHex(0xb2deff),e.groundColor.setHex(0xe0b9a2),e.intensity=1.31,h.push(()=>{e.color.copy(t),e.groundColor.copy(n),e.intensity=r})}}let y=O(c),b={value:new n(e.x,e.z)},x={value:0},C={value:e.map===`small`?0:e.map===`crown`?1:2},w={value:y.texture},T={value:y.origin},D={value:y.span},F=_(m),I={value:E()};h.push(()=>I.value.dispose()),S.set(m,k),h.push(()=>{g.delete(m),S.delete(m)});let L=m.onBeforeCompile,R=m.customProgramCacheKey;m.customProgramCacheKey=()=>R.call(m)+`-coastal-air-6`,m.onBeforeCompile=function(e,t){L.call(this,e,t),Object.assign(e.uniforms,{caBladeMap:I,caHorizon:v(m),caBed:F.map,caBedSize:F.size,caOrigin:b,caClock:x,caIsland:C,caSpray:w,caMin:T,caExtent:D,caPaintedClouds:P}),e.fragmentShader=A+e.fragmentShader.replace(`// COAST_PIGMENT`,j).replace(`// COAST_WEATHER`,M)},m.needsUpdate=!0,h.push(()=>{m.dispose(),m.onBeforeCompile=L,m.customProgramCacheKey=R,m.needsUpdate=!0});for(let e of o.children){if(!(e instanceof f)||!/(oat|jade|iris)$/.test(e.name))continue;let t=new u({depthPacking:l,side:2}),n=e.customDepthMaterial;e.customDepthMaterial=t;for(let n of[e.material,t]){let e=n.customProgramCacheKey,t=n.onBeforeCompile;h.push(()=>{n.customProgramCacheKey=e,n.onBeforeCompile=t,n.needsUpdate=!0}),n.customProgramCacheKey=()=>`waterside-breeze`,n.onBeforeCompile=e=>{Object.assign(e.uniforms,{caOrigin:b,caClock:x}),e.vertexShader=`uniform vec2 caOrigin;uniform float caClock;
 `+e.vertexShader.replace(`#include <begin_vertex>`,`#include <begin_vertex>
-`+N)},n.needsUpdate=!0}h.push(()=>{t.dispose(),e.customDepthMaterial=n})}return{get spray(){return y},update(e,t){x.value=e,t!==c&&(c=t,y.texture.dispose(),y=O(c),w.value=y.texture,T.value=y.origin,D.value=y.span)},dispose(){y.texture.dispose();for(let e of h.splice(0))e()}}}export{P as t};
+`+N)},n.needsUpdate=!0}h.push(()=>{t.dispose(),e.customDepthMaterial=n})}return{get spray(){return y},update(e,t){x.value=e,t!==c&&(c=t,y.texture.dispose(),y=O(c),w.value=y.texture,T.value=y.origin,D.value=y.span)},dispose(){y.texture.dispose();for(let e of h.splice(0))e()}}}export{P as n,F as t};
