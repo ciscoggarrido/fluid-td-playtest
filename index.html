@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-quarry-demo data-demo-map="fused" data-build="ecf792b" lang="en">
+<html data-quarry-demo data-demo-map="fused" data-build="f05922d" lang="en">
   <head>
 <script>
   const params = new URLSearchParams(location.search);
@@ -14,9 +14,10 @@
     <meta name="theme-color" content="#16213d">
     <meta name="description" content="Play the Project Goo demo. Defend Fused Shelves or the Crown Lagoon and Three Continents previews against the goo, charge the Gates and escape through the rift.">
     <title>Project Goo · Playtest</title>
-    <script type="module" crossorigin src="./assets/play-DVciwu3p.js"></script>
+    <script type="module" crossorigin src="./assets/play-BmIrieAh.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="stylesheet" crossorigin href="./assets/play-uoW_lGTI.css">
+    <link rel="modulepreload" crossorigin href="./assets/music-CLfQbtCy.js">
+    <link rel="stylesheet" crossorigin href="./assets/play-Oa0yq5lk.css">
   </head>
   <body>
     <!-- A real frame of Fused Shelves, drifting slowly behind the menu. -->
@@ -85,6 +86,8 @@
           </button>
         </div>
         <p class="build-line"><span>Build <b class="build-id">local</b></span><span>Desktop browser with a mouse</span></p>
+        <!-- Temp music, private builds only (the public stage has no music files). -->
+        <button id="music" class="music-toggle" type="button" aria-pressed="true" hidden>Music on</button>
       </nav>
 
       <!-- The newest Updates entry, so returning playtesters see what changed. -->
