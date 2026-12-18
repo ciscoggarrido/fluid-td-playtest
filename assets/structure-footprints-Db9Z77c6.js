@@ -333,6 +333,9 @@ void paintRange(inout vec3 lit, vec2 p){
   const vec3 primrose=vec3(1.54,1.29,.33);
   const vec3 coral=vec3(1.38,.18,.124);
   float wash=0.,edge=0.,under=0.,skyEdge=0.,shieldEdge=0.;
+  // Read once, outside the loop: a texture read with derivatives inside a loop of varying length is
+  // undefined on Direct3D (HLSL warning X3595), and the read doesn't depend on the range.
+  float shade=texture2D(planField,p/vec2(${_}.,${S}.)).b;
   for(int i=0;i<rangeCount;i++){
     ivec2 cell=ivec2(2*(i%${_}),i/${_});
     vec4 site=texelFetch(rangeAtlas,cell,0);
@@ -379,7 +382,6 @@ void paintRange(inout vec3 lit, vec2 p){
     float angle=d>.0001?atan(v.x,v.y):0.;
     float cycle=fract(.5+angle/6.28318531);
     float reveal=hover&&grow<1.?1.-smoothstep(grow-.02,grow,cycle):1.;
-    float shade=texture2D(planField,p/vec2(${_}.,${S}.)).b;
     float activeArea=inside*(1.-shade);
     float glow=1.-smoothstep(.0,min(1.32,.22+site.z*.09),max(0.,dist));
     float tint=hover?0.:spot?.022:roam||shield?.047:.105;
