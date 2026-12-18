@@ -1,10 +1,10 @@
-import{$r as e,Ja as t,Rn as n,Rt as r,U as i,_r as a,ar as o,ft as s,io as c,ir as l,jr as u,qi as ee,ro as d,sn as te,ta as ne,zi as re}from"./three.core-DYovrwfO.js";import{f as ie}from"./surface-C9_i2PwL.js";import{i as ae}from"./headquarters-CTFghMrd.js";import{t as f}from"./world-BQ_UR_Jy.js";import{A as oe,D as p,E as se,F as m,G as ce,I as le,L as ue,M as de,W as fe,_ as pe,c as h,d as me,f as he,j as ge,k as _e,m as ve,o as g,p as ye,s as _,t as be,w as xe}from"./variant-network-Bbr7SODD.js";import{d as Se,m as Ce}from"./network-BujUJ8es.js";var v={},we=new Map;function Te(e,t=0){let n=m(e),r=se(e,t),i=e+`:`+(e===`bloom`||e===`foundry`||e===`belt`?t:e===`heliport`||n||r?t%2:0),a=we.get(i);if(a)return a;let o=[],s=ge(e);for(let i=0;i<g;i++){let a=ye(i)-(s||n&&t%2==1||r&&r.w%2==0?1:0),c=ve(i)-(s||n&&t%2==0||r&&r.d%2==0?1:0),l=pe(e,a,c,0,[],()=>!1,t);if(l.reason||l.pad?.x!==a||l.pad.z!==c)continue;let u=xe(e,a,c,t),ee=p(e)?oe(e,a,c,t):e===`heliport`?ce(a,c,t):n?ue(a,c,t):s?de(a,c):[{x:a,z:c}];o.push({i,foot:ee.map(e=>he(e.x,e.z)),ink:u&&u.high-u.low>.045?2:1})}return we.set(i,o),o}function Ee(e,t,n,r){let i=new Uint8Array(g);for(let t of n)t.health>0&&!(e===`belt`&&t.pipe)&&t.x>=0&&t.z>=0&&t.x<h*2&&t.z<_*2&&(i[he(t.x,t.z)]=1);let a=new Int8Array(g),o=new Uint8Array(g),s=0,c=0;for(let{i:n,foot:l,ink:u}of Te(e,t))l.some(e=>i[e]||(a[e]||=r(ye(e),ve(e))?1:-1)===1)||(o[n]=u,s++,u===2&&c++);return{field:o,available:s,leveling:c,dots:ge(e)||e===`heliport`||m(e)||p(e)}}var y=new Uint8Array(g),b=new s(y,h,_,re,t);b.minFilter=b.magFilter=a,b.generateMipmaps=!1,b.needsUpdate=!0;var De={value:b},Oe={value:0};function ke(e,t,n=0){let r=t?se(t,n):null;if(Oe.value=e?r?r.w%2?r.d%2?2:4:r.d%2?5:3:e.dots?t===`heliport`?2:m(t??``)?4+n%2:3:1:0,e)for(let t=0;t<g;t++){let n=e.field[t]*105;if(y[t]!==n){for(let n=t;n<g;n++)y[n]=e.field[n]*105;b.needsUpdate=!0;break}}}var Ae=`
+import{$r as e,Dt as t,Ja as n,Rn as r,Rt as i,U as a,_r as o,ar as s,ft as c,io as l,ir as u,jr as d,qi as ee,ro as f,sn as te,ta as p,zi as ne}from"./three.core-DYovrwfO.js";import{f as re}from"./surface-C9_i2PwL.js";import{i as ie}from"./headquarters-CTFghMrd.js";import{t as m}from"./world-BQ_UR_Jy.js";import{A as ae,D as h,E as oe,F as g,G as se,I as ce,L as le,M as ue,W as de,_ as fe,c as _,d as pe,f as me,j as v,k as he,m as y,o as b,p as x,s as S,t as ge,w as _e}from"./variant-network-Bbr7SODD.js";import{d as ve,m as ye}from"./network-BujUJ8es.js";var C={},be=new Map;function xe(e,t=0){let n=g(e),r=oe(e,t),i=e+`:`+(e===`bloom`||e===`foundry`||e===`belt`?t:e===`heliport`||n||r?t%2:0),a=be.get(i);if(a)return a;let o=[],s=v(e);for(let i=0;i<b;i++){let a=x(i)-(s||n&&t%2==1||r&&r.w%2==0?1:0),c=y(i)-(s||n&&t%2==0||r&&r.d%2==0?1:0),l=fe(e,a,c,0,[],()=>!1,t);if(l.reason||l.pad?.x!==a||l.pad.z!==c)continue;let u=_e(e,a,c,t),d=h(e)?ae(e,a,c,t):e===`heliport`?se(a,c,t):n?le(a,c,t):s?ue(a,c):[{x:a,z:c}];o.push({i,foot:d.map(e=>me(e.x,e.z)),ink:u&&u.high-u.low>.045?2:1})}return be.set(i,o),o}function Se(e,t,n,r){let i=new Uint8Array(b);for(let t of n)t.health>0&&!(e===`belt`&&t.pipe)&&t.x>=0&&t.z>=0&&t.x<_*2&&t.z<S*2&&(i[me(t.x,t.z)]=1);let a=new Int8Array(b),o=new Uint8Array(b),s=0,c=0;for(let{i:n,foot:l,ink:u}of xe(e,t))l.some(e=>i[e]||(a[e]||=r(x(e),y(e))?1:-1)===1)||(o[n]=u,s++,u===2&&c++);return{field:o,available:s,leveling:c,dots:v(e)||e===`heliport`||g(e)||h(e)}}var Ce=new Uint8Array(b),w=new c(Ce,_,S,ne,n);w.minFilter=w.magFilter=o,w.generateMipmaps=!1,w.needsUpdate=!0;var we={value:w},Te={value:0};function Ee(e,t,n=0){let r=t?oe(t,n):null;if(Te.value=e?r?r.w%2?r.d%2?2:4:r.d%2?5:3:e.dots?t===`heliport`?2:g(t??``)?4+n%2:3:1:0,e)for(let t=0;t<b;t++){let n=e.field[t]*105;if(Ce[t]!==n){for(let n=t;n<b;n++)Ce[n]=e.field[n]*105;w.needsUpdate=!0;break}}}var De=`
 uniform sampler2D surveyInk;
 uniform float surveyShape;
 void paintBuildSurvey(inout vec3 lit,vec3 world){
   if(surveyShape<.5||world.y<.04)return;
   vec2 p=world.xz;
-  vec2 extent=vec2(${h}.,${_}.);
+  vec2 extent=vec2(${_}.,${S}.);
   vec2 seam=surveyShape>4.5?vec2(.5,0.):surveyShape>3.5?vec2(0.,.5):surveyShape>2.5?vec2(.5):vec2(0.);
   vec2 tile=floor(p+seam);
   if(any(lessThan(tile,vec2(0.)))||any(greaterThanEqual(tile,extent)))return;
@@ -33,7 +33,7 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
     lit=mix(lit,rim,diamond*.82);
   }
 }
-`,x={none:0,starved:1,offline:2,paused:3,waiting:4,dry:5},je=class{critical=!1;building=!1;starving=!1;offline=!1;paused=!1;speed=1;waiting=!1;dry=!1;read(e,t,n){this.critical=e.health>0&&e.health<.3,this.building=e.progress<1,this.starving=!!e.starved,this.offline=!e.online,this.paused=e.mode===`hold`||n===`off`,this.dry=t===`offline`&&e.online,this.waiting=t===`queued`,this.speed=this.offline||this.paused?0:Se(e)}showBuild(e){return this.building&&(e||!this.critical&&!this.starving)}dial(e,t){if(e.x=e.y=e.z=x.none,this.critical&&!t||this.building&&!this.starving)return!1;if(this.starving&&(e.x=x.starved),this.offline||this.dry){let n=this.offline?x.offline:x.dry;e.x?t&&(e.y=n):e.x=n}return this.paused&&(e.x?t&&!e.y?e.y=x.paused:t&&(e.z=x.paused):e.x=x.paused),!e.x&&this.waiting&&(e.x=x.waiting),!!e.x}lamp(e){if(!this.building&&(this.offline||this.starving)){if(this.offline)e.color.setHex(2701129),e.emissiveIntensity=0;else{let t=Math.max(e.color.r,e.color.g,e.color.b);t>.21&&e.color.multiplyScalar(.21/t),e.emissiveIntensity=Math.min(e.emissiveIntensity,.025)}}}},S={queued:new i(`#ffc367`),building:new i(`#71f6e1`),powered:new i(`#5ed3b3`),offline:new i(`#abc5e2`),damage:new i(`#ff866a`),starved:new i(`#e3e9f1`)},Me=new i(`#fff4bf`);function Ne(e){e.onBeforeCompile=e=>{e.vertexShader=`varying vec3 iris;
+`,T={none:0,starved:1,offline:2,paused:3,waiting:4,dry:5},Oe=class{critical=!1;building=!1;starving=!1;offline=!1;paused=!1;speed=1;waiting=!1;dry=!1;read(e,t,n){this.critical=e.health>0&&e.health<.3,this.building=e.progress<1,this.starving=!!e.starved,this.offline=!e.online,this.paused=e.mode===`hold`||n===`off`,this.dry=t===`offline`&&e.online,this.waiting=t===`queued`,this.speed=this.offline||this.paused?0:ve(e)}showBuild(e){return this.building&&(e||!this.critical&&!this.starving)}dial(e,t){if(e.x=e.y=e.z=T.none,this.critical&&!t||this.building&&!this.starving)return!1;if(this.starving&&(e.x=T.starved),this.offline||this.dry){let n=this.offline?T.offline:T.dry;e.x?t&&(e.y=n):e.x=n}return this.paused&&(e.x?t&&!e.y?e.y=T.paused:t&&(e.z=T.paused):e.x=T.paused),!e.x&&this.waiting&&(e.x=T.waiting),!!e.x}lamp(e){if(!this.building&&(this.offline||this.starving)){if(this.offline)e.color.setHex(2701129),e.emissiveIntensity=0;else{let t=Math.max(e.color.r,e.color.g,e.color.b);t>.21&&e.color.multiplyScalar(.21/t),e.emissiveIntensity=Math.min(e.emissiveIntensity,.025)}}}},E={queued:new a(`#ffc367`),building:new a(`#71f6e1`),powered:new a(`#5ed3b3`),offline:new a(`#abc5e2`),damage:new a(`#ff866a`),starved:new a(`#e3e9f1`)},ke=new a(`#fff4bf`);function Ae(e){e.onBeforeCompile=e=>{e.vertexShader=`varying vec3 iris;
 `+e.vertexShader.replace(`#include <begin_vertex>`,`#include <begin_vertex>
  iris=position/vec3(.8,.52,.8);`),e.fragmentShader=`varying vec3 iris;
 `+e.fragmentShader.replace(`#include <opaque_fragment>`,`
@@ -43,7 +43,7 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
         outgoingLight = .42 * outgoingLight + totalEmissiveRadiance *
           (vec3(1.70, .83, .20) + vec3(.87, 1.49, .20)*centre + vec3(.8, 1.5, 2.)*(line+.95*bar));
         #include <opaque_fragment>
-      `)}}var Pe=new u(1,1),Fe=`
+      `)}}var je=new d(1,1),Me=`
   uniform float lift, raised;
   uniform vec3 signs;
   varying vec2 mark;
@@ -58,7 +58,7 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
     top.xy+=scale*vec2(mark.x-.5*count,mark.y+.71+.5*raised);
     gl_Position=projectionMatrix*top;
   }
-`,Ie=`
+`,Ne=`
   uniform vec3 signs;
   uniform float delivered;
   varying vec2 mark;
@@ -74,9 +74,9 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
     float r=length(p);
     float px=clamp(fwidth(mark.x),.004,.105);
     float aa=.63*px;
-    vec3 hue=glyph==${x.starved}.?vec3(.78,.84,.94):
-             glyph==${x.offline}.?vec3(.38,.65,1.):
-             glyph==${x.dry}.?vec3(.08,.74,.85):vec3(1.,.60,.13);
+    vec3 hue=glyph==${T.starved}.?vec3(.78,.84,.94):
+             glyph==${T.offline}.?vec3(.38,.65,1.):
+             glyph==${T.dry}.?vec3(.08,.74,.85):vec3(1.,.60,.13);
     float wide=smoothstep(.03,.085,px);
     float arc=fract(atan(p.x,p.y+.00001)/6.2831853+1.);
     float line=.031+.022*wide;
@@ -92,19 +92,19 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
     float well=soft(seat-.054,aa+.024);
     float disk=soft(abs(seat-.155)-.019,aa+.007);
     float accent=1., icon=0.;
-    if(glyph==${x.waiting}.) {
+    if(glyph==${T.waiting}.) {
       // The unfilled arcs and three dots are still legible with motion off.
       accent=.11+.89*soft(.134-abs(fract(arc*4.+.5)-.5),aa);
       vec2 dotAt=vec2(abs(p.x)-.132,p.y);
       icon=soft(min(r,length(dotAt))-.044-.008*wide,aa);
-    }else if(glyph==${x.paused}.){
+    }else if(glyph==${T.paused}.){
       icon=stroke(vec2(abs(p.x),p.y),vec2(.079,-.102),vec2(.079,.102),.046,aa);
-    }else if(glyph==${x.dry}.){
+    }else if(glyph==${T.dry}.){
       // An empty water feed can still have power. Draw a hollow drop.
       vec2 q=p+vec2(0.,.062);
       float drop=q.y<.065?length(q)-.136:.88*abs(q.x)+.48*q.y-.137;
       icon=soft(abs(drop)-.035,aa);
-    }else if(glyph==${x.offline}.){
+    }else if(glyph==${T.offline}.){
       // Match the broken link on an isolated foundation.
       icon=max(stroke(p,vec2(-.197,-.113),vec2(-.062,.026),.043,aa),
                stroke(p,vec2(.062,-.026),vec2(.197,.113),.043,aa));
@@ -126,7 +126,7 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }
-`;function Le(e){let t={signs:{value:new d},lift:{value:0},raised:{value:0},delivered:{value:0}},n=new o(Pe,new ne({transparent:!0,depthWrite:!1,uniforms:t,vertexShader:Fe,fragmentShader:Ie}));return v.reserve?.(n.material),n.visible=!1,n.frustumCulled=!1,n.renderOrder=3,{badge:n,meter:t,height:e===`heliport`?2.98:e===`turret`?1.24:e===`water`?1.86:e===`mortar`?3.28:e===`powercell`?2.46:e===`booster`?3.91:e===`pole`?3.38:2.08,state:new je}}var Re={place:S.queued,ready:S.building,damage:S.damage,offline:S.offline,loss:S.damage},ze=new ee(.68,1.14,40);function Be(e){let t=new ne({uniforms:{tint:{value:Re[e]},fade:{value:0}},transparent:!0,depthWrite:!1,vertexShader:`
+`;function Pe(e){let t={signs:{value:new f},lift:{value:0},raised:{value:0},delivered:{value:0}},n=new s(je,new p({transparent:!0,depthWrite:!1,uniforms:t,vertexShader:Me,fragmentShader:Ne}));return C.reserve?.(n.material),n.visible=!1,n.frustumCulled=!1,n.renderOrder=3,{badge:n,meter:t,height:e===`heliport`?2.98:e===`turret`?1.24:e===`water`?1.86:e===`mortar`?3.28:e===`powercell`?2.46:e===`booster`?3.91:e===`pole`?3.38:2.08,state:new Oe}}var Fe={place:E.queued,ready:E.building,damage:E.damage,offline:E.offline,loss:E.damage},Ie=new ee(.68,1.14,40);function Le(e){let t=new p({uniforms:{tint:{value:Fe[e]},fade:{value:0}},transparent:!0,depthWrite:!1,vertexShader:`
       varying vec2 pos;
       void main(){pos=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
     `,fragmentShader:`
@@ -141,7 +141,7 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }
-    `}),n=new o(ze,t);return n.rotation.x=-Math.PI*.5,n}var Ve=`
+    `}),n=new s(Ie,t);return n.rotation.x=-Math.PI*.5,n}var Re=`
 const float rangeTau=6.28318530718;
 
 // A soft shoulder and a narrow, bright centre. Suppress sub-pixel tails
@@ -262,8 +262,8 @@ vec3 rangeLight(vec3 ground,vec3 hue,float light){
   vec3 highlight=mix(hue,vec3(1.53,1.72,1.68),.54*smoothstep(.35,1.08,light));
   return mix(ground,highlight,clamp(light,0.,1.));
 }
-`,C=new Uint8Array(g*4),w=new Uint8Array(g*4),T=new s(C,h,_),E=new Float32Array(g*8),D=new s(E,h*2,_,e,r);for(let e of[T,D])e.minFilter=e.magFilter=a,e.generateMipmaps=!1,e.needsUpdate=!0;var O={idle:0,pylon:1,place:2,selected:3,hover:4,view:5,invalid:6},k={round:0,cone:0,shield:1,field:2,close:3,roam:4,spot:5,repair:6,ring:7},A={value:0},j={value:0},M={value:0},He={value:0},N={value:new c(0,0,0,0)},P={value:new d},F={value:new d},Ue={planVisible:A,planField:{value:T},rangeAtlas:{value:D},rangeMode:j,rangeCount:M,rangeClock:He,rangeTarget:N,targetStatus:P,gateLink:F};function We(e){e?F.value.set(e.x/2,e.z/2,6):F.value.set(0,0,0)}var Ge=32,Ke=.045;function qe(e,t=0,n=0,r=-1,i=!0,a=!1){N.value.set((e?.x??0)/2,(e?.z??0)/2,t/2,n/2),P.value.set(r,+i,+a)}var I=`idle`,Je=``,L=!1,R=0,z=[],B,V=()=>!L&&(I===`place`||I===`selected`||I===`hover`);function Ye(e,t){L=t,R=V()?R+e:0,He.value=V()?R:-1}function H(e,t,n){(I!==e||Je!==n)&&(R=0),Je=n,I=e,z=t,A.value=Number(e!==`idle`),j.value=O[e],M.value=t.length,Ye(0,L)}function Xe(){H(`idle`,[],``)}function Ze(e){B=void 0;for(let t=0;t<e.length;t++)if(e[t]!==C[t]){C.set(e),T.needsUpdate=!0;break}}function Qe(e){H(`pylon`,[],``),Ze(e)}function $e(e,t,n=``,r){if(!t.length){Xe();return}H(e,t,n);let i=t[0].hidden;if(e===`place`&&r){j.value=O.pylon;for(let e=0;e<r.length;e+=4)w[e]=r[e],w[e+1]=r[e+1],w[e+2]=0;for(let e of i)w[e*4+2]=255;Ze(w)}else if(e!==`view`&&B!==i){B=i,C.fill(0);for(let e of i)C[e*4+2]=255;T.needsUpdate=!0}let a=0,o=!1,s=e=>{let t=Math.fround(e);E[a]!==t&&(E[a]=t,o=!0),a++};for(let{kind:e,x:n,z:r,reach:i,facing:a,shape:o}of t)s(n/2),s(r/2),s(i/2),s(o.blind/2),s(a),s((o.width??0)*Ce*.5),s(o.type===`cone`&&!o.locked?(o.turn??0)*Ce:0),s(k[e===`bulwark`?`shield`:e===`shield`||e===`repair`?e:o.type]);o&&(D.needsUpdate=!0)}function et(){let e=M.value,{x:t,y:n,z:r,w:i}=N.value;return{planVisible:A.value,mode:I,count:e,reduced:L,animated:V(),elapsed:R,target:I===`selected`&&r>0?{x:t*2,z:n*2,radius:r*2,hunt:i*2,reload:P.value.x}:null,ring:0,wash:I===`view`?e:0,focus:I===`selected`||I===`place`?e:0,blind:z.filter(e=>e.shape.blind>0).length,strong:0,hidden:z[0]?.hidden.length??0,outline:I===`hover`?e:0,field:z.filter(e=>e.shape.type===`field`).length,ranges:z.map(({kind:e,x:t,z:n,reach:r,facing:i,shape:a})=>({kind:e,x:t,z:n,reach:r,facing:i,blind:a.blind,width:a.width??0,turn:a.type===`cone`&&!a.locked?a.turn??0:0}))}}var tt=`
-  if(rangeMode==${O.pylon}){
+`,D=new Uint8Array(b*4),O=new Uint8Array(b*4),k=new c(D,_,S),A=new Float32Array(b*8),j=new c(A,_*2,S,e,i);for(let e of[k,j])e.minFilter=e.magFilter=o,e.generateMipmaps=!1,e.needsUpdate=!0;var M={idle:0,pylon:1,place:2,selected:3,hover:4,view:5,invalid:6},N={round:0,cone:0,shield:1,field:2,close:3,roam:4,spot:5,repair:6,ring:7},ze={value:0},Be={value:0},Ve={value:0},He={value:0},Ue={value:new l(0,0,0,0)},We={value:new f},P={value:new f},Ge={planVisible:ze,planField:{value:k},rangeAtlas:{value:j},rangeMode:Be,rangeCount:Ve,rangeClock:He,rangeTarget:Ue,targetStatus:We,gateLink:P};function Ke(e){e?P.value.set(e.x/2,e.z/2,6):P.value.set(0,0,0)}var qe=32,Je=.045;function Ye(e,t=0,n=0,r=-1,i=!0,a=!1){Ue.value.set((e?.x??0)/2,(e?.z??0)/2,t/2,n/2),We.value.set(r,+i,+a)}var F=`idle`,Xe=``,I=!1,L=0,R=[],z,B=()=>!I&&(F===`place`||F===`selected`||F===`hover`);function Ze(e,t){I=t,L=B()?L+e:0,He.value=B()?L:-1}function V(e,t,n){(F!==e||Xe!==n)&&(L=0),Xe=n,F=e,R=t,ze.value=Number(e!==`idle`),Be.value=M[e],Ve.value=t.length,Ze(0,I)}function Qe(){V(`idle`,[],``)}function $e(e){z=void 0;for(let t=0;t<e.length;t++)if(e[t]!==D[t]){D.set(e),k.needsUpdate=!0;break}}function et(e){V(`pylon`,[],``),$e(e)}function tt(e,t,n=``,r){if(!t.length){Qe();return}V(e,t,n);let i=t[0].hidden;if(e===`place`&&r){Be.value=M.pylon;for(let e=0;e<r.length;e+=4)O[e]=r[e],O[e+1]=r[e+1],O[e+2]=0;for(let e of i)O[e*4+2]=255;$e(O)}else if(e!==`view`&&z!==i){z=i,D.fill(0);for(let e of i)D[e*4+2]=255;k.needsUpdate=!0}let a=0,o=!1,s=e=>{let t=Math.fround(e);A[a]!==t&&(A[a]=t,o=!0),a++};for(let{kind:e,x:n,z:r,reach:i,facing:a,shape:o}of t)s(n/2),s(r/2),s(i/2),s(o.blind/2),s(a),s((o.width??0)*ye*.5),s(o.type===`cone`&&!o.locked?(o.turn??0)*ye:0),s(N[e===`bulwark`?`shield`:e===`shield`||e===`repair`?e:o.type]);o&&(j.needsUpdate=!0)}function nt(){let e=Ve.value,{x:t,y:n,z:r,w:i}=Ue.value;return{planVisible:ze.value,mode:F,count:e,reduced:I,animated:B(),elapsed:L,target:F===`selected`&&r>0?{x:t*2,z:n*2,radius:r*2,hunt:i*2,reload:We.value.x}:null,ring:0,wash:F===`view`?e:0,focus:F===`selected`||F===`place`?e:0,blind:R.filter(e=>e.shape.blind>0).length,strong:0,hidden:R[0]?.hidden.length??0,outline:F===`hover`?e:0,field:R.filter(e=>e.shape.type===`field`).length,ranges:R.map(({kind:e,x:t,z:n,reach:r,facing:i,shape:a})=>({kind:e,x:t,z:n,reach:r,facing:i,blind:a.blind,width:a.width??0,turn:a.type===`cone`&&!a.locked?a.turn??0:0}))}}var rt=`
+  if(rangeMode==${M.pylon}){
     vec2 ink=texture2D(planField,cellUV).rg;
     vec2 nearX=texture2D(planField,cellUV+vec2(f.x<.5?-1.:1.,0.)/sizeClaim).rg;
     vec2 nearY=texture2D(planField,cellUV+vec2(0.,f.y<.5?-1.:1.)/sizeClaim).rg;
@@ -285,7 +285,7 @@ vec3 rangeLight(vec3 ground,vec3 hue,float light){
     vec3 cyan=mix(vec3(.44,1.,.88),vec3(.64,.82,1.),overlap);
     turf=mix(turf,cyan,newGround*min(1.,.19+.66*lip.g+.41*bracket+.31*overlap*crossHatch));
   }
-`,nt=`
+`,it=`
 // Keep the lines sharp while the world behind a translucent wash
 // still receives depth haze and lens effects.
 #ifdef DISPLAY_GUIDES
@@ -299,7 +299,7 @@ uniform int rangeCount, rangeMode;
 uniform sampler2D planField, rangeAtlas;
 uniform vec4 rangeTarget;
 uniform vec3 targetStatus, gateLink;
-${Ve}
+${Re}
 
 float rangeCrest(float t,float d,float span,float aa){
   if(t<0. || t>1.)return 0.;
@@ -312,9 +312,9 @@ void paintRange(inout vec3 lit, vec2 p){
     float rim=abs(length(v)-gateLink.z);
     float aa=clamp(fwidth(rim)*.55,.009,.12);
     if(rim<.5){
-      float phase=abs(fract(atan(v.x,v.y)*${Ge}./6.28318531)-.5);
+      float phase=abs(fract(atan(v.x,v.y)*${qe}./6.28318531)-.5);
       float dash=1.-smoothstep(.29-aa,.29+aa,phase);
-      float width=max(${Ke},aa);
+      float width=max(${Je},aa);
       float edge=(1.-smoothstep(width,width+aa*2.+.045,rim))*dash;
       float strip=(1.-smoothstep(width-aa,width+aa,rim))*dash;
       GUIDE_STROKE(edge);
@@ -323,7 +323,7 @@ void paintRange(inout vec3 lit, vec2 p){
     }
   }
   if(rangeCount==0)return;
-  bool view=rangeMode==${O.view}, hover=rangeMode==${O.hover}, invalid=rangeMode==${O.invalid};
+  bool view=rangeMode==${M.view}, hover=rangeMode==${M.hover}, invalid=rangeMode==${M.invalid};
   bool animate=rangeClock>=0.;
   float grow=animate?1.-pow(1.-min(1.,rangeClock/.33),3.):1.;
   float aa=clamp(max(length(dFdx(p)),length(dFdy(p)))*.55,.009,.095);
@@ -334,13 +334,13 @@ void paintRange(inout vec3 lit, vec2 p){
   const vec3 coral=vec3(1.38,.18,.124);
   float wash=0.,edge=0.,under=0.,skyEdge=0.,shieldEdge=0.;
   for(int i=0;i<rangeCount;i++){
-    ivec2 cell=ivec2(2*(i%${h}),i/${h});
+    ivec2 cell=ivec2(2*(i%${_}),i/${_});
     vec4 site=texelFetch(rangeAtlas,cell,0);
     vec4 shape=texelFetch(rangeAtlas,cell+ivec2(1,0),0);
     vec2 v=p-site.xy;
-    bool shield=shape.w==${k.shield}.;
-    bool field=shape.w==${k.field}.||shape.w==${k.repair}.;
-    bool roam=shape.w==${k.roam}.||shape.w==${k.repair}., spot=shape.w==${k.spot}.;
+    bool shield=shape.w==${N.shield}.;
+    bool field=shape.w==${N.field}.||shape.w==${N.repair}.;
+    bool roam=shape.w==${N.roam}.||shape.w==${N.repair}., spot=shape.w==${N.spot}.;
     float d=length(v);
     float blind=site.w;
     float reach=hover?site.z:mix(blind,site.z,grow);
@@ -379,7 +379,7 @@ void paintRange(inout vec3 lit, vec2 p){
     float angle=d>.0001?atan(v.x,v.y):0.;
     float cycle=fract(.5+angle/6.28318531);
     float reveal=hover&&grow<1.?1.-smoothstep(grow-.02,grow,cycle):1.;
-    float shade=texture2D(planField,p/vec2(${h}.,${_}.)).b;
+    float shade=texture2D(planField,p/vec2(${_}.,${S}.)).b;
     float activeArea=inside*(1.-shade);
     float glow=1.-smoothstep(.0,min(1.32,.22+site.z*.09),max(0.,dist));
     float tint=hover?0.:spot?.022:roam||shield?.047:.105;
@@ -396,7 +396,7 @@ void paintRange(inout vec3 lit, vec2 p){
         float span=site.z-blind;
         float travel=phase/.885;
         ripple=rangeCrest(travel,d-blind,span,aa)+.4*rangeCrest(travel-.13/period,d-blind,span,aa);
-        if(shape.w==${k.close}.)ripple+=.25*rangeCrest(travel-.26/period,d-blind,span,aa);
+        if(shape.w==${N.close}.)ripple+=.25*rangeCrest(travel-.26/period,d-blind,span,aa);
         glint=.32*(1.-smoothstep(.0,.095,abs(phase-.885)));
       }
       if(!hover){
@@ -425,11 +425,11 @@ void paintRange(inout vec3 lit, vec2 p){
           light=shape.z>0.?turningCurl(u,gap,span,aa):fixedClasps(u,gap,span,aa);
         }
       }else if(shield)light=fieldFilm(angle,gap,reach,aa);
-      else if(shape.w==${k.ring}.){
+      else if(shape.w==${N.ring}.){
         if(gap<1.4)light=mortarDrops(angle+.92,gap,reach,aa);
         if(blind>0. && d-blind<1.4)light+=mortarDrops(.88-angle,d-blind,blind,aa);
-      }else if(shape.w==${k.close}. && gap<2.3)light=waterCrests(angle,gap,reach,aa);
-      else if(shape.w==${k.round}. && gap<2.5)light=pulseCrescents(angle,gap,reach,aa);
+      }else if(shape.w==${N.close}. && gap<2.3)light=waterCrests(angle,gap,reach,aa);
+      else if(shape.w==${N.round}. && gap<2.5)light=pulseCrescents(angle,gap,reach,aa);
       // Like the threshold, the ornament survives a terrain shadow. The
       // fill and ripples stay absent there so the shadow is still readable.
       float mask=inside*(1.-.25*shade)*smoothstep(.03,.13,dist)*smoothstep(.65,1.,grow);
@@ -446,7 +446,7 @@ void paintRange(inout vec3 lit, vec2 p){
     lit=mix(lit,navy,.53*under);
     lit=mix(lit,mix(mix(mint,sky,skyEdge),primrose,shieldEdge),.87*edge);
   }
-  if(rangeMode==${O.selected} && rangeTarget.z>0.){
+  if(rangeMode==${M.selected} && rangeTarget.z>0.){
     vec2 v=p-rangeTarget.xy;
     float d=length(v),r=rangeTarget.z;
     vec3 hue=targetStatus.y>.5?mint:coral;
@@ -473,13 +473,13 @@ void paintRange(inout vec3 lit, vec2 p){
     }
   }
 }
-`;function rt(e){let t=e.onBeforeCompile,n=e.customProgramCacheKey();e.customProgramCacheKey=()=>n+`|quarry-range-v3`,e.onBeforeCompile=function(e,n){t.call(this,e,n),Object.assign(e.uniforms,Ue),e.fragmentShader=nt+e.fragmentShader.replace(`#include <opaque_fragment>`,`
+`;function at(e){let t=e.onBeforeCompile,n=e.customProgramCacheKey();e.customProgramCacheKey=()=>n+`|quarry-range-v3`,e.onBeforeCompile=function(e,n){t.call(this,e,n),Object.assign(e.uniforms,Ge),e.fragmentShader=it+e.fragmentShader.replace(`#include <opaque_fragment>`,`
       paintRange(outgoingLight,vBoxPos.xz/2.);
       #include <opaque_fragment>
-    `),v.project?.(e)}}var U=new Uint8Array(g*4),W=new s(U,h,_,e,t);W.minFilter=W.magFilter=n,W.generateMipmaps=!1,W.needsUpdate=!0;var it={value:W},at={value:0},ot=[`Claimed Turf`,`Survey Mesh`,`Signal Seeds`,`Stitched Border`],st={value:0},ct={value:0};function lt(e){let t=ot.indexOf(e);t>=0&&(st.value=t)}var ut=new Uint8Array(g),dt,G=new Uint8Array(g),ft=new Float32Array(g).fill(-10),K=new Float32Array(g).fill(-10),pt=1.8,q=0,J=0,mt=new Uint8Array(g);function ht(e){let t=new Float32Array(g).fill(1/0);for(let n of e.nodes)if(be(n.kind)&&n.online&&n.progress===1)for(let e of me(n.x,n.z,n.kind))t[e]=Math.min(t[e],Math.hypot(ye(e)-n.x,ve(e)-n.z));return t}function gt(e,t){K[e]<-9&&J++,K[e]=q+(Number.isFinite(t)?t:0)*.09,ft[e]=q}function _t(){if(!dt)return;let e=ht(dt);for(let t=0;t<g;t++)G[t]&&gt(t,e[t]);bt()}function vt(e){dt=e;let t=!1,n;for(let r=0;r<g;r++){let i=e.wetTiles[r];ut[r]!==i&&(ut[r]=i,t=!0);let a=e.claimedTiles[r];G[r]!==a&&(a&&q-ft[r]>pt&&gt(r,(n??=ht(e))[r]),!a&&K[r]>-9&&(K[r]=-10,J--),G[r]=a,t=!0)}t&&bt()}function yt(e){q+=e,ct.value=q,J>0&&bt()}function bt(){at.value=Number(G.includes(1)||mt.includes(1));for(let e=0;e<g;e++){let t=q-K[e],n=e*4,r=.83;K[e]>-9&&t>=r&&(K[e]=-10,J--),U[n]=G[e]*255,U[n+1]=mt[e]*255,U[n+2]=G[e]&&t>=0&&t<r?Math.round(255*Math.sin(t/r*Math.PI)**1.65):0,U[n+3]=ut[e]*255}W.needsUpdate=!0}var Y={warmth:`vec3 warm=turf*vec3(1.34,1.10,.64)+vec3(.118,.045,.009);
+    `),C.project?.(e)}}var H=new Uint8Array(b*4),U=new c(H,_,S,e,n);U.minFilter=U.magFilter=r,U.generateMipmaps=!1,U.needsUpdate=!0;var ot={value:U},st={value:0},ct=[`Claimed Turf`,`Survey Mesh`,`Signal Seeds`,`Stitched Border`],lt={value:0},ut={value:0};function dt(e){let t=ct.indexOf(e);t>=0&&(lt.value=t)}var W=new Uint8Array(b),G,K=new Uint8Array(b),ft=new Float32Array(b).fill(-10),q=new Float32Array(b).fill(-10),pt=1.8,J=0,Y=0,mt=new Uint8Array(b);function ht(e){let t=new Float32Array(b).fill(1/0);for(let n of e.nodes)if(ge(n.kind)&&n.online&&n.progress===1)for(let e of pe(n.x,n.z,n.kind))t[e]=Math.min(t[e],Math.hypot(x(e)-n.x,y(e)-n.z));return t}function gt(e,t){q[e]<-9&&Y++,q[e]=J+(Number.isFinite(t)?t:0)*.09,ft[e]=J}function _t(){if(!G)return;let e=ht(G);for(let t=0;t<b;t++)K[t]&&gt(t,e[t]);bt()}function vt(e){G=e;let t=!1,n;for(let r=0;r<b;r++){let i=e.wetTiles[r];W[r]!==i&&(W[r]=i,t=!0);let a=e.claimedTiles[r];K[r]!==a&&(a&&J-ft[r]>pt&&gt(r,(n??=ht(e))[r]),!a&&q[r]>-9&&(q[r]=-10,Y--),K[r]=a,t=!0)}t&&bt()}function yt(e){J+=e,ut.value=J,Y>0&&bt()}function bt(){st.value=Number(K.includes(1)||mt.includes(1));for(let e=0;e<b;e++){let t=J-q[e],n=e*4,r=.83;q[e]>-9&&t>=r&&(q[e]=-10,Y--),H[n]=K[e]*255,H[n+1]=mt[e]*255,H[n+2]=K[e]&&t>=0&&t<r?Math.round(255*Math.sin(t/r*Math.PI)**1.65):0,H[n+3]=W[e]*255}U.needsUpdate=!0}var X={warmth:`vec3 warm=turf*vec3(1.34,1.10,.64)+vec3(.118,.045,.009);
           turf=mix(turf,warm,area*.72);`,survey:`turf=mix(turf,vec3(.67,.77,.25),area*.14);`,seed:`turf=mix(turf,turf*vec3(1.18,1.075,.73)+vec3(.035,.025,0.),area*.58);`,pulse:`turf+=vec3(.119,.083,.012)*glint*area;`},xt=`
       // Visuals are filtered in world space; all four share one authoritative mask.
-      vec2 sizeClaim=vec2(${h}.0,${_}.0);
+      vec2 sizeClaim=vec2(${_}.0,${S}.0);
       vec2 cellUV=(floor(p)+.5)/sizeClaim;
       if(shelf>=-.01){
         vec2 uv=p/sizeClaim;
@@ -511,19 +511,19 @@ void paintRange(inout vec3 lit, vec2 p){
         float glint=field.b;
         if(harvestStyle<.5){
           // Sunlit grass rather than an additive overlay. A very fine straw lip defines the union.
-          ${Y.warmth}
+          ${X.warmth}
           turf=mix(turf,amber,outline*.23);
-          ${Y.pulse}
+          ${X.pulse}
         } else if(harvestStyle<1.5){
           // Matte chalk grid, with brighter corner pins and a sweep on capture.
-          ${Y.survey}
+          ${X.survey}
           turf=mix(turf,vec3(.84,.9,.48),gridInk*area*.27);
           turf=mix(turf,amber,tipMarks*outline*.76+outline*.11);
           float scan=sin(p.y*4.8+harvestClock*3.1)*.5+.5;
           turf+=vec3(.28,.28,.09)*area*gridInk*pow(scan,9.)*glint;
         } else if(harvestStyle<2.5){
           // Orderly ground-level seeds, not airborne particles; a wider traveling pulse.
-          ${Y.seed}
+          ${X.seed}
           vec2 offset=vec2(.07*sin(floor(p.y)*3.),.055*cos(floor(p.x)*2.));
           float d=length(f-(.5+offset));
           float seed=(1.-smoothstep(.032,.079+min(.04,fwidth(d)),d))*area;
@@ -577,11 +577,11 @@ void paintRange(inout vec3 lit, vec2 p){
         float dewAmount=dewOn*(max(dewCore*.79,dewRays*.61)+dewHalo*.20);
         vec3 dewTint=mix(vec3(.94,1.,.72),vec3(1.,.90,.57),dewRand.z);
         turf=mix(turf,dewTint,dewAmount);
-        ${tt}
+        ${rt}
         diffuseColor.rgb=turf;
       }
-`,X={value:1},St=e=>{X.value=+e},Z=f.cols+1,Ct=f.rows+1;function wt(){let e=new Uint8Array(Z*Ct*4),t=new Uint8Array(e.length),n=new s(e,Z,Ct);n.generateMipmaps=!1,n.needsUpdate=!0;let r={value:0},i=!1;function a({x:e,y:n,z:r},a){let o=Math.floor(e/2),s=Math.floor(r/2);if(o<0||o>=f.cols||s<0||s>=f.rows||n<0)return;let c=4*(s*Z+o),l=a===`damage`?64:a===`offline`?32:a===`building`?128:0,u=1+Math.round(n/(2*ie))+l;t[c]=t[c+4+1]=t[c+Z*4+2]=t[c+(Z+1)*4+3]=u,i=!0}function o(){if(i||r.value){r.value=Number(i);for(let r=0;r<e.length;r++)if(e[r]!==t[r]){e.set(t),n.needsUpdate=!0;break}t.fill(0),i=!1}}return{texture:n,visible:r,stamp:a,finish:o}}var Tt=wt(),Et={value:0},Dt={value:1},Ot={value:new c(0,0,0,0)};function kt(e,t=[]){let n=0,r=Dt.value=e?.halfBlocks??1;if(e)for(let i of t){if(r===3){let t=Math.floor((i.x-e.x)/2)+r,a=Math.floor((i.z-e.z)/2)+r,o=a===-1?t:a===6?6+t:t===-1?12+a:18+a;n|=1<<o;continue}let t=2+Math.floor((i.x-e.x)/2),a=2+Math.floor((i.z-e.z)/2);t>=0&&t<4&&a>=0&&a<4&&(n|=1<<t+4*a)}return e?Ot.value.set(e.x/2,e.y/2,e.z/2,n):Ot.value.w=0,n}var Q={value:new c},At={value:new i};function jt(e,t){!e||!t?Q.value.w=0:(Q.value.set(e.x/2,e.y/2,e.z/2,1),At.value.set(t))}var Mt=`
-${nt}
+`,St={value:1},Ct=e=>{St.value=+e},Z=m.cols+1,wt=m.rows+1;function Tt(){let e=new Uint8Array(Z*wt*4),t=new Uint8Array(e.length),n=new c(e,Z,wt);n.generateMipmaps=!1,n.needsUpdate=!0;let r={value:0},i=!1;function a({x:e,y:n,z:r},a){let o=Math.floor(e/2),s=Math.floor(r/2);if(o<0||o>=m.cols||s<0||s>=m.rows||n<0)return;let c=4*(s*Z+o),l=a===`damage`?64:a===`offline`?32:a===`building`?128:0,u=1+Math.round(n/(2*re))+l;t[c]=t[c+4+1]=t[c+Z*4+2]=t[c+(Z+1)*4+3]=u,i=!0}function o(){if(i||r.value){r.value=Number(i);for(let r=0;r<e.length;r++)if(e[r]!==t[r]){e.set(t),n.needsUpdate=!0;break}t.fill(0),i=!1}}return{texture:n,visible:r,stamp:a,finish:o}}var Et=Tt(),Dt={value:0},Ot={value:1},kt={value:new l(0,0,0,0)};function At(e,t=[]){let n=0,r=Ot.value=e?.halfBlocks??1;if(e)for(let i of t){if(r===3){let t=Math.floor((i.x-e.x)/2)+r,a=Math.floor((i.z-e.z)/2)+r,o=a===-1?t:a===6?6+t:t===-1?12+a:18+a;n|=1<<o;continue}let t=2+Math.floor((i.x-e.x)/2),a=2+Math.floor((i.z-e.z)/2);t>=0&&t<4&&a>=0&&a<4&&(n|=1<<t+4*a)}return e?kt.value.set(e.x/2,e.y/2,e.z/2,n):kt.value.w=0,n}var Q={value:new l},jt={value:new a};function Mt(e,t){!e||!t?Q.value.w=0:(Q.value.set(e.x/2,e.y/2,e.z/2,1),jt.value.set(t))}var Nt=`
+${it}
 uniform float grid, harvestStyle, harvestClock, harvestVisible;
 uniform sampler2D harvestField;
 uniform sampler2D siteCorners;
@@ -618,9 +618,9 @@ void castFloorLight(inout vec3 lit, vec2 p, float shelf) {
   }
   if(siteVisible>.5) {
     vec2 k=floor(p+.5);
-    vec4 codes=floor(texture2D(siteCorners,(k+.5)/vec2(${Z}.,${Ct}.))*255.+.5);
+    vec4 codes=floor(texture2D(siteCorners,(k+.5)/vec2(${Z}.,${wt}.))*255.+.5);
     // Reject a different shelf, even a blade overlapping a lower ledge.
-    vec4 tier=(mod(codes,16.)-1.)*${ie};
+    vec4 tier=(mod(codes,16.)-1.)*${re};
     codes*=step(abs(tier-shelf),vec4(.03));
     if(dot(codes,vec4(1.))>0.) {
       vec2 q=p-k;
@@ -673,7 +673,7 @@ void castFloorLight(inout vec3 lit, vec2 p, float shelf) {
     lit=mix(lit,cursorHue*1.14,.77*ring);
   }
 }
-`;function Nt(e,t=!1,n=!1){Object.assign(e.uniforms,{grid:X,harvestField:it,harvestStyle:st,harvestClock:ct,harvestVisible:at,...Ue,siteCorners:{value:Tt.texture},siteVisible:Tt.visible,siteClock:Et,siteMint:{value:S.building},siteAmber:{value:S.queued},cursorPad:Q,cursorHue:At,shore:Ot,shoreSize:Dt,siteLost:{value:S.offline},siteDamage:{value:S.damage}}),n&&Object.assign(e.uniforms,{surveyInk:De,surveyShape:Oe});let r=n&&!t?`#include <normal_fragment_begin>`:`#include <alphamap_fragment>`;e.fragmentShader=(n?Mt.replace(`codes*=step(abs(tier-shelf),vec4(.03));`,``).replace(`abs(shelf-cursorPad.y)<.04`,`abs(shelf-cursorPad.y)<.28`)+Ae:Mt)+e.fragmentShader.replace(r,`
+`;function Pt(e,t=!1,n=!1){Object.assign(e.uniforms,{grid:St,harvestField:ot,harvestStyle:lt,harvestClock:ut,harvestVisible:st,...Ge,siteCorners:{value:Et.texture},siteVisible:Et.visible,siteClock:Dt,siteMint:{value:E.building},siteAmber:{value:E.queued},cursorPad:Q,cursorHue:jt,shore:kt,shoreSize:Ot,siteLost:{value:E.offline},siteDamage:{value:E.damage}}),n&&Object.assign(e.uniforms,{surveyInk:we,surveyShape:Te});let r=n&&!t?`#include <normal_fragment_begin>`:`#include <alphamap_fragment>`;e.fragmentShader=(n?Nt.replace(`codes*=step(abs(tier-shelf),vec4(.03));`,``).replace(`abs(shelf-cursorPad.y)<.04`,`abs(shelf-cursorPad.y)<.28`)+De:Nt)+e.fragmentShader.replace(r,`
       ${r}
       float shelf=${t?`rootY`:`here.y`};
       vec2 receiver=here.xz;
@@ -697,7 +697,7 @@ void castFloorLight(inout vec3 lit, vec2 p, float shelf) {
       ${n?`paintBuildSurvey(outgoingLight, here); if(shelf>=.04)`:``}castFloorLight(outgoingLight, receiver, shelf);
       if(shelf>=-.01)paintRange(outgoingLight,receiver);
       #include <opaque_fragment>
-    `),v.project?.(e)}function Pt(e,t){if(e===`hq`)return{x:ae,z:ae};if(p(e))return _e(e,t);if(e===`heliport`)return fe(t);if(m(e))return le(t);let n=ge(e)?2:1;return{x:n,z:n}}var Ft=[new Map,new Map];function $(e,t=0){let n=Ft[t%2],r=n.get(e);return r||(r=Pt(e,t),n.set(e,r)),r}function It(e){let t=$(e);return e===`hq`?1.26:.7+.06*(Math.max(t.x,t.z)-1)}var Lt=8,Rt=class{lost=new Map;lastId=0;matrix=new l;fade=new i;mesh;constructor(e){let t=new ne({transparent:!0,depthWrite:!1,vertexShader:`
+    `),C.project?.(e)}function Ft(e,t){if(e===`hq`)return{x:ie,z:ie};if(h(e))return he(e,t);if(e===`heliport`)return de(t);if(g(e))return ce(t);let n=v(e)?2:1;return{x:n,z:n}}var It=[new Map,new Map];function $(e,t=0){let n=It[t%2],r=n.get(e);return r||(r=Ft(e,t),n.set(e,r)),r}function Lt(e){let t=$(e);return e===`hq`?1.26:.7+.06*(Math.max(t.x,t.z)-1)}var Rt=8,zt=class{lost=new Map;lastId=0;matrix=new u;fade=new a;mesh;ownHqRuin;constructor(e,n=!1){this.ownHqRuin=n;let r=new p({transparent:!0,depthWrite:!1,vertexShader:`
         varying vec2 edge;
         varying float alpha;
         void main(){
@@ -715,4 +715,4 @@ void castFloorLight(inout vec3 lit, vec2 p, float shelf) {
           gl_FragColor=vec4(ink,alpha*(.36*rim+.09));
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
-        }`}),n=this.mesh=new te(new u(2,2).rotateX(-Math.PI/2),t,f.cols*f.rows);n.count=0,n.visible=n.frustumCulled=!1,n.raycast=()=>{},n.name=`Lost foundations`,n.renderOrder=2,e.add(n)}set(e,t,n,r=!1){r&&(this.lost.clear(),this.lastId=0);for(let n of t??[]){if(n.id<=this.lastId||(this.lastId=n.id,n.kind===`pipe`))continue;let{x:t,y:r,z:i}=n,a=$(n.kind,n.rotation);this.lost.set(n.id,{x:t,y:r,z:i,halfX:a.x,halfZ:a.z,start:e-n.age+It(n.kind)})}let i=this.mesh;i.count=0;for(let[t,r]of this.lost){let a=e-r.start;a>=Lt||n.some(e=>{if(e.health<=0||e.motion)return!1;let t=$(e.kind,e.rotation);return Math.abs(e.x-r.x)<r.halfX+t.x&&Math.abs(e.z-r.z)<r.halfZ+t.z})?this.lost.delete(t):a<0||i.count>=i.instanceMatrix.count||(this.matrix.makeScale(r.halfX,1,r.halfZ).setPosition(r.x,r.y+.085,r.z),i.setMatrixAt(i.count,this.matrix),i.setColorAt(i.count++,this.fade.setScalar(Math.min(1,Lt-a))))}if(i.visible=i.count>0,i.visible)for(let e of[i.instanceMatrix,i.instanceColor])e.clearUpdateRanges(),e.addUpdateRange(0,i.count*e.itemSize),e.needsUpdate=!0}};export{Ee as A,$e as C,S as D,Me as E,v as M,Be as O,Qe as S,Ne as T,rt as _,jt as a,qe as b,St as c,ot as d,yt as f,Ye as g,vt as h,X as i,ke as j,Le as k,Et as l,lt as m,It as n,kt as o,_t as p,$ as r,Nt as s,Rt as t,Tt as u,Xe as v,Pe as w,We as x,et as y};
+        }`}),i=this.mesh=new te(new d(2,2).rotateX(-Math.PI/2),r,m.cols*m.rows);i.setColorAt(0,this.fade.setScalar(0)),i.instanceColor.setUsage(t),i.count=0,i.visible=i.frustumCulled=!1,i.raycast=()=>{},i.name=`Lost foundations`,i.renderOrder=2,e.add(i)}set(e,t,n,r=!1){r&&(this.lost.clear(),this.lastId=0);for(let n of t??[]){if(n.id<=this.lastId||(this.lastId=n.id,n.kind===`pipe`||this.ownHqRuin&&n.kind===`hq`))continue;let{x:t,y:r,z:i}=n,a=$(n.kind,n.rotation);this.lost.set(n.id,{x:t,y:r,z:i,halfX:a.x,halfZ:a.z,start:e-n.age+Lt(n.kind)})}let i=this.mesh;i.count=0;for(let[t,r]of this.lost){let a=e-r.start;a>=Rt||n.some(e=>{if(e.health<=0||e.motion)return!1;let t=$(e.kind,e.rotation);return Math.abs(e.x-r.x)<r.halfX+t.x&&Math.abs(e.z-r.z)<r.halfZ+t.z})?this.lost.delete(t):a<0||i.count>=i.instanceMatrix.count||(this.matrix.makeScale(r.halfX,1,r.halfZ).setPosition(r.x,r.y+.085,r.z),i.setMatrixAt(i.count,this.matrix),i.setColorAt(i.count++,this.fade.setScalar(Math.min(1,Rt-a))))}if(i.visible=i.count>0,i.visible)for(let e of[i.instanceMatrix,i.instanceColor])e.clearUpdateRanges(),e.addUpdateRange(0,i.count*e.itemSize),e.needsUpdate=!0}};export{Se as A,tt as C,E as D,ke as E,C as M,Le as O,et as S,Ae as T,at as _,Mt as a,Ye as b,Ct as c,ct as d,yt as f,Ze as g,vt as h,St as i,Ee as j,Pe as k,Dt as l,dt as m,Lt as n,At as o,_t as p,$ as r,Pt as s,zt as t,Et as u,Qe as v,je as w,Ke as x,nt as y};
