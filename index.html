@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-quarry-demo data-demo-map="fused" data-build="43d25fa" lang="en">
+<html data-quarry-demo data-demo-map="fused" data-build="404695e" lang="en">
   <head>
 <script>
   const params = new URLSearchParams(location.search);
@@ -14,10 +14,12 @@
     <meta name="theme-color" content="#16213d">
     <meta name="description" content="Play the Project Goo demo. Defend Fused Shelves or the Crown Lagoon and Three Continents previews against the goo, charge the Gates and escape through the rift.">
     <title>Project Goo · Playtest</title>
-    <script type="module" crossorigin src="./assets/play-DpdSWObH.js"></script>
+    <script type="module" crossorigin src="./assets/play-B2ODYVS0.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="modulepreload" crossorigin href="./assets/music-wAHOUK4L.js">
-    <link rel="stylesheet" crossorigin href="./assets/play-Oa0yq5lk.css">
+    <link rel="modulepreload" crossorigin href="./assets/sfx-txutNixt.js">
+    <link rel="modulepreload" crossorigin href="./assets/graphics-settings-ao4q69xx.js">
+    <link rel="stylesheet" crossorigin href="./assets/graphics-settings-CK9OtKit.css">
+    <link rel="stylesheet" crossorigin href="./assets/play-Cf20c0TO.css">
   </head>
   <body>
     <!-- A real frame of Fused Shelves, drifting slowly behind the menu. -->
@@ -86,8 +88,6 @@
           </button>
         </div>
         <p class="build-line"><span>Build <b class="build-id">local</b></span><span>Desktop browser with a mouse</span></p>
-        <!-- Temp music (D455, D456): shown once the page knows it can play. -->
-        <button id="music" class="music-toggle" type="button" aria-pressed="true" hidden>Music on</button>
       </nav>
 
       <!-- The newest Updates entry, so returning playtesters see what changed. -->
@@ -103,6 +103,14 @@
     </main>
 
     
+
+    <!-- Sound and Settings (18 Dec): corner buttons with popups, like any game. Filled by src/menu/main.ts. -->
+    <div class="corner" role="group" aria-label="Sound and settings">
+      <button id="sound-btn" class="corner-btn" type="button" popovertarget="sound-pop" aria-label="Sound"></button>
+      <button id="settings-btn" class="corner-btn" type="button" popovertarget="settings-pop" aria-label="Settings"></button>
+    </div>
+    <div id="sound-pop" class="corner-pop" popover aria-label="Sound"></div>
+    <div id="settings-pop" class="corner-pop" popover aria-label="Settings"><h2>Settings</h2></div>
 
     <dialog id="updates" aria-labelledby="updates-title">
       <header>
