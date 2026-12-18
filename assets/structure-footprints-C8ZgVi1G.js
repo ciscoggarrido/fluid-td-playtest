@@ -1,147 +1,4 @@
-import{$r as e,Dt as t,Ja as n,Rn as r,Rt as i,U as a,_r as o,ar as s,ft as c,io as l,ir as u,jr as d,qi as ee,ro as te,sn as ne,ta as re,zi as ie}from"./three.core-DYovrwfO.js";import{f as ae}from"./surface-C9_i2PwL.js";import{i as oe}from"./headquarters-CTFghMrd.js";import{t as f}from"./world-BQ_UR_Jy.js";import{A as se,D as p,E as ce,F as m,G as le,I as ue,L as de,M as fe,W as pe,_ as me,c as h,d as he,f as ge,j as _e,k as ve,m as ye,o as g,p as be,s as _,t as xe,w as Se}from"./variant-network-CXyRMKFu.js";import{d as Ce,m as we}from"./network-DS1lU1WL.js";var v={},Te=new Map;function Ee(e,t=0){let n=m(e),r=ce(e,t),i=e+`:`+(e===`bloom`||e===`foundry`||e===`belt`?t:e===`heliport`||n||r?t%2:0),a=Te.get(i);if(a)return a;let o=[],s=_e(e);for(let i=0;i<g;i++){let a=be(i)-(s||n&&t%2==1||r&&r.w%2==0?1:0),c=ye(i)-(s||n&&t%2==0||r&&r.d%2==0?1:0),l=me(e,a,c,0,[],()=>!1,t);if(l.reason||l.pad?.x!==a||l.pad.z!==c)continue;let u=Se(e,a,c,t),d=p(e)?se(e,a,c,t):e===`heliport`?le(a,c,t):n?de(a,c,t):s?fe(a,c):[{x:a,z:c}];o.push({i,foot:d.map(e=>ge(e.x,e.z)),ink:u&&u.high-u.low>.045?2:1})}return Te.set(i,o),o}function De(e,t,n,r){let i=new Uint8Array(g);for(let t of n)t.health>0&&!(e===`belt`&&t.pipe)&&t.x>=0&&t.z>=0&&t.x<h*2&&t.z<_*2&&(i[ge(t.x,t.z)]=1);let a=new Int8Array(g),o=new Uint8Array(g),s=0,c=0;for(let{i:n,foot:l,ink:u}of Ee(e,t))l.some(e=>i[e]||(a[e]||=r(be(e),ye(e))?1:-1)===1)||(o[n]=u,s++,u===2&&c++);return{field:o,available:s,leveling:c,dots:_e(e)||e===`heliport`||m(e)||p(e)}}var y=new Uint8Array(g),b=new c(y,h,_,ie,n);b.minFilter=b.magFilter=o,b.generateMipmaps=!1,b.needsUpdate=!0;var Oe={value:b},ke={value:0};function Ae(e,t,n=0){let r=t?ce(t,n):null;if(ke.value=e?r?r.w%2?r.d%2?2:4:r.d%2?5:3:e.dots?t===`heliport`?2:m(t??``)?4+n%2:3:1:0,e)for(let t=0;t<g;t++){let n=e.field[t]*105;if(y[t]!==n){for(let n=t;n<g;n++)y[n]=e.field[n]*105;b.needsUpdate=!0;break}}}var je=`
-uniform sampler2D surveyInk;
-uniform float surveyShape;
-void paintBuildSurvey(inout vec3 lit,vec3 world){
-  if(surveyShape<.5||world.y<.04)return;
-  vec2 p=world.xz;
-  vec2 extent=vec2(${h}.,${_}.);
-  vec2 seam=surveyShape>4.5?vec2(.5,0.):surveyShape>3.5?vec2(0.,.5):surveyShape>2.5?vec2(.5):vec2(0.);
-  vec2 tile=floor(p+seam);
-  if(any(lessThan(tile,vec2(0.)))||any(greaterThanEqual(tile,extent)))return;
-  float info=texture2D(surveyInk,(tile+.5)/extent).r;
-  if(info<.2)return;
-  vec2 local=abs(p-tile-vec2(.5)+seam);
-  float aa=clamp(max(fwidth(p.x),fwidth(p.y)),.015,.13);
-  float support=step(.6,info);
-  vec3 tone=mix(vec3(.085,.55,.44),vec3(.85,.47,.105),support);
-  vec3 rim=mix(vec3(.51,1.0,.87),vec3(1.,.82,.48),support);
-  float edge=max(local.x,local.y);
-  float border=1.-smoothstep(.032,.038+aa,.5-edge);
-  float pin=1.-smoothstep(.085,.105+aa,max(local.x,local.y));
-  float band=step(.65,fract((p.x+p.y)*2.6))*support;
-  if(surveyShape<1.5){
-    #ifdef DISPLAY_GUIDES
-      guideCoverage=max(guideCoverage,max(border,pin));
-    #endif
-    lit=mix(lit,tone,.23+.06*band);
-    lit=mix(lit,rim,border*.44+pin*.22);
-  }else{
-    float diamond=1.-smoothstep(.18,.19+aa,local.x+local.y);
-    #ifdef DISPLAY_GUIDES
-      guideCoverage=max(guideCoverage,diamond);
-    #endif
-    lit=mix(lit,rim,diamond*.82);
-  }
-}
-`,x={none:0,starved:1,offline:2,paused:3,waiting:4,dry:5},Me=class{critical=!1;building=!1;starving=!1;offline=!1;paused=!1;speed=1;waiting=!1;dry=!1;read(e,t,n){this.critical=e.health>0&&e.health<.3,this.building=e.progress<1,this.starving=!!e.starved,this.offline=!e.online,this.paused=e.mode===`hold`||n===`off`,this.dry=t===`offline`&&e.online,this.waiting=t===`queued`,this.speed=this.offline||this.paused?0:Ce(e)}showBuild(e){return this.building&&(e||!this.critical&&!this.starving)}dial(e,t){if(e.x=e.y=e.z=x.none,this.critical&&!t||this.building&&!this.starving)return!1;if(this.starving&&(e.x=x.starved),this.offline||this.dry){let n=this.offline?x.offline:x.dry;e.x?t&&(e.y=n):e.x=n}return this.paused&&(e.x?t&&!e.y?e.y=x.paused:t&&(e.z=x.paused):e.x=x.paused),!e.x&&this.waiting&&(e.x=x.waiting),!!e.x}lamp(e){if(!this.building&&(this.offline||this.starving)){if(this.offline)e.color.setHex(2701129),e.emissiveIntensity=0;else{let t=Math.max(e.color.r,e.color.g,e.color.b);t>.21&&e.color.multiplyScalar(.21/t),e.emissiveIntensity=Math.min(e.emissiveIntensity,.025)}}}},S={queued:new a(`#ffc367`),building:new a(`#71f6e1`),powered:new a(`#5ed3b3`),offline:new a(`#abc5e2`),damage:new a(`#ff866a`),starved:new a(`#e3e9f1`)},Ne=new a(`#fff4bf`);function Pe(e){e.onBeforeCompile=e=>{e.vertexShader=`varying vec3 iris;
-`+e.vertexShader.replace(`#include <begin_vertex>`,`#include <begin_vertex>
- iris=position/vec3(.8,.52,.8);`),e.fragmentShader=`varying vec3 iris;
-`+e.fragmentShader.replace(`#include <opaque_fragment>`,`
-        float centre = 1.-smoothstep(.15,.95,abs(iris.y));
-        float bar = 1.-smoothstep(.03,.10,abs(iris.x+.28));
-        float line = 1.-smoothstep(.03,.09,abs(iris.y+.15));
-        outgoingLight = .42 * outgoingLight + totalEmissiveRadiance *
-          (vec3(1.70, .83, .20) + vec3(.87, 1.49, .20)*centre + vec3(.8, 1.5, 2.)*(line+.95*bar));
-        #include <opaque_fragment>
-      `)}}var Fe=new d(1,1),Ie=`
-  uniform float lift, raised;
-  uniform vec3 signs;
-  varying vec2 mark;
-  void main(){
-    vec4 origin=modelViewMatrix[3];
-    vec4 top=origin+modelViewMatrix[1]*(lift/length(modelViewMatrix[1].xyz));
-    float viewHeight=2.*max(.01,-top.z)/projectionMatrix[1][1];
-    float scale=clamp(1.23,.028*viewHeight,.065*viewHeight);
-    float count=1.+step(.5,signs.y)+step(.5,signs.z);
-    mark=vec2(uv.x*count,uv.y*1.37-.87);
-    top.x=origin.x*top.z/min(origin.z,-.01);
-    top.xy+=scale*vec2(mark.x-.5*count,mark.y+.71+.5*raised);
-    gl_Position=projectionMatrix*top;
-  }
-`,Le=`
-  uniform vec3 signs;
-  uniform float delivered;
-  varying vec2 mark;
-  float soft(float d,float w){return 1.-smoothstep(-w,w,d);}
-  float stroke(vec2 p,vec2 a,vec2 b,float radius,float w){
-    vec2 v=b-a;
-    vec2 near=a+v*clamp(dot(p-a,v)/dot(v,v),0.,1.);
-    return soft(length(p-near)-radius,w);
-  }
-  void main(){
-    float glyph=mark.x<1.?signs.x:mark.x<2.?signs.y:signs.z;
-    vec2 p=vec2(fract(mark.x)-.5, mark.y);
-    float r=length(p);
-    float px=clamp(fwidth(mark.x),.004,.105);
-    float aa=.63*px;
-    vec3 hue=glyph==${x.starved}.?vec3(.78,.84,.94):
-             glyph==${x.offline}.?vec3(.38,.65,1.):
-             glyph==${x.dry}.?vec3(.08,.74,.85):vec3(1.,.60,.13);
-    float wide=smoothstep(.03,.085,px);
-    float arc=fract(atan(p.x,p.y+.00001)/6.2831853+1.);
-    float line=.031+.022*wide;
-    float core=soft(abs(r-.345)-line,aa);
-    float glass=soft(r-.39,aa);
-    float halo=soft(abs(r-.345)-.044,.105);
-    vec3 pearl=mix(hue,vec3(1.),.66);
-    // Faint tapered column, brightest where it meets the projector.
-    float fall=clamp((p.y+.71)/.37,0.,1.);
-    float stem=soft(abs(p.x)-mix(.027,.22,fall),aa+.028)*step(p.y,-.34)*step(-.71,p.y);
-    float ray=soft(abs(p.x)-.011,aa+.012)*stem;
-    float seat=length((p+vec2(0.,.684))*vec2(1.,2.));
-    float well=soft(seat-.054,aa+.024);
-    float disk=soft(abs(seat-.155)-.019,aa+.007);
-    float accent=1., icon=0.;
-    if(glyph==${x.waiting}.) {
-      // The unfilled arcs and three dots are still legible with motion off.
-      accent=.11+.89*soft(.134-abs(fract(arc*4.+.5)-.5),aa);
-      vec2 dotAt=vec2(abs(p.x)-.132,p.y);
-      icon=soft(min(r,length(dotAt))-.044-.008*wide,aa);
-    }else if(glyph==${x.paused}.){
-      icon=stroke(vec2(abs(p.x),p.y),vec2(.079,-.102),vec2(.079,.102),.046,aa);
-    }else if(glyph==${x.dry}.){
-      // An empty water feed can still have power. Draw a hollow drop.
-      vec2 q=p+vec2(0.,.062);
-      float drop=q.y<.065?length(q)-.136:.88*abs(q.x)+.48*q.y-.137;
-      icon=soft(abs(drop)-.035,aa);
-    }else if(glyph==${x.offline}.){
-      // Match the broken link on an isolated foundation.
-      icon=max(stroke(p,vec2(-.197,-.113),vec2(-.062,.026),.043,aa),
-               stroke(p,vec2(.062,-.026),vec2(.197,.113),.043,aa));
-      icon=max(icon,stroke(vec2(p.x*sign(p.y),abs(p.y)),vec2(.019,.10),vec2(-.024,.197),.032,aa));
-      accent=.26+.67*soft(abs(p.y)-.19,aa);
-    } else {
-      // D282: the bolt stays white as the debuff drains its ring.
-      accent=mix(.23,1.,soft(arc-clamp(delivered,0.,1.),aa*.47));
-      icon=max(stroke(p,vec2(.075,.19),vec2(-.07,.0),.043,aa),stroke(p,vec2(-.07,.0),vec2(.07,.0),.043,aa));
-      icon=max(icon,stroke(p,vec2(.07,.0),vec2(-.075,-.19),.043,aa));
-    }
-    vec3 ink=vec3(.009,.027,.049)+hue*(.012+.048*smoothstep(-.19,.34,p.y));
-    vec3 color=mix(hue,ink,glass);
-    color=mix(color,hue*1.24,core*accent);
-    color=mix(color,pearl*1.08,icon);
-    color+=hue*(.72*disk+.68*ray)+pearl*.72*well;
-    float alpha=max(glass*.97,max(halo*.26,.18*stem+.16*ray+.71*well+.69*disk));
-    gl_FragColor=vec4(color,alpha);
-    #include <tonemapping_fragment>
-    #include <colorspace_fragment>
-  }
-`;function Re(e){let t={signs:{value:new te},lift:{value:0},raised:{value:0},delivered:{value:0}},n=new s(Fe,new re({transparent:!0,depthWrite:!1,uniforms:t,vertexShader:Ie,fragmentShader:Le}));return v.reserve?.(n.material),n.visible=!1,n.frustumCulled=!1,n.renderOrder=3,{badge:n,meter:t,height:e===`heliport`?2.98:e===`turret`?1.24:e===`water`?1.86:e===`mortar`?3.28:e===`powercell`?2.46:e===`booster`?3.91:e===`pole`?3.38:2.08,state:new Me}}var ze={place:S.queued,ready:S.building,damage:S.damage,offline:S.offline,loss:S.damage},Be=new ee(.68,1.14,40);function Ve(e){let t=new re({uniforms:{tint:{value:ze[e]},fade:{value:0}},transparent:!0,depthWrite:!1,vertexShader:`
-      varying vec2 pos;
-      void main(){pos=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
-    `,fragmentShader:`
-      uniform vec3 tint; uniform float fade;
-      varying vec2 pos;
-      void main(){
-        float d=abs(length(pos)-.93);
-        float px=clamp(fwidth(d),.012,.11);
-        float edge=1.-smoothstep(.032-px,.058+px,d);
-        float glow=1.-smoothstep(.016,.195,d);
-        gl_FragColor=vec4(tint*(1.+.22*edge),fade*(.74*edge+.24*glow));
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }
-    `}),n=new s(Be,t);return n.rotation.x=-Math.PI*.5,n}var He=`
+import{$r as e,Dt as t,Ja as n,Rn as r,Rt as i,U as a,_r as o,ar as s,ft as c,io as l,ir as u,jr as d,qi as ee,ro as te,sn as ne,ta as re}from"./three.core-DYovrwfO.js";import{f as ie}from"./surface-C9_i2PwL.js";import{i as ae}from"./headquarters-CTFghMrd.js";import{t as f}from"./world-BQ_UR_Jy.js";import{A as oe,D as p,E as se,F as m,G as ce,I as le,L as ue,M as de,W as fe,_ as pe,c as h,d as me,f as he,j as ge,k as _e,m as ve,o as g,p as ye,s as _,t as be,w as xe}from"./variant-network-CXyRMKFu.js";import{d as Se,m as Ce}from"./network-DS1lU1WL.js";var v={},we=`
 const float rangeTau=6.28318530718;
 
 // A soft shoulder and a narrow, bright centre. Suppress sub-pixel tails
@@ -262,8 +119,8 @@ vec3 rangeLight(vec3 ground,vec3 hue,float light){
   vec3 highlight=mix(hue,vec3(1.53,1.72,1.68),.54*smoothstep(.35,1.08,light));
   return mix(ground,highlight,clamp(light,0.,1.));
 }
-`,C=new Uint8Array(g*4),w=new Uint8Array(g*4),T=new c(C,h,_),E=new Uint8Array(g),D=new c(E,h,_,ie);D.minFilter=D.magFilter=o,D.generateMipmaps=!1,D.needsUpdate=!0;var O={value:0},k=new Float32Array(g*8),A=new c(k,h*2,_,e,i);for(let e of[T,A])e.minFilter=e.magFilter=o,e.generateMipmaps=!1,e.needsUpdate=!0;var j={idle:0,pylon:1,place:2,selected:3,hover:4,view:5,invalid:6},M={round:0,cone:0,shield:1,field:2,close:3,roam:4,spot:5,repair:6,ring:7},N={value:0},P={value:0},F={value:0},Ue={value:0},I={value:new l(0,0,0,0)},L={value:new te},R={value:new te},We={planVisible:N,planField:{value:T},rangeAtlas:{value:A},rangeMode:P,rangeCount:F,rangeClock:Ue,rangeTarget:I,targetStatus:L,gateLink:R,sightField:{value:D},sightOn:O};function Ge(e){e?R.value.set(e.x/2,e.z/2,6):R.value.set(0,0,0)}var Ke=32,qe=.045;function Je(e,t=0,n=0,r=-1,i=!0,a=!1){I.value.set((e?.x??0)/2,(e?.z??0)/2,t/2,n/2),L.value.set(r,+i,+a)}var z=`idle`,Ye=``,B=!1,V=0,H=[],Xe,Ze=()=>!B&&(z===`place`||z===`selected`||z===`hover`);function Qe(e,t){B=t,V=Ze()?V+e:0,Ue.value=Ze()?V:-1}var $e=``;function et(e,t=``){O.value=e&&(z===`place`||z===`selected`||z===`hover`)?1:0,e&&O.value&&t!==$e&&($e=t,E.set(e),D.needsUpdate=!0)}function tt(e,t,n){U(e,[],n),et(t,n)}function nt(){return{on:O.value,tiles:O.value?E.reduce((e,t)=>e+ +!!t,0):0}}function U(e,t,n){O.value=0,(z!==e||Ye!==n)&&(V=0),Ye=n,z=e,H=t,N.value=Number(e!==`idle`),P.value=j[e],F.value=t.length,Qe(0,B)}function rt(){U(`idle`,[],``)}function it(e){Xe=void 0;for(let t=0;t<e.length;t++)if(e[t]!==C[t]){C.set(e),T.needsUpdate=!0;break}}function at(e){U(`pylon`,[],``),it(e)}function ot(e,t,n=``,r){if(!t.length){rt();return}U(e,t,n);let i=t[0].hidden;if(e===`place`&&r){P.value=j.pylon;for(let e=0;e<r.length;e+=4)w[e]=r[e],w[e+1]=r[e+1],w[e+2]=0;for(let e of i)w[e*4+2]=255;it(w)}else if(e!==`view`&&Xe!==i){Xe=i,C.fill(0);for(let e of i)C[e*4+2]=255;T.needsUpdate=!0}let a=0,o=!1,s=e=>{let t=Math.fround(e);k[a]!==t&&(k[a]=t,o=!0),a++};for(let{kind:e,x:n,z:r,reach:i,facing:a,shape:o}of t)s(n/2),s(r/2),s(i/2),s(o.blind/2),s(a),s((o.width??0)*we*.5),s(o.type===`cone`&&!o.locked?(o.turn??0)*we:0),s(M[e===`bulwark`?`shield`:e===`shield`||e===`repair`?e:o.type]);o&&(A.needsUpdate=!0)}function st(){let e=F.value,{x:t,y:n,z:r,w:i}=I.value;return{planVisible:N.value,mode:z,count:e,reduced:B,animated:Ze(),elapsed:V,target:z===`selected`&&r>0?{x:t*2,z:n*2,radius:r*2,hunt:i*2,reload:L.value.x}:null,ring:0,wash:z===`view`?e:0,focus:z===`selected`||z===`place`?e:0,blind:H.filter(e=>e.shape.blind>0).length,strong:0,hidden:H[0]?.hidden.length??0,outline:z===`hover`?e:0,field:H.filter(e=>e.shape.type===`field`).length,sight:nt(),ranges:H.map(({kind:e,x:t,z:n,reach:r,facing:i,shape:a})=>({kind:e,x:t,z:n,reach:r,facing:i,blind:a.blind,width:a.width??0,turn:a.type===`cone`&&!a.locked?a.turn??0:0}))}}var ct=`
-  if(rangeMode==${j.pylon}){
+`,Te=128,y=new Uint8Array(g*4),b=new Uint8Array(g*4),x=new c(y,h,_),S=0,C={value:0},w=new Float32Array(g*8),T=new c(w,h*2,_,e,i);for(let e of[x,T])e.minFilter=e.magFilter=o,e.generateMipmaps=!1,e.needsUpdate=!0;var E={idle:0,pylon:1,place:2,selected:3,hover:4,view:5,invalid:6},D={round:0,cone:0,shield:1,field:2,close:3,roam:4,spot:5,repair:6,ring:7},O={value:0},k={value:0},A={value:0},Ee={value:0},j={value:new l(0,0,0,0)},M={value:new te},N={value:new te},De={planVisible:O,planField:{value:x},rangeAtlas:{value:T},rangeMode:k,rangeCount:A,rangeClock:Ee,rangeTarget:j,targetStatus:M,gateLink:N,sightOn:C};function Oe(e){e?N.value.set(e.x/2,e.z/2,6):N.value.set(0,0,0)}var ke=32,Ae=.045;function je(e,t=0,n=0,r=-1,i=!0,a=!1){j.value.set((e?.x??0)/2,(e?.z??0)/2,t/2,n/2),M.value.set(r,+i,+a)}var P=`idle`,Me=``,F=!1,I=0,L=[],R,z=()=>!F&&(P===`place`||P===`selected`||P===`hover`);function Ne(e,t){F=t,I=z()?I+e:0,Ee.value=z()?I:-1}function Pe(e){let t=!1;for(let n=0;n<g;n++){let r=4*n+3,i=y[r]&Te|e[n];y[r]!==i&&(y[r]=i,t=!0)}t&&(x.needsUpdate=!0)}var Fe;function Ie(e,t=``){if(C.value=e&&(P===`place`||P===`selected`||P===`hover`)?1:0,e&&C.value&&t!==Fe){Fe=t,S=0;for(let t=0;t<g;t++){let n=4*t+3;y[n]=y[n]&-129|(e[t]?Te:0),e[t]&&S++}x.needsUpdate=!0}}function Le(e,t,n){B(e,[],n),Ie(t,n)}function Re(){return{on:C.value,tiles:C.value?S:0}}function B(e,t,n){C.value=0,(P!==e||Me!==n)&&(I=0),Me=n,P=e,L=t,O.value=Number(e!==`idle`),k.value=E[e],A.value=t.length,Ne(0,F)}function ze(){B(`idle`,[],``)}function Be(e){R=void 0;let t=!1;for(let n=0;n<e.length;n+=4)(y[n]!==e[n]||y[n+1]!==e[n+1]||y[n+2]!==e[n+2])&&(y[n]=e[n],y[n+1]=e[n+1],y[n+2]=e[n+2],t=!0);t&&(x.needsUpdate=!0)}function Ve(e){B(`pylon`,[],``),Be(e)}function He(e,t,n=``,r){if(!t.length){ze();return}B(e,t,n);let i=t[0].hidden;if(e===`place`&&r){k.value=E.pylon;for(let e=0;e<r.length;e+=4)b[e]=r[e],b[e+1]=r[e+1],b[e+2]=0;for(let e of i)b[e*4+2]=255;Be(b)}else if(e!==`view`&&R!==i){R=i;for(let e=0;e<y.length;e+=4)y[e]=y[e+1]=y[e+2]=0;for(let e of i)y[e*4+2]=255;x.needsUpdate=!0}let a=0,o=!1,s=e=>{let t=Math.fround(e);w[a]!==t&&(w[a]=t,o=!0),a++};for(let{kind:e,x:n,z:r,reach:i,facing:a,shape:o}of t)s(n/2),s(r/2),s(i/2),s(o.blind/2),s(a),s((o.width??0)*Ce*.5),s(o.type===`cone`&&!o.locked?(o.turn??0)*Ce:0),s(D[e===`bulwark`?`shield`:e===`shield`||e===`repair`?e:o.type]);o&&(T.needsUpdate=!0)}function Ue(){let e=A.value,{x:t,y:n,z:r,w:i}=j.value;return{planVisible:O.value,mode:P,count:e,reduced:F,animated:z(),elapsed:I,target:P===`selected`&&r>0?{x:t*2,z:n*2,radius:r*2,hunt:i*2,reload:M.value.x}:null,ring:0,wash:P===`view`?e:0,focus:P===`selected`||P===`place`?e:0,blind:L.filter(e=>e.shape.blind>0).length,strong:0,hidden:L[0]?.hidden.length??0,outline:P===`hover`?e:0,field:L.filter(e=>e.shape.type===`field`).length,sight:Re(),ranges:L.map(({kind:e,x:t,z:n,reach:r,facing:i,shape:a})=>({kind:e,x:t,z:n,reach:r,facing:i,blind:a.blind,width:a.width??0,turn:a.type===`cone`&&!a.locked?a.turn??0:0}))}}var We=`
+  if(rangeMode==${E.pylon}){
     vec2 ink=texture2D(planField,cellUV).rg;
     vec2 nearX=texture2D(planField,cellUV+vec2(f.x<.5?-1.:1.,0.)/sizeClaim).rg;
     vec2 nearY=texture2D(planField,cellUV+vec2(0.,f.y<.5?-1.:1.)/sizeClaim).rg;
@@ -285,7 +142,7 @@ vec3 rangeLight(vec3 ground,vec3 hue,float light){
     vec3 cyan=mix(vec3(.44,1.,.88),vec3(.64,.82,1.),overlap);
     turf=mix(turf,cyan,newGround*min(1.,.19+.66*lip.g+.41*bracket+.31*overlap*crossHatch));
   }
-`,lt=`
+`,Ge=`
 // Keep the lines sharp while the world behind a translucent wash
 // still receives depth haze and lens effects.
 #ifdef DISPLAY_GUIDES
@@ -296,11 +153,11 @@ vec3 rangeLight(vec3 ground,vec3 hue,float light){
 #endif
 uniform float planVisible, rangeClock;
 uniform int rangeCount, rangeMode;
-uniform sampler2D planField, rangeAtlas, sightField;
+uniform sampler2D planField, rangeAtlas;
 uniform float sightOn;
 uniform vec4 rangeTarget;
 uniform vec3 targetStatus, gateLink;
-${He}
+${we}
 
 float rangeCrest(float t,float d,float span,float aa){
   if(t<0. || t>1.)return 0.;
@@ -321,8 +178,8 @@ void paintSight(inout vec3 lit, vec2 p){
   ivec2 size=ivec2(${h},${_});
   vec2 f=fract(p);
   ivec2 sx=clamp(tile+ivec2(f.x<.5?-1:1,0),ivec2(0),size-1), sy=clamp(tile+ivec2(0,f.y<.5?-1:1),ivec2(0),size-1);
-  float here=step(.5,texelFetch(sightField,clamp(tile,ivec2(0),size-1),0).r);
-  float nx=step(.5,texelFetch(sightField,sx,0).r), ny=step(.5,texelFetch(sightField,sy,0).r);
+  float here=step(.5,texelFetch(planField,clamp(tile,ivec2(0),size-1),0).a);
+  float nx=step(.5,texelFetch(planField,sx,0).a), ny=step(.5,texelFetch(planField,sy,0).a);
   float ex=min(f.x,1.-f.x), ey=min(f.y,1.-f.y);
   float w=max(.05,aa*1.1);
   float lx=here*(1.-nx)*(1.-smoothstep(w,w+aa,ex))*step(.42,fract(p.y*2.));
@@ -338,9 +195,9 @@ void paintRange(inout vec3 lit, vec2 p){
     float rim=abs(length(v)-gateLink.z);
     float aa=clamp(fwidth(rim)*.55,.009,.12);
     if(rim<.5){
-      float phase=abs(fract(atan(v.x,v.y)*${Ke}./6.28318531)-.5);
+      float phase=abs(fract(atan(v.x,v.y)*${ke}./6.28318531)-.5);
       float dash=1.-smoothstep(.29-aa,.29+aa,phase);
-      float width=max(${qe},aa);
+      float width=max(${Ae},aa);
       float edge=(1.-smoothstep(width,width+aa*2.+.045,rim))*dash;
       float strip=(1.-smoothstep(width-aa,width+aa,rim))*dash;
       GUIDE_STROKE(edge);
@@ -350,7 +207,7 @@ void paintRange(inout vec3 lit, vec2 p){
   }
   if(sightOn>.5)paintSight(lit,p);
   if(rangeCount==0)return;
-  bool view=rangeMode==${j.view}, hover=rangeMode==${j.hover}, invalid=rangeMode==${j.invalid};
+  bool view=rangeMode==${E.view}, hover=rangeMode==${E.hover}, invalid=rangeMode==${E.invalid};
   bool animate=rangeClock>=0.;
   float grow=animate?1.-pow(1.-min(1.,rangeClock/.33),3.):1.;
   float aa=clamp(max(length(dFdx(p)),length(dFdy(p)))*.55,.009,.095);
@@ -368,9 +225,9 @@ void paintRange(inout vec3 lit, vec2 p){
     vec4 site=texelFetch(rangeAtlas,cell,0);
     vec4 shape=texelFetch(rangeAtlas,cell+ivec2(1,0),0);
     vec2 v=p-site.xy;
-    bool shield=shape.w==${M.shield}.;
-    bool field=shape.w==${M.field}.||shape.w==${M.repair}.;
-    bool roam=shape.w==${M.roam}.||shape.w==${M.repair}., spot=shape.w==${M.spot}.;
+    bool shield=shape.w==${D.shield}.;
+    bool field=shape.w==${D.field}.||shape.w==${D.repair}.;
+    bool roam=shape.w==${D.roam}.||shape.w==${D.repair}., spot=shape.w==${D.spot}.;
     float d=length(v);
     float blind=site.w;
     float reach=hover?site.z:mix(blind,site.z,grow);
@@ -425,7 +282,7 @@ void paintRange(inout vec3 lit, vec2 p){
         float span=site.z-blind;
         float travel=phase/.885;
         ripple=rangeCrest(travel,d-blind,span,aa)+.4*rangeCrest(travel-.13/period,d-blind,span,aa);
-        if(shape.w==${M.close}.)ripple+=.25*rangeCrest(travel-.26/period,d-blind,span,aa);
+        if(shape.w==${D.close}.)ripple+=.25*rangeCrest(travel-.26/period,d-blind,span,aa);
         glint=.32*(1.-smoothstep(.0,.095,abs(phase-.885)));
       }
       if(!hover){
@@ -454,11 +311,11 @@ void paintRange(inout vec3 lit, vec2 p){
           light=shape.z>0.?turningCurl(u,gap,span,aa):fixedClasps(u,gap,span,aa);
         }
       }else if(shield)light=fieldFilm(angle,gap,reach,aa);
-      else if(shape.w==${M.ring}.){
+      else if(shape.w==${D.ring}.){
         if(gap<1.4)light=mortarDrops(angle+.92,gap,reach,aa);
         if(blind>0. && d-blind<1.4)light+=mortarDrops(.88-angle,d-blind,blind,aa);
-      }else if(shape.w==${M.close}. && gap<2.3)light=waterCrests(angle,gap,reach,aa);
-      else if(shape.w==${M.round}. && gap<2.5)light=pulseCrescents(angle,gap,reach,aa);
+      }else if(shape.w==${D.close}. && gap<2.3)light=waterCrests(angle,gap,reach,aa);
+      else if(shape.w==${D.round}. && gap<2.5)light=pulseCrescents(angle,gap,reach,aa);
       // Like the threshold, the ornament survives a terrain shadow. The
       // fill and ripples stay absent there so the shadow is still readable.
       float mask=inside*(1.-.25*shade)*smoothstep(.03,.13,dist)*smoothstep(.65,1.,grow);
@@ -475,7 +332,7 @@ void paintRange(inout vec3 lit, vec2 p){
     lit=mix(lit,navy,.53*under);
     lit=mix(lit,mix(mix(mint,sky,skyEdge),primrose,shieldEdge),.87*edge);
   }
-  if(rangeMode==${j.selected} && rangeTarget.z>0.){
+  if(rangeMode==${E.selected} && rangeTarget.z>0.){
     vec2 v=p-rangeTarget.xy;
     float d=length(v),r=rangeTarget.z;
     vec3 hue=targetStatus.y>.5?mint:coral;
@@ -502,11 +359,154 @@ void paintRange(inout vec3 lit, vec2 p){
     }
   }
 }
-`;function ut(e){let t=e.onBeforeCompile,n=e.customProgramCacheKey();e.customProgramCacheKey=()=>n+`|quarry-range-v5`,e.onBeforeCompile=function(e,n){t.call(this,e,n),Object.assign(e.uniforms,We),e.fragmentShader=lt+e.fragmentShader.replace(`#include <opaque_fragment>`,`
+`;function Ke(e){let t=e.onBeforeCompile,n=e.customProgramCacheKey();e.customProgramCacheKey=()=>n+`|quarry-range-v5`,e.onBeforeCompile=function(e,n){t.call(this,e,n),Object.assign(e.uniforms,De),e.fragmentShader=Ge+e.fragmentShader.replace(`#include <opaque_fragment>`,`
       paintRange(outgoingLight,vBoxPos.xz/2.);
       #include <opaque_fragment>
-    `),v.project?.(e)}}var W=new Uint8Array(g*4),G=new c(W,h,_,e,n);G.minFilter=G.magFilter=r,G.generateMipmaps=!1,G.needsUpdate=!0;var dt={value:G},ft={value:0},pt=[`Claimed Turf`,`Survey Mesh`,`Signal Seeds`,`Stitched Border`],mt={value:0},ht={value:0};function gt(e){let t=pt.indexOf(e);t>=0&&(mt.value=t)}var _t=new Uint8Array(g),vt,K=new Uint8Array(g),yt=new Float32Array(g).fill(-10),q=new Float32Array(g).fill(-10),bt=1.8,J=0,Y=0,xt=new Uint8Array(g);function St(e){let t=new Float32Array(g).fill(1/0);for(let n of e.nodes)if(xe(n.kind)&&n.online&&n.progress===1)for(let e of he(n.x,n.z,n.kind))t[e]=Math.min(t[e],Math.hypot(be(e)-n.x,ye(e)-n.z));return t}function Ct(e,t){q[e]<-9&&Y++,q[e]=J+(Number.isFinite(t)?t:0)*.09,yt[e]=J}function wt(){if(!vt)return;let e=St(vt);for(let t=0;t<g;t++)K[t]&&Ct(t,e[t]);Dt()}function Tt(e){vt=e;let t=!1,n;for(let r=0;r<g;r++){let i=e.wetTiles[r];_t[r]!==i&&(_t[r]=i,t=!0);let a=e.claimedTiles[r];K[r]!==a&&(a&&J-yt[r]>bt&&Ct(r,(n??=St(e))[r]),!a&&q[r]>-9&&(q[r]=-10,Y--),K[r]=a,t=!0)}t&&Dt()}function Et(e){J+=e,ht.value=J,Y>0&&Dt()}function Dt(){ft.value=Number(K.includes(1)||xt.includes(1));for(let e=0;e<g;e++){let t=J-q[e],n=e*4,r=.83;q[e]>-9&&t>=r&&(q[e]=-10,Y--),W[n]=K[e]*255,W[n+1]=xt[e]*255,W[n+2]=K[e]&&t>=0&&t<r?Math.round(255*Math.sin(t/r*Math.PI)**1.65):0,W[n+3]=_t[e]*255}G.needsUpdate=!0}var X={warmth:`vec3 warm=turf*vec3(1.34,1.10,.64)+vec3(.118,.045,.009);
-          turf=mix(turf,warm,area*.72);`,survey:`turf=mix(turf,vec3(.67,.77,.25),area*.14);`,seed:`turf=mix(turf,turf*vec3(1.18,1.075,.73)+vec3(.035,.025,0.),area*.58);`,pulse:`turf+=vec3(.119,.083,.012)*glint*area;`},Ot=`
+    `),v.project?.(e)}}var qe=new Map;function Je(e,t=0){let n=m(e),r=se(e,t),i=e+`:`+(e===`bloom`||e===`foundry`||e===`belt`?t:e===`heliport`||n||r?t%2:0),a=qe.get(i);if(a)return a;let o=[],s=ge(e);for(let i=0;i<g;i++){let a=ye(i)-(s||n&&t%2==1||r&&r.w%2==0?1:0),c=ve(i)-(s||n&&t%2==0||r&&r.d%2==0?1:0),l=pe(e,a,c,0,[],()=>!1,t);if(l.reason||l.pad?.x!==a||l.pad.z!==c)continue;let u=xe(e,a,c,t),d=p(e)?oe(e,a,c,t):e===`heliport`?ce(a,c,t):n?ue(a,c,t):s?de(a,c):[{x:a,z:c}];o.push({i,foot:d.map(e=>he(e.x,e.z)),ink:u&&u.high-u.low>.045?2:1})}return qe.set(i,o),o}function Ye(e,t,n,r){let i=new Uint8Array(g);for(let t of n)t.health>0&&!(e===`belt`&&t.pipe)&&t.x>=0&&t.z>=0&&t.x<h*2&&t.z<_*2&&(i[he(t.x,t.z)]=1);let a=new Int8Array(g),o=new Uint8Array(g),s=0,c=0;for(let{i:n,foot:l,ink:u}of Je(e,t))l.some(e=>i[e]||(a[e]||=r(ye(e),ve(e))?1:-1)===1)||(o[n]=u,s++,u===2&&c++);return{field:o,available:s,leveling:c,dots:ge(e)||e===`heliport`||m(e)||p(e)}}var Xe={value:0};function Ze(e,t,n=0){let r=t?se(t,n):null;Xe.value=e?r?r.w%2?r.d%2?2:4:r.d%2?5:3:e.dots?t===`heliport`?2:m(t??``)?4+n%2:3:1:0,e&&Pe(e.field)}var Qe=`
+uniform float surveyShape;
+void paintBuildSurvey(inout vec3 lit,vec3 world){
+  if(surveyShape<.5||world.y<.04)return;
+  vec2 p=world.xz;
+  vec2 extent=vec2(${h}.,${_}.);
+  vec2 seam=surveyShape>4.5?vec2(.5,0.):surveyShape>3.5?vec2(0.,.5):surveyShape>2.5?vec2(.5):vec2(0.);
+  vec2 tile=floor(p+seam);
+  if(any(lessThan(tile,vec2(0.)))||any(greaterThanEqual(tile,extent)))return;
+  // Low two bits of plan alpha. Ignore the independent sight flag.
+  int info=int(round(texelFetch(planField,ivec2(tile),0).a*255.)) & 3;
+  if(info==0)return;
+  vec2 local=abs(p-tile-vec2(.5)+seam);
+  float aa=clamp(max(fwidth(p.x),fwidth(p.y)),.015,.13);
+  float support=info==2?1.:0.;
+  vec3 tone=mix(vec3(.085,.55,.44),vec3(.85,.47,.105),support);
+  vec3 rim=mix(vec3(.51,1.0,.87),vec3(1.,.82,.48),support);
+  float edge=max(local.x,local.y);
+  float border=1.-smoothstep(.032,.038+aa,.5-edge);
+  float pin=1.-smoothstep(.085,.105+aa,max(local.x,local.y));
+  float band=step(.65,fract((p.x+p.y)*2.6))*support;
+  if(surveyShape<1.5){
+    #ifdef DISPLAY_GUIDES
+      guideCoverage=max(guideCoverage,max(border,pin));
+    #endif
+    lit=mix(lit,tone,.23+.06*band);
+    lit=mix(lit,rim,border*.44+pin*.22);
+  }else{
+    float diamond=1.-smoothstep(.18,.19+aa,local.x+local.y);
+    #ifdef DISPLAY_GUIDES
+      guideCoverage=max(guideCoverage,diamond);
+    #endif
+    lit=mix(lit,rim,diamond*.82);
+  }
+}
+`,V={none:0,starved:1,offline:2,paused:3,waiting:4,dry:5},$e=class{critical=!1;building=!1;starving=!1;offline=!1;paused=!1;speed=1;waiting=!1;dry=!1;read(e,t,n){this.critical=e.health>0&&e.health<.3,this.building=e.progress<1,this.starving=!!e.starved,this.offline=!e.online,this.paused=e.mode===`hold`||n===`off`,this.dry=t===`offline`&&e.online,this.waiting=t===`queued`,this.speed=this.offline||this.paused?0:Se(e)}showBuild(e){return this.building&&(e||!this.critical&&!this.starving)}dial(e,t){if(e.x=e.y=e.z=V.none,this.critical&&!t||this.building&&!this.starving)return!1;if(this.starving&&(e.x=V.starved),this.offline||this.dry){let n=this.offline?V.offline:V.dry;e.x?t&&(e.y=n):e.x=n}return this.paused&&(e.x?t&&!e.y?e.y=V.paused:t&&(e.z=V.paused):e.x=V.paused),!e.x&&this.waiting&&(e.x=V.waiting),!!e.x}lamp(e){if(!this.building&&(this.offline||this.starving)){if(this.offline)e.color.setHex(2701129),e.emissiveIntensity=0;else{let t=Math.max(e.color.r,e.color.g,e.color.b);t>.21&&e.color.multiplyScalar(.21/t),e.emissiveIntensity=Math.min(e.emissiveIntensity,.025)}}}},H={queued:new a(`#ffc367`),building:new a(`#71f6e1`),powered:new a(`#5ed3b3`),offline:new a(`#abc5e2`),damage:new a(`#ff866a`),starved:new a(`#e3e9f1`)},et=new a(`#fff4bf`);function tt(e){e.onBeforeCompile=e=>{e.vertexShader=`varying vec3 iris;
+`+e.vertexShader.replace(`#include <begin_vertex>`,`#include <begin_vertex>
+ iris=position/vec3(.8,.52,.8);`),e.fragmentShader=`varying vec3 iris;
+`+e.fragmentShader.replace(`#include <opaque_fragment>`,`
+        float centre = 1.-smoothstep(.15,.95,abs(iris.y));
+        float bar = 1.-smoothstep(.03,.10,abs(iris.x+.28));
+        float line = 1.-smoothstep(.03,.09,abs(iris.y+.15));
+        outgoingLight = .42 * outgoingLight + totalEmissiveRadiance *
+          (vec3(1.70, .83, .20) + vec3(.87, 1.49, .20)*centre + vec3(.8, 1.5, 2.)*(line+.95*bar));
+        #include <opaque_fragment>
+      `)}}var nt=new d(1,1),rt=`
+  uniform float lift, raised;
+  uniform vec3 signs;
+  varying vec2 mark;
+  void main(){
+    vec4 origin=modelViewMatrix[3];
+    vec4 top=origin+modelViewMatrix[1]*(lift/length(modelViewMatrix[1].xyz));
+    float viewHeight=2.*max(.01,-top.z)/projectionMatrix[1][1];
+    float scale=clamp(1.23,.028*viewHeight,.065*viewHeight);
+    float count=1.+step(.5,signs.y)+step(.5,signs.z);
+    mark=vec2(uv.x*count,uv.y*1.37-.87);
+    top.x=origin.x*top.z/min(origin.z,-.01);
+    top.xy+=scale*vec2(mark.x-.5*count,mark.y+.71+.5*raised);
+    gl_Position=projectionMatrix*top;
+  }
+`,it=`
+  uniform vec3 signs;
+  uniform float delivered;
+  varying vec2 mark;
+  float soft(float d,float w){return 1.-smoothstep(-w,w,d);}
+  float stroke(vec2 p,vec2 a,vec2 b,float radius,float w){
+    vec2 v=b-a;
+    vec2 near=a+v*clamp(dot(p-a,v)/dot(v,v),0.,1.);
+    return soft(length(p-near)-radius,w);
+  }
+  void main(){
+    float glyph=mark.x<1.?signs.x:mark.x<2.?signs.y:signs.z;
+    vec2 p=vec2(fract(mark.x)-.5, mark.y);
+    float r=length(p);
+    float px=clamp(fwidth(mark.x),.004,.105);
+    float aa=.63*px;
+    vec3 hue=glyph==${V.starved}.?vec3(.78,.84,.94):
+             glyph==${V.offline}.?vec3(.38,.65,1.):
+             glyph==${V.dry}.?vec3(.08,.74,.85):vec3(1.,.60,.13);
+    float wide=smoothstep(.03,.085,px);
+    float arc=fract(atan(p.x,p.y+.00001)/6.2831853+1.);
+    float line=.031+.022*wide;
+    float core=soft(abs(r-.345)-line,aa);
+    float glass=soft(r-.39,aa);
+    float halo=soft(abs(r-.345)-.044,.105);
+    vec3 pearl=mix(hue,vec3(1.),.66);
+    // Faint tapered column, brightest where it meets the projector.
+    float fall=clamp((p.y+.71)/.37,0.,1.);
+    float stem=soft(abs(p.x)-mix(.027,.22,fall),aa+.028)*step(p.y,-.34)*step(-.71,p.y);
+    float ray=soft(abs(p.x)-.011,aa+.012)*stem;
+    float seat=length((p+vec2(0.,.684))*vec2(1.,2.));
+    float well=soft(seat-.054,aa+.024);
+    float disk=soft(abs(seat-.155)-.019,aa+.007);
+    float accent=1., icon=0.;
+    if(glyph==${V.waiting}.) {
+      // The unfilled arcs and three dots are still legible with motion off.
+      accent=.11+.89*soft(.134-abs(fract(arc*4.+.5)-.5),aa);
+      vec2 dotAt=vec2(abs(p.x)-.132,p.y);
+      icon=soft(min(r,length(dotAt))-.044-.008*wide,aa);
+    }else if(glyph==${V.paused}.){
+      icon=stroke(vec2(abs(p.x),p.y),vec2(.079,-.102),vec2(.079,.102),.046,aa);
+    }else if(glyph==${V.dry}.){
+      // An empty water feed can still have power. Draw a hollow drop.
+      vec2 q=p+vec2(0.,.062);
+      float drop=q.y<.065?length(q)-.136:.88*abs(q.x)+.48*q.y-.137;
+      icon=soft(abs(drop)-.035,aa);
+    }else if(glyph==${V.offline}.){
+      // Match the broken link on an isolated foundation.
+      icon=max(stroke(p,vec2(-.197,-.113),vec2(-.062,.026),.043,aa),
+               stroke(p,vec2(.062,-.026),vec2(.197,.113),.043,aa));
+      icon=max(icon,stroke(vec2(p.x*sign(p.y),abs(p.y)),vec2(.019,.10),vec2(-.024,.197),.032,aa));
+      accent=.26+.67*soft(abs(p.y)-.19,aa);
+    } else {
+      // D282: the bolt stays white as the debuff drains its ring.
+      accent=mix(.23,1.,soft(arc-clamp(delivered,0.,1.),aa*.47));
+      icon=max(stroke(p,vec2(.075,.19),vec2(-.07,.0),.043,aa),stroke(p,vec2(-.07,.0),vec2(.07,.0),.043,aa));
+      icon=max(icon,stroke(p,vec2(.07,.0),vec2(-.075,-.19),.043,aa));
+    }
+    vec3 ink=vec3(.009,.027,.049)+hue*(.012+.048*smoothstep(-.19,.34,p.y));
+    vec3 color=mix(hue,ink,glass);
+    color=mix(color,hue*1.24,core*accent);
+    color=mix(color,pearl*1.08,icon);
+    color+=hue*(.72*disk+.68*ray)+pearl*.72*well;
+    float alpha=max(glass*.97,max(halo*.26,.18*stem+.16*ray+.71*well+.69*disk));
+    gl_FragColor=vec4(color,alpha);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }
+`;function at(e){let t={signs:{value:new te},lift:{value:0},raised:{value:0},delivered:{value:0}},n=new s(nt,new re({transparent:!0,depthWrite:!1,uniforms:t,vertexShader:rt,fragmentShader:it}));return v.reserve?.(n.material),n.visible=!1,n.frustumCulled=!1,n.renderOrder=3,{badge:n,meter:t,height:e===`heliport`?2.98:e===`turret`?1.24:e===`water`?1.86:e===`mortar`?3.28:e===`powercell`?2.46:e===`booster`?3.91:e===`pole`?3.38:2.08,state:new $e}}var ot={place:H.queued,ready:H.building,damage:H.damage,offline:H.offline,loss:H.damage},st=new ee(.68,1.14,40);function ct(e){let t=new re({uniforms:{tint:{value:ot[e]},fade:{value:0}},transparent:!0,depthWrite:!1,vertexShader:`
+      varying vec2 pos;
+      void main(){pos=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
+    `,fragmentShader:`
+      uniform vec3 tint; uniform float fade;
+      varying vec2 pos;
+      void main(){
+        float d=abs(length(pos)-.93);
+        float px=clamp(fwidth(d),.012,.11);
+        float edge=1.-smoothstep(.032-px,.058+px,d);
+        float glow=1.-smoothstep(.016,.195,d);
+        gl_FragColor=vec4(tint*(1.+.22*edge),fade*(.74*edge+.24*glow));
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }
+    `}),n=new s(st,t);return n.rotation.x=-Math.PI*.5,n}var U=new Uint8Array(g*4),W=new c(U,h,_,e,n);W.minFilter=W.magFilter=r,W.generateMipmaps=!1,W.needsUpdate=!0;var lt={value:W},ut={value:0},dt=[`Claimed Turf`,`Survey Mesh`,`Signal Seeds`,`Stitched Border`],ft={value:0},pt={value:0};function mt(e){let t=dt.indexOf(e);t>=0&&(ft.value=t)}var ht=new Uint8Array(g),gt,G=new Uint8Array(g),_t=new Float32Array(g).fill(-10),K=new Float32Array(g).fill(-10),vt=1.8,q=0,J=0,yt=new Uint8Array(g);function bt(e){let t=new Float32Array(g).fill(1/0);for(let n of e.nodes)if(be(n.kind)&&n.online&&n.progress===1)for(let e of me(n.x,n.z,n.kind))t[e]=Math.min(t[e],Math.hypot(ye(e)-n.x,ve(e)-n.z));return t}function xt(e,t){K[e]<-9&&J++,K[e]=q+(Number.isFinite(t)?t:0)*.09,_t[e]=q}function St(){if(!gt)return;let e=bt(gt);for(let t=0;t<g;t++)G[t]&&xt(t,e[t]);Tt()}function Ct(e){gt=e;let t=!1,n;for(let r=0;r<g;r++){let i=e.wetTiles[r];ht[r]!==i&&(ht[r]=i,t=!0);let a=e.claimedTiles[r];G[r]!==a&&(a&&q-_t[r]>vt&&xt(r,(n??=bt(e))[r]),!a&&K[r]>-9&&(K[r]=-10,J--),G[r]=a,t=!0)}t&&Tt()}function wt(e){q+=e,pt.value=q,J>0&&Tt()}function Tt(){ut.value=Number(G.includes(1)||yt.includes(1));for(let e=0;e<g;e++){let t=q-K[e],n=e*4,r=.83;K[e]>-9&&t>=r&&(K[e]=-10,J--),U[n]=G[e]*255,U[n+1]=yt[e]*255,U[n+2]=G[e]&&t>=0&&t<r?Math.round(255*Math.sin(t/r*Math.PI)**1.65):0,U[n+3]=ht[e]*255}W.needsUpdate=!0}var Y={warmth:`vec3 warm=turf*vec3(1.34,1.10,.64)+vec3(.118,.045,.009);
+          turf=mix(turf,warm,area*.72);`,survey:`turf=mix(turf,vec3(.67,.77,.25),area*.14);`,seed:`turf=mix(turf,turf*vec3(1.18,1.075,.73)+vec3(.035,.025,0.),area*.58);`,pulse:`turf+=vec3(.119,.083,.012)*glint*area;`},Et=`
       // Visuals are filtered in world space; all four share one authoritative mask.
       vec2 sizeClaim=vec2(${h}.0,${_}.0);
       vec2 cellUV=(floor(p)+.5)/sizeClaim;
@@ -540,19 +540,19 @@ void paintRange(inout vec3 lit, vec2 p){
         float glint=field.b;
         if(harvestStyle<.5){
           // Sunlit grass rather than an additive overlay. A very fine straw lip defines the union.
-          ${X.warmth}
+          ${Y.warmth}
           turf=mix(turf,amber,outline*.23);
-          ${X.pulse}
+          ${Y.pulse}
         } else if(harvestStyle<1.5){
           // Matte chalk grid, with brighter corner pins and a sweep on capture.
-          ${X.survey}
+          ${Y.survey}
           turf=mix(turf,vec3(.84,.9,.48),gridInk*area*.27);
           turf=mix(turf,amber,tipMarks*outline*.76+outline*.11);
           float scan=sin(p.y*4.8+harvestClock*3.1)*.5+.5;
           turf+=vec3(.28,.28,.09)*area*gridInk*pow(scan,9.)*glint;
         } else if(harvestStyle<2.5){
           // Orderly ground-level seeds, not airborne particles; a wider traveling pulse.
-          ${X.seed}
+          ${Y.seed}
           vec2 offset=vec2(.07*sin(floor(p.y)*3.),.055*cos(floor(p.x)*2.));
           float d=length(f-(.5+offset));
           float seed=(1.-smoothstep(.032,.079+min(.04,fwidth(d)),d))*area;
@@ -606,11 +606,11 @@ void paintRange(inout vec3 lit, vec2 p){
         float dewAmount=dewOn*(max(dewCore*.79,dewRays*.61)+dewHalo*.20);
         vec3 dewTint=mix(vec3(.94,1.,.72),vec3(1.,.90,.57),dewRand.z);
         turf=mix(turf,dewTint,dewAmount);
-        ${ct}
+        ${We}
         diffuseColor.rgb=turf;
       }
-`,kt={value:1},At=e=>{kt.value=+e},Z=f.cols+1,jt=f.rows+1;function Mt(){let e=new Uint8Array(Z*jt*4),t=new Uint8Array(e.length),n=new c(e,Z,jt);n.generateMipmaps=!1,n.needsUpdate=!0;let r={value:0},i=!1;function a({x:e,y:n,z:r},a){let o=Math.floor(e/2),s=Math.floor(r/2);if(o<0||o>=f.cols||s<0||s>=f.rows||n<0)return;let c=4*(s*Z+o),l=a===`damage`?64:a===`offline`?32:a===`building`?128:0,u=1+Math.round(n/(2*ae))+l;t[c]=t[c+4+1]=t[c+Z*4+2]=t[c+(Z+1)*4+3]=u,i=!0}function o(){if(i||r.value){r.value=Number(i);for(let r=0;r<e.length;r++)if(e[r]!==t[r]){e.set(t),n.needsUpdate=!0;break}t.fill(0),i=!1}}return{texture:n,visible:r,stamp:a,finish:o}}var Nt=Mt(),Pt={value:0},Ft={value:1},It={value:new l(0,0,0,0)};function Lt(e,t=[]){let n=0,r=Ft.value=e?.halfBlocks??1;if(e)for(let i of t){if(r===3){let t=Math.floor((i.x-e.x)/2)+r,a=Math.floor((i.z-e.z)/2)+r,o=a===-1?t:a===6?6+t:t===-1?12+a:18+a;n|=1<<o;continue}let t=2+Math.floor((i.x-e.x)/2),a=2+Math.floor((i.z-e.z)/2);t>=0&&t<4&&a>=0&&a<4&&(n|=1<<t+4*a)}return e?It.value.set(e.x/2,e.y/2,e.z/2,n):It.value.w=0,n}var Q={value:new l},Rt={value:new a};function zt(e,t){!e||!t?Q.value.w=0:(Q.value.set(e.x/2,e.y/2,e.z/2,1),Rt.value.set(t))}var Bt=`
-${lt}
+`,Dt={value:1},Ot=e=>{Dt.value=+e},X=f.cols+1,kt=f.rows+1;function At(){let e=new Uint8Array(X*kt*4),t=new Uint8Array(e.length),n=new c(e,X,kt);n.generateMipmaps=!1,n.needsUpdate=!0;let r={value:0},i=!1;function a({x:e,y:n,z:r},a){let o=Math.floor(e/2),s=Math.floor(r/2);if(o<0||o>=f.cols||s<0||s>=f.rows||n<0)return;let c=4*(s*X+o),l=a===`damage`?64:a===`offline`?32:a===`building`?128:0,u=1+Math.round(n/(2*ie))+l;t[c]=t[c+4+1]=t[c+X*4+2]=t[c+(X+1)*4+3]=u,i=!0}function o(){if(i||r.value){r.value=Number(i);for(let r=0;r<e.length;r++)if(e[r]!==t[r]){e.set(t),n.needsUpdate=!0;break}t.fill(0),i=!1}}return{texture:n,visible:r,stamp:a,finish:o}}var jt=At(),Mt={value:0},Nt={value:1},Z={value:new l(0,0,0,0)};function Pt(e,t=[]){let n=0,r=Nt.value=e?.halfBlocks??1;if(e)for(let i of t){if(r===3){let t=Math.floor((i.x-e.x)/2)+r,a=Math.floor((i.z-e.z)/2)+r,o=a===-1?t:a===6?6+t:t===-1?12+a:18+a;n|=1<<o;continue}let t=2+Math.floor((i.x-e.x)/2),a=2+Math.floor((i.z-e.z)/2);t>=0&&t<4&&a>=0&&a<4&&(n|=1<<t+4*a)}return e?Z.value.set(e.x/2,e.y/2,e.z/2,n):Z.value.w=0,n}var Q={value:new l},Ft={value:new a};function It(e,t){!e||!t?Q.value.w=0:(Q.value.set(e.x/2,e.y/2,e.z/2,1),Ft.value.set(t))}var Lt=`
+${Ge}
 uniform float grid, harvestStyle, harvestClock, harvestVisible;
 uniform sampler2D harvestField;
 uniform sampler2D siteCorners;
@@ -647,9 +647,9 @@ void castFloorLight(inout vec3 lit, vec2 p, float shelf) {
   }
   if(siteVisible>.5) {
     vec2 k=floor(p+.5);
-    vec4 codes=floor(texture2D(siteCorners,(k+.5)/vec2(${Z}.,${jt}.))*255.+.5);
+    vec4 codes=floor(texture2D(siteCorners,(k+.5)/vec2(${X}.,${kt}.))*255.+.5);
     // Reject a different shelf, even a blade overlapping a lower ledge.
-    vec4 tier=(mod(codes,16.)-1.)*${ae};
+    vec4 tier=(mod(codes,16.)-1.)*${ie};
     codes*=step(abs(tier-shelf),vec4(.03));
     if(dot(codes,vec4(1.))>0.) {
       vec2 q=p-k;
@@ -702,7 +702,7 @@ void castFloorLight(inout vec3 lit, vec2 p, float shelf) {
     lit=mix(lit,cursorHue*1.14,.77*ring);
   }
 }
-`;function Vt(e,t=!1,n=!1){Object.assign(e.uniforms,{grid:kt,harvestField:dt,harvestStyle:mt,harvestClock:ht,harvestVisible:ft,...We,siteCorners:{value:Nt.texture},siteVisible:Nt.visible,siteClock:Pt,siteMint:{value:S.building},siteAmber:{value:S.queued},cursorPad:Q,cursorHue:Rt,shore:It,shoreSize:Ft,siteLost:{value:S.offline},siteDamage:{value:S.damage}}),n&&Object.assign(e.uniforms,{surveyInk:Oe,surveyShape:ke});let r=n&&!t?`#include <normal_fragment_begin>`:`#include <alphamap_fragment>`;e.fragmentShader=(n?Bt.replace(`codes*=step(abs(tier-shelf),vec4(.03));`,``).replace(`abs(shelf-cursorPad.y)<.04`,`abs(shelf-cursorPad.y)<.28`)+je:Bt)+e.fragmentShader.replace(r,`
+`;function Rt(e,t=!1,n=!1){Object.assign(e.uniforms,{grid:Dt,harvestField:lt,harvestStyle:ft,harvestClock:pt,harvestVisible:ut,...De,siteCorners:{value:jt.texture},siteVisible:jt.visible,siteClock:Mt,siteMint:{value:H.building},siteAmber:{value:H.queued},cursorPad:Q,cursorHue:Ft,shore:Z,shoreSize:Nt,siteLost:{value:H.offline},siteDamage:{value:H.damage}}),n&&Object.assign(e.uniforms,{surveyShape:Xe});let r=n&&!t?`#include <normal_fragment_begin>`:`#include <alphamap_fragment>`;e.fragmentShader=(n?Lt.replace(`codes*=step(abs(tier-shelf),vec4(.03));`,``).replace(`abs(shelf-cursorPad.y)<.04`,`abs(shelf-cursorPad.y)<.28`)+Qe:Lt)+e.fragmentShader.replace(r,`
       ${r}
       float shelf=${t?`rootY`:`here.y`};
       vec2 receiver=here.xz;
@@ -719,14 +719,14 @@ void castFloorLight(inout vec3 lit, vec2 p, float shelf) {
         GUIDE_STROKE(grid*line);
         diffuseColor.rgb*=1.-grid*line*(shelf==0.?.22:.14);
         if(harvestVisible>.5 || (planVisible>.5 && rangeCount==0)) {
-          ${Ot}
+          ${Et}
         }
       }
     `).replace(`#include <opaque_fragment>`,`
       ${n?`paintBuildSurvey(outgoingLight, here); if(shelf>=.04)`:``}castFloorLight(outgoingLight, receiver, shelf);
       if(shelf>=-.01)paintRange(outgoingLight,receiver);
       #include <opaque_fragment>
-    `),v.project?.(e)}function Ht(e,t){if(e===`hq`)return{x:oe,z:oe};if(p(e))return ve(e,t);if(e===`heliport`)return pe(t);if(m(e))return ue(t);let n=_e(e)?2:1;return{x:n,z:n}}var Ut=[new Map,new Map];function $(e,t=0){let n=Ut[t%2],r=n.get(e);return r||(r=Ht(e,t),n.set(e,r)),r}function Wt(e){let t=$(e);return e===`hq`?1.26:.7+.06*(Math.max(t.x,t.z)-1)}var Gt=8,Kt=class{lost=new Map;lastId=0;matrix=new u;fade=new a;mesh;ownHqRuin;constructor(e,n=!1){this.ownHqRuin=n;let r=new re({transparent:!0,depthWrite:!1,vertexShader:`
+    `),v.project?.(e)}function zt(e,t){if(e===`hq`)return{x:ae,z:ae};if(p(e))return _e(e,t);if(e===`heliport`)return fe(t);if(m(e))return le(t);let n=ge(e)?2:1;return{x:n,z:n}}var Bt=[new Map,new Map];function $(e,t=0){let n=Bt[t%2],r=n.get(e);return r||(r=zt(e,t),n.set(e,r)),r}function Vt(e){let t=$(e);return e===`hq`?1.26:.7+.06*(Math.max(t.x,t.z)-1)}var Ht=8,Ut=class{lost=new Map;lastId=0;matrix=new u;fade=new a;mesh;ownHqRuin;constructor(e,n=!1){this.ownHqRuin=n;let r=new re({transparent:!0,depthWrite:!1,vertexShader:`
         varying vec2 edge;
         varying float alpha;
         void main(){
@@ -744,4 +744,4 @@ void castFloorLight(inout vec3 lit, vec2 p, float shelf) {
           gl_FragColor=vec4(ink,alpha*(.36*rim+.09));
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
-        }`}),i=this.mesh=new ne(new d(2,2).rotateX(-Math.PI/2),r,f.cols*f.rows);i.setColorAt(0,this.fade.setScalar(0)),i.instanceColor.setUsage(t),i.count=0,i.visible=i.frustumCulled=!1,i.raycast=()=>{},i.name=`Lost foundations`,i.renderOrder=2,e.add(i)}set(e,t,n,r=!1){r&&(this.lost.clear(),this.lastId=0);for(let n of t??[]){if(n.id<=this.lastId||(this.lastId=n.id,n.kind===`pipe`||this.ownHqRuin&&n.kind===`hq`))continue;let{x:t,y:r,z:i}=n,a=$(n.kind,n.rotation);this.lost.set(n.id,{x:t,y:r,z:i,halfX:a.x,halfZ:a.z,start:e-n.age+Wt(n.kind)})}let i=this.mesh;i.count=0;for(let[t,r]of this.lost){let a=e-r.start;a>=Gt||n.some(e=>{if(e.health<=0||e.motion)return!1;let t=$(e.kind,e.rotation);return Math.abs(e.x-r.x)<r.halfX+t.x&&Math.abs(e.z-r.z)<r.halfZ+t.z})?this.lost.delete(t):a<0||i.count>=i.instanceMatrix.count||(this.matrix.makeScale(r.halfX,1,r.halfZ).setPosition(r.x,r.y+.085,r.z),i.setMatrixAt(i.count,this.matrix),i.setColorAt(i.count++,this.fade.setScalar(Math.min(1,Gt-a))))}if(i.visible=i.count>0,i.visible)for(let e of[i.instanceMatrix,i.instanceColor])e.clearUpdateRanges(),e.addUpdateRange(0,i.count*e.itemSize),e.needsUpdate=!0}};export{Ve as A,ot as C,Pe as D,Fe as E,De as M,Ae as N,Ne as O,v as P,at as S,tt as T,ut as _,zt as a,Je as b,At as c,pt as d,Et as f,Qe as g,Tt as h,kt as i,Re as j,S as k,Pt as l,gt as m,Wt as n,Lt as o,wt as p,$ as r,Vt as s,Kt as t,Nt as u,rt as v,et as w,Ge as x,st as y};
+        }`}),i=this.mesh=new ne(new d(2,2).rotateX(-Math.PI/2),r,f.cols*f.rows);i.setColorAt(0,this.fade.setScalar(0)),i.instanceColor.setUsage(t),i.count=0,i.visible=i.frustumCulled=!1,i.raycast=()=>{},i.name=`Lost foundations`,i.renderOrder=2,e.add(i)}set(e,t,n,r=!1){r&&(this.lost.clear(),this.lastId=0);for(let n of t??[]){if(n.id<=this.lastId||(this.lastId=n.id,n.kind===`pipe`||this.ownHqRuin&&n.kind===`hq`))continue;let{x:t,y:r,z:i}=n,a=$(n.kind,n.rotation);this.lost.set(n.id,{x:t,y:r,z:i,halfX:a.x,halfZ:a.z,start:e-n.age+Vt(n.kind)})}let i=this.mesh;i.count=0;for(let[t,r]of this.lost){let a=e-r.start;a>=Ht||n.some(e=>{if(e.health<=0||e.motion)return!1;let t=$(e.kind,e.rotation);return Math.abs(e.x-r.x)<r.halfX+t.x&&Math.abs(e.z-r.z)<r.halfZ+t.z})?this.lost.delete(t):a<0||i.count>=i.instanceMatrix.count||(this.matrix.makeScale(r.halfX,1,r.halfZ).setPosition(r.x,r.y+.085,r.z),i.setMatrixAt(i.count,this.matrix),i.setColorAt(i.count++,this.fade.setScalar(Math.min(1,Ht-a))))}if(i.visible=i.count>0,i.visible)for(let e of[i.instanceMatrix,i.instanceColor])e.clearUpdateRanges(),e.addUpdateRange(0,i.count*e.itemSize),e.needsUpdate=!0}};export{Ve as A,Ze as C,Ue as D,ze as E,Ie as M,Le as N,je as O,v as P,Ye as S,Ke as T,tt as _,It as a,ct as b,Ot as c,dt as d,wt as f,nt as g,Ct as h,Dt as i,He as j,Oe as k,Mt as l,mt as m,Vt as n,Pt as o,St as p,$ as r,Rt as s,Ut as t,jt as u,et as v,Ne as w,at as x,H as y};
