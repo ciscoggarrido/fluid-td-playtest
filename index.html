@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-quarry-demo data-demo-map="fused" data-build="f35f3f8cfcb37cc2afddd29f348d15ba4d45e87b" lang="en">
+<html data-quarry-demo data-demo-map="fused" data-build="50b979e93828cff46f98d3e69263bfd130a75c49" lang="en">
   <head>
 <script>
   const params = new URLSearchParams(location.search);
@@ -14,10 +14,10 @@
     <meta name="theme-color" content="#16213d">
     <meta name="description" content="Play the Project Goo demo. Defend Fused Shelves, Crown Lagoon, or Three Continents against the goo, charge the Gates and escape through the rift.">
     <title>Project Goo · Playtest</title>
-    <script type="module" crossorigin src="./assets/play-B897HZ-R.js"></script>
+    <script type="module" crossorigin src="./assets/play-C54YdxuJ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BonPLR5H.js">
     <link rel="modulepreload" crossorigin href="./assets/sfx-txutNixt.js">
-    <link rel="modulepreload" crossorigin href="./assets/graphics-settings-BWhNJk4H.js">
+    <link rel="modulepreload" crossorigin href="./assets/graphics-settings-Z7tmkIMs.js">
     <link rel="stylesheet" crossorigin href="./assets/graphics-settings-CK9OtKit.css">
     <link rel="stylesheet" crossorigin href="./assets/play-DhAOjI5t.css">
   </head>
@@ -52,7 +52,7 @@
             <span class="map-facts"><b>M</b> · Whole island</span>
           </button>
           <button type="button" role="radio" data-map="xl" aria-checked="false" tabindex="-1"
-                  data-brief="Preview: pick one of six battlefields. Each is its own match.">
+                  data-brief="Play all Three Continents in one match, or choose a smaller battlefield.">
             <span class="vista"><img alt=""></span>
             <strong>Three Continents</strong>
             <span class="map-facts"><b>XL</b> · 6 battlefields</span>
@@ -62,9 +62,10 @@
         <label class="area-pick" hidden>
           <span>Battlefield</span>
           <select id="area">
+            <option value="whole" selected>Whole map • Preview</option>
             <option value="p1">Northwest basin</option>
             <option value="p2">Southwest saddle</option>
-            <option value="p3" selected>Northeast shelf</option>
+            <option value="p3">Northeast shelf</option>
             <option value="p4">Southeast ridge</option>
             <option value="north">Shale Narrows, north</option>
             <option value="south">Shale Narrows, south</option>
