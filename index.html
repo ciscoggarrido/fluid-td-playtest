@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-quarry-demo data-demo-map="fused" data-build="5d9146c210b2a5fcc7a11317fb274ca66922de78" lang="en">
+<html data-quarry-demo data-demo-map="fused" data-build="35ab245bfd2d9ffe7d0951f9551a7270f5467adf" lang="en">
   <head>
 <script>
   const params = new URLSearchParams(location.search);
@@ -14,12 +14,12 @@
     <meta name="theme-color" content="#16213d">
     <meta name="description" content="Play the Project Goo demo. Defend Fused Shelves, Crown Lagoon, or Three Continents against the goo, charge the Gates and escape through the rift.">
     <title>Project Goo · Playtest</title>
-    <script type="module" crossorigin src="./assets/play-CUh1BmQl.js"></script>
+    <script type="module" crossorigin src="./assets/play-DUFHzIS4.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="modulepreload" crossorigin href="./assets/level-catalog-D2XmF5Cm.js">
-    <link rel="modulepreload" crossorigin href="./assets/graphics-settings-BeeW6TCd.js">
+    <link rel="modulepreload" crossorigin href="./assets/level-catalog-CFOya6FJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/graphics-settings-BmWRweaK.js">
     <link rel="stylesheet" crossorigin href="./assets/graphics-settings-CK9OtKit.css">
-    <link rel="stylesheet" crossorigin href="./assets/play-BbYLyDdI.css">
+    <link rel="stylesheet" crossorigin href="./assets/play-B_U6o6Ta.css">
   </head>
   <body>
     <!-- A real frame of Fused Shelves, drifting slowly behind the menu. -->
@@ -68,6 +68,12 @@
             <span>Skip tutorial</span>
           </label>
           <span id="training-route" hidden></span>
+          <label class="training-skip vision-switch">
+            <input type="checkbox" id="fog-of-war" role="switch" checked aria-describedby="vision-note">
+            <span class="training-switch" aria-hidden="true"></span>
+            <span>Fog of war</span>
+            <small id="vision-note">Scouting enabled</small>
+          </label>
         </div>
         <div class="menu-list">
           <button id="news" type="button" aria-haspopup="dialog" aria-controls="updates">
