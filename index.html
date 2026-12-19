@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-quarry-demo data-demo-map="fused" data-build="0883657" lang="en">
+<html data-quarry-demo data-demo-map="fused" data-build="a9ab703118b691678bb90a915584c191b8bb0584" lang="en">
   <head>
 <script>
   const params = new URLSearchParams(location.search);
@@ -12,12 +12,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#16213d">
-    <meta name="description" content="Play the Project Goo demo. Defend Fused Shelves or the Crown Lagoon and Three Continents previews against the goo, charge the Gates and escape through the rift.">
+    <meta name="description" content="Play the Project Goo demo. Defend Fused Shelves, Crown Lagoon, or Three Continents against the goo, charge the Gates and escape through the rift.">
     <title>Project Goo · Playtest</title>
-    <script type="module" crossorigin src="./assets/play-D_BmRh3b.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <script type="module" crossorigin src="./assets/play-CNTXSRvZ.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BonPLR5H.js">
     <link rel="modulepreload" crossorigin href="./assets/sfx-txutNixt.js">
-    <link rel="modulepreload" crossorigin href="./assets/graphics-settings-ao4q69xx.js">
+    <link rel="modulepreload" crossorigin href="./assets/graphics-settings-C91dxG22.js">
     <link rel="stylesheet" crossorigin href="./assets/graphics-settings-CK9OtKit.css">
     <link rel="stylesheet" crossorigin href="./assets/play-Cf20c0TO.css">
   </head>
@@ -35,29 +35,27 @@
           </div>
           <h1>Project Goo <span>Playtest</span></h1>
         </header>
-        <div class="maps maps-single" role="radiogroup" aria-label="Demo map">
+        <div class="maps maps-single" role="radiogroup" aria-label="Small map">
         <button type="button" role="radio" data-map="fused" aria-checked="true"
                 data-brief="Build on the high shelves or take the flooded shortcut. Light all three Gates and escape.">
           <span class="vista"><img alt=""></span>
           <strong>Fused Shelves</strong>
-          <span class="map-facts">3 Gates · Voxel coast</span>
+          <span class="map-facts"><b>S</b> · 3 Gates · Voxel coast</span>
         </button>
       </div>
-        <!-- D404, D407: Mica's island maps, one 128 x 80 battlefield each, shown
-             to everyone. Add data-reveal="previews" to show them on the published
-             menu only with ?previews=1. -->
+        <!-- Crown opens the whole island. Only Three Continents uses the battlefield picker. -->
         <div class="maps maps-preview" role="radiogroup" aria-label="Preview maps">
           <button type="button" role="radio" data-map="crown" aria-checked="false" tabindex="-1"
-                  data-brief="Preview: hold Pottery Crossing or slip beneath its arches.">
+                  data-brief="Defend the lagoon in a solo match.">
             <span class="vista"><img alt=""></span>
             <strong>Crown Lagoon</strong>
-            <span class="map-facts"><b>Preview</b> · The bridge</span>
+            <span class="map-facts"><b>M</b> · Whole island</span>
           </button>
           <button type="button" role="radio" data-map="xl" aria-checked="false" tabindex="-1"
                   data-brief="Preview: pick one of six battlefields. Each is its own match.">
             <span class="vista"><img alt=""></span>
             <strong>Three Continents</strong>
-            <span class="map-facts"><b>Preview</b> · 6 battlefields</span>
+            <span class="map-facts"><b>XL</b> · 6 battlefields</span>
           </button>
         </div>
         <p id="map-brief" aria-live="polite">Build on the high shelves or take the flooded shortcut. Light all three Gates and escape.</p>
@@ -101,8 +99,6 @@
         </div>
       </aside>
     </main>
-
-    
 
     <!-- Sound and Settings (18 Dec): corner buttons with popups, like any game. Filled by src/menu/main.ts. -->
     <div class="corner" role="group" aria-label="Sound and settings">
