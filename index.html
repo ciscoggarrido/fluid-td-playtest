@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-quarry-demo data-demo-map="fused" data-build="f788f24db62ee2f25fac3c94d1b9a7776e5c9d8b" lang="en">
+<html data-quarry-demo data-demo-map="fused" data-build="fe79c332e601f52d26cf503cf6fcaa3f41e78fff" lang="en">
   <head>
 <script>
   const params = new URLSearchParams(location.search);
@@ -14,11 +14,12 @@
     <meta name="theme-color" content="#16213d">
     <meta name="description" content="Play the Project Goo demo. Defend Fused Shelves, Crown Lagoon, or Three Continents against the goo, charge the Gates and escape through the rift.">
     <title>Project Goo · Playtest</title>
-    <script type="module" crossorigin src="./assets/play-B68XXEf4.js"></script>
+    <script type="module" crossorigin src="./assets/play-CUh1BmQl.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="modulepreload" crossorigin href="./assets/graphics-settings-gW_-MaI1.js">
+    <link rel="modulepreload" crossorigin href="./assets/level-catalog-D2XmF5Cm.js">
+    <link rel="modulepreload" crossorigin href="./assets/graphics-settings-BeeW6TCd.js">
     <link rel="stylesheet" crossorigin href="./assets/graphics-settings-CK9OtKit.css">
-    <link rel="stylesheet" crossorigin href="./assets/play-Bh9B8ZiW.css">
+    <link rel="stylesheet" crossorigin href="./assets/play-BbYLyDdI.css">
   </head>
   <body>
     <!-- A real frame of Fused Shelves, drifting slowly behind the menu. -->
@@ -34,35 +35,11 @@
           </div>
           <h1>Project Goo <span>Playtest</span></h1>
         </header>
-        <div class="maps maps-single" role="radiogroup" aria-label="Small map">
-        <button type="button" role="radio" data-map="fused" aria-checked="true"
-                data-brief="Build on the high shelves or take the flooded shortcut. Light all three Gates and escape.">
-          <span class="vista"><img alt=""></span>
-          <strong>Fused Shelves</strong>
-          <span class="map-facts"><b>S</b> · 3 Gates · Voxel coast</span>
+        <button id="choose-level" type="button" aria-haspopup="dialog" aria-controls="level-selector">
+          <span class="selected-level-art"><img alt=""></span>
+          <span class="selected-level-copy"><span>SELECTED LEVEL</span><strong>Fused Shelves</strong><small>Small · 80 × 56</small></span>
+          <span class="selected-level-action">Change level <span aria-hidden="true">›</span></span>
         </button>
-      </div>
-        <!-- Crown opens the whole island. Only Three Continents uses the battlefield picker. -->
-        <div class="maps maps-preview" role="radiogroup" aria-label="Preview maps">
-          <button type="button" role="radio" data-map="crown" aria-checked="false" tabindex="-1"
-                  data-brief="Defend the lagoon in a solo match.">
-            <span class="vista"><img alt=""></span>
-            <strong>Crown Lagoon</strong>
-            <span class="map-facts"><b>M</b> · Whole island</span>
-          </button>
-          <button type="button" role="radio" data-map="xl" aria-checked="false" tabindex="-1"
-                  data-brief="Play all Three Continents in one match, or choose a smaller battlefield.">
-            <span class="vista"><img alt=""></span>
-            <strong>Three Continents</strong>
-            <span class="map-facts"><b>XL</b> · 6 battlefields</span>
-          </button>
-          <button type="button" class="map-experimental" role="radio" data-map="fused-wide" aria-checked="false" tabindex="-1"
-                  data-brief="Experimental 92 × 64 map. Try the broader east and south shelves and their gentler approaches. Original Fused Shelves stays unchanged.">
-            <span class="vista"><img alt=""></span>
-            <strong>Fused Shelves Expanded</strong>
-            <span class="map-facts"><b>Experimental</b> · 3 Gates</span>
-          </button>
-        </div>
         <p id="map-brief" aria-live="polite">Build on the high shelves or take the flooded shortcut. Light all three Gates and escape.</p>
         <label class="area-pick" hidden>
           <span>Battlefield</span>
@@ -74,6 +51,13 @@
             <option value="p4">Southeast ridge</option>
             <option value="north">Shale Narrows, north</option>
             <option value="south">Shale Narrows, south</option>
+          </select>
+        </label>
+        <label class="crown-area-pick" hidden>
+          <span>Battlefield</span>
+          <select id="crown-area">
+            <option value="lagoon" selected>Whole lagoon</option>
+            <option value="crossing">Pottery Crossing</option>
           </select>
         </label>
         <a id="play" class="long-name" aria-describedby="map-brief" href="./meadow.html?map=fused">Play Fused Shelves</a>
@@ -114,6 +98,17 @@
       </aside>
     </main>
 
+    <dialog id="level-selector" class="level-picker" aria-labelledby="level-title">
+      <header class="level-heading"><div><p>PROJECT GOO / PLAYTEST</p><h2 id="level-title">Choose a level</h2><p>Start with the main islands, try new terrain, or revisit a retired map.</p></div><button id="close-level" type="button" aria-label="Close level selector">×</button></header>
+      <nav class="level-shelves" aria-label="Level collections">
+        <button type="button" data-shelf="main" aria-pressed="true">Main maps <b>3</b></button>
+        <button type="button" data-shelf="test" aria-pressed="false">Experiments <b>6</b></button>
+        <button type="button" data-shelf="archive" aria-pressed="false">Archive <b>5</b></button>
+      </nav>
+      <p class="level-shelf-note" id="level-shelf-note"></p>
+      <div id="level-cards" class="level-cards" aria-label="Levels in this collection"></div>
+      <div class="level-foot"><p id="level-current" aria-live="polite">Selected: Fused Shelves</p><button id="accept-level" type="button">Use selected map</button></div>
+    </dialog>
     <!-- Sound and Settings (18 Dec): corner buttons with popups, like any game. Filled by src/menu/main.ts. -->
     <div class="corner" role="group" aria-label="Sound and settings">
       <button id="sound-btn" class="corner-btn" type="button" popovertarget="sound-pop" aria-label="Sound"></button>
