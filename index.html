@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-quarry-demo data-demo-map="fused" data-build="a9ab703118b691678bb90a915584c191b8bb0584" lang="en">
+<html data-quarry-demo data-demo-map="fused" data-build="dd27726573894f319934d9586b5a5f70731944e0" lang="en">
   <head>
 <script>
   const params = new URLSearchParams(location.search);
@@ -14,12 +14,12 @@
     <meta name="theme-color" content="#16213d">
     <meta name="description" content="Play the Project Goo demo. Defend Fused Shelves, Crown Lagoon, or Three Continents against the goo, charge the Gates and escape through the rift.">
     <title>Project Goo · Playtest</title>
-    <script type="module" crossorigin src="./assets/play-CNTXSRvZ.js"></script>
+    <script type="module" crossorigin src="./assets/play-D_r1_EgA.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BonPLR5H.js">
     <link rel="modulepreload" crossorigin href="./assets/sfx-txutNixt.js">
-    <link rel="modulepreload" crossorigin href="./assets/graphics-settings-C91dxG22.js">
-    <link rel="stylesheet" crossorigin href="./assets/graphics-settings-CK9OtKit.css">
-    <link rel="stylesheet" crossorigin href="./assets/play-Cf20c0TO.css">
+    <link rel="modulepreload" crossorigin href="./assets/graphics-settings-CQn8K8Xg.js">
+    <link rel="stylesheet" crossorigin href="./assets/graphics-settings-CsxT-k3N.css">
+    <link rel="stylesheet" crossorigin href="./assets/play-KiOG8X5v.css">
   </head>
   <body>
     <!-- A real frame of Fused Shelves, drifting slowly behind the menu. -->
@@ -71,6 +71,11 @@
           </select>
         </label>
         <a id="play" class="long-name" aria-describedby="map-brief" href="./meadow.html?map=fused">Play Fused Shelves</a>
+        <label class="training-skip">
+          <input type="checkbox" id="skip-tutorial" role="switch">
+          <span class="training-switch" aria-hidden="true"></span>
+          <span>Skip tutorial</span>
+        </label>
         <div class="menu-list">
           <button id="news" type="button" aria-haspopup="dialog" aria-controls="updates">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6M9 18h3"/></svg>
@@ -132,56 +137,56 @@
       </li>
     </template>
 
-    <dialog id="guide" aria-labelledby="guide-title">
+    <dialog id="guide" class="training-guide" aria-labelledby="guide-title" aria-describedby="guide-intro">
       <header>
-        <h2 id="guide-title">How to play</h2>
+        <div>
+          <span class="training-kicker">Field training</span>
+          <h2 id="guide-title">How to play</h2>
+          <p id="guide-intro">Learn the basics in three steps on a practice island. Skip straight to your match anytime.</p>
+        </div>
         <form method="dialog">
-          <button type="submit" aria-label="Close how to play" autofocus>
+          <button type="submit" aria-label="Close how to play">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
           </button>
         </form>
       </header>
-      <div class="sheet">
-        <section>
-          <h3>Your goal</h3>
-          <p>A living black goo is coming for Breakwater, your base. Build and power your defenses, light all three Gates and escape before the goo floods you.</p>
-        </section>
-        <section>
-          <h3>Your first minute</h3>
-          <ol class="steps">
-            <li><span>Place a Pylon near Breakwater. Pylons carry its energy to everything you build.</span></li>
-            <li><span>Build turrets on the shelves the goo will climb. Each one needs a line back to power.</span></li>
-            <li><span>Press <kbd>Space</kbd> to Deploy. The goo wakes, and the timer at the top counts down to each wave.</span></li>
-          </ol>
-        </section>
-        <section>
-          <h3>Controls</h3>
+      <div class="training-sheet">
+        <ol class="training-steps" role="list">
+          <li data-guide-demo="pylon">
+            <span class="training-number" aria-hidden="true">01</span>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 38h26l-4-7H15zM20 31l2-13m6 13-2-13M13 16a11 11 0 0 1 11-11 11 11 0 0 1 11 11M17 16a7 7 0 0 1 14 0"/><circle cx="24" cy="16" r="3" class="training-glow"/></svg>
+            <div><h3>Link a Pylon</h3><p>Place a Pylon to carry power from HQ.</p></div>
+          </li>
+          <li data-guide-demo="turret">
+            <span class="training-number" aria-hidden="true">02</span>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 36h22l-3-7H16zM22 29v-7m8 7v-7M15 22h15l9-5v-6h-6l-7 4H15zM12 16l3-1m24-1 5-2"/><path class="training-glow" d="M16 17h8v3h-8z"/></svg>
+            <div><h3>Build a Pulse Turret</h3><p>Place a Pulse Turret where the Pylon can power it.</p></div>
+          </li>
+          <li data-guide-demo="push">
+            <span class="training-number" aria-hidden="true">03</span>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 35c1-5 5-8 9-7 0-5 4-9 10-7 2-4 9-4 12 0 6 1 8 8 4 12-4 5-30 6-35 2zM11 12l5 4m15-9-2 6m14 1-4 3"/><path class="training-glow" d="m23 28 3-4 1 5 5 2-5 1-3 5-1-5-5-2z"/></svg>
+            <div><h3>Stop the first push</h3><p>Select Deploy. Your turret attacks automatically.</p></div>
+          </li>
+        </ol>
+        <p class="training-extra">Then play your match or stay to learn water and find the Escape Gate.</p>
+        <details class="training-controls">
+          <summary><strong>Controls</strong><span aria-hidden="true">+</span></summary>
           <dl class="keys">
             <div><dt>Drag</dt><dd>Pan</dd></div>
             <div><dt>Scroll</dt><dd>Zoom</dd></div>
             <div><dt><kbd>Z</kbd><kbd>X</kbd></dt><dd>Turn the view</dd></div>
             <div><dt><kbd>Space</kbd></dt><dd>Deploy, pause</dd></div>
             <div><dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Build tabs</dd></div>
-            <div><dt><kbd>Q</kbd>–<kbd>T</kbd> <kbd>A</kbd>–<kbd>G</kbd></dt><dd>Build</dd></div>
-            <div><dt>Placing <kbd>Z</kbd><kbd>X</kbd></dt><dd>Rotate</dd></div>
-            <div><dt><kbd>Tab</kbd></dt><dd>Copy a building</dd></div>
             <div><dt><kbd>Esc</kbd></dt><dd>Cancel</dd></div>
             <div><dt><kbd>V</kbd></dt><dd>Network lens</dd></div>
-            <div><dt>Hold <kbd>C</kbd></dt><dd>See every range</dd></div>
-            <div><dt><kbd>N</kbd></dt><dd>Go to the alert</dd></div>
-            <div><dt><kbd>H</kbd></dt><dd>Reset the view</dd></div>
             <div><dt><kbd>M</kbd></dt><dd>See the whole map</dd></div>
           </dl>
-        </section>
-        <section>
-          <h3>Good to know</h3>
-          <ul>
-            <li>Hover anything for a tip. Click a building or the goo for its card.</li>
-            <li>The fog hides what you have not scouted. Build a Scout Silo to look ahead.</li>
-            <li>Kills and side goals give XP. Build a Levelling Facility to pick a class and unlock more buildings.</li>
-          </ul>
-        </section>
+        </details>
       </div>
+      <footer class="training-actions">
+        <a id="training-start" class="training-primary" href="./meadow.html?map=tutorial" autofocus>Start tutorial</a>
+        <a id="training-pass" class="training-secondary" href="./meadow.html?map=fused">Play without tutorial</a>
+      </footer>
     </dialog>
 
     <dialog id="feedback" aria-labelledby="feedback-title">

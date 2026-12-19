@@ -1,1 +1,0 @@
-import{a as e,o as t}from"./headquarters-CTFghMrd.js";var n=.5,r=1.4,i=1,a=n,o,s=!1;function c(c,l,u=!1,d){if(s||o)throw Error(`Quarry has already selected a level.`);(function(e){i=e?r:1,a=n*i})(!!c.sculpt&&!u),t(e(c)),o={level:c,scene:l,stockPace:u,...d?{runoff:d}:{}}}function l(){return s=!0,o}export{i as a,a as i,c as n,n as r,l as t};
