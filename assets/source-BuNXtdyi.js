@@ -1,0 +1,1 @@
+import{M as e,j as t}from"./surface-Bwgs9MHb.js";var n=.5,r=1.4,i=1,a=n;function o(e){i=e?r:1,a=n*i}var s,c=!1;function l(n,r,i=!1,a,l=!1){if(c||s)throw Error(`Quarry has already selected a level.`);o(!!n.sculpt&&!i),e(t(n)),s={level:n,scene:r,stockPace:i,...a?{runoff:a}:{},...l?{tutorial:!0}:{}}}function u(){return c=!0,s}export{i as a,a as i,l as n,n as r,u as t};
