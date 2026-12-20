@@ -1,4 +1,4 @@
-import{$r as e,Dt as t,Ja as n,Rn as r,Rt as i,U as a,_r as o,ar as s,ft as c,io as l,ir as u,jr as d,qi as ee,ro as f,sn as te,ta as p}from"./three.core-DYovrwfO.js";import{f as ne}from"./surface-bzcDDEyK.js";import{i as re}from"./headquarters-CTFghMrd.js";import{t as m}from"./world-CfeJtDpX.js";import{A as ie,D as h,E as ae,F as g,G as oe,I as se,L as ce,M as le,W as ue,_ as de,c as _,d as fe,f as pe,j as me,k as he,m as v,o as y,p as b,s as x,t as ge,w as _e}from"./variant-network-CPa_TAMP.js";import{d as ve,m as ye}from"./network-DciC-3aX.js";var S={},be=`
+import{$r as e,Dt as t,Ja as n,Rn as r,Rt as i,U as a,_r as o,ar as s,ft as c,io as l,ir as u,jr as d,qi as ee,ro as te,sn as ne,ta as f}from"./three.core-DYovrwfO.js";import{f as re}from"./surface-bzcDDEyK.js";import{i as ie}from"./headquarters-CTFghMrd.js";import{t as p}from"./world-CfeJtDpX.js";import{D as ae,E as oe,F as m,I as se,W as ce,_ as le,c as h,d as ue,f as de,j as g,k as fe,m as _,o as v,p as y,s as b,t as pe,w as me}from"./variant-network-CPa_TAMP.js";import{a as he,g as ge,i as _e,y as ve}from"./base-deployment-CBktiJ4o.js";var x={},ye=`
 const float rangeTau=6.28318530718;
 
 // A soft shoulder and a narrow, bright centre. Suppress sub-pixel tails
@@ -119,8 +119,8 @@ vec3 rangeLight(vec3 ground,vec3 hue,float light){
   vec3 highlight=mix(hue,vec3(1.53,1.72,1.68),.54*smoothstep(.35,1.08,light));
   return mix(ground,highlight,clamp(light,0.,1.));
 }
-`,xe=128,C=new Uint8Array(y*4),w=new Uint8Array(y*4),T=new c(C,_,x),E=0,D={value:0},Se=new Float32Array(y*8),Ce=new c(Se,_*2,x,e,i);for(let e of[T,Ce])e.minFilter=e.magFilter=o,e.generateMipmaps=!1,e.needsUpdate=!0;var O={idle:0,pylon:1,place:2,selected:3,hover:4,view:5,invalid:6},k={round:0,cone:0,shield:1,field:2,close:3,roam:4,spot:5,repair:6,ring:7},we={value:0},A={value:0},Te={value:0},Ee={value:0},j={value:new l(0,0,0,0)},M={value:new f},N={value:new f},De={planVisible:we,planField:{value:T},rangeAtlas:{value:Ce},rangeMode:A,rangeCount:Te,rangeClock:Ee,rangeTarget:j,targetStatus:M,gateLink:N,sightOn:D};function Oe(e){e?N.value.set(e.x/2,e.z/2,6):N.value.set(0,0,0)}var ke=32,Ae=.045;function je(e,t=0,n=0,r=-1,i=!0,a=!1){j.value.set((e?.x??0)/2,(e?.z??0)/2,t/2,n/2),M.value.set(r,+i,+a)}var P=`idle`,Me=``,F=!1,I=0,L=[],R,z=()=>!F&&(P===`place`||P===`selected`||P===`hover`);function Ne(e,t){F=t,I=z()?I+e:0,Ee.value=z()?I:-1}function Pe(e){let t=!1;for(let n=0;n<y;n++){let r=4*n+3,i=C[r]&xe|e[n];C[r]!==i&&(C[r]=i,t=!0)}t&&(T.needsUpdate=!0)}var Fe;function Ie(e,t=``){if(D.value=e&&(P===`place`||P===`selected`||P===`hover`)?1:0,e&&D.value&&t!==Fe){Fe=t,E=0;for(let t=0;t<y;t++){let n=4*t+3;C[n]=C[n]&-129|(e[t]?xe:0),e[t]&&E++}T.needsUpdate=!0}}function Le(e,t,n){B(e,[],n),Ie(t,n)}function Re(){return{on:D.value,tiles:D.value?E:0}}function B(e,t,n){D.value=0,(P!==e||Me!==n)&&(I=0),Me=n,P=e,L=t,we.value=Number(e!==`idle`),A.value=O[e],Te.value=t.length,Ne(0,F)}function ze(){B(`idle`,[],``)}function Be(e){R=void 0;let t=!1;for(let n=0;n<e.length;n+=4)(C[n]!==e[n]||C[n+1]!==e[n+1]||C[n+2]!==e[n+2])&&(C[n]=e[n],C[n+1]=e[n+1],C[n+2]=e[n+2],t=!0);t&&(T.needsUpdate=!0)}function Ve(e){B(`pylon`,[],``),Be(e)}function He(e,t,n=``,r){if(!t.length){ze();return}B(e,t,n);let i=t[0].hidden;if(e===`place`&&r){A.value=O.pylon;for(let e=0;e<r.length;e+=4)w[e]=r[e],w[e+1]=r[e+1],w[e+2]=0;for(let e of i)w[e*4+2]=255;Be(w)}else if(e!==`view`&&R!==i){R=i;for(let e=0;e<C.length;e+=4)C[e]=C[e+1]=C[e+2]=0;for(let e of i)C[e*4+2]=255;T.needsUpdate=!0}let a=0,o=!1,s=e=>{let t=Math.fround(e);Se[a]!==t&&(Se[a]=t,o=!0),a++};for(let{kind:e,x:n,z:r,reach:i,facing:a,shape:o}of t)s(n/2),s(r/2),s(i/2),s(o.blind/2),s(a),s((o.width??0)*ye*.5),s(o.type===`cone`&&!o.locked?(o.turn??0)*ye:0),s(k[e===`bulwark`?`shield`:e===`shield`||e===`repair`?e:o.type]);o&&(Ce.needsUpdate=!0)}function Ue(){let e=Te.value,{x:t,y:n,z:r,w:i}=j.value;return{planVisible:we.value,mode:P,count:e,reduced:F,animated:z(),elapsed:I,target:P===`selected`&&r>0?{x:t*2,z:n*2,radius:r*2,hunt:i*2,reload:M.value.x}:null,ring:0,wash:P===`view`?e:0,focus:P===`selected`||P===`place`?e:0,blind:L.filter(e=>e.shape.blind>0).length,strong:0,hidden:L[0]?.hidden.length??0,outline:P===`hover`?e:0,field:L.filter(e=>e.shape.type===`field`).length,sight:Re(),ranges:L.map(({kind:e,x:t,z:n,reach:r,facing:i,shape:a})=>({kind:e,x:t,z:n,reach:r,facing:i,blind:a.blind,width:a.width??0,turn:a.type===`cone`&&!a.locked?a.turn??0:0}))}}var We=`
-  if(rangeMode==${O.pylon}){
+`,be=128,S=new Uint8Array(v*4),C=new Uint8Array(v*4),w=new c(S,h,b),T=0,E={value:0},D=new Float32Array(v*8),O=new c(D,h*2,b,e,i);for(let e of[w,O])e.minFilter=e.magFilter=o,e.generateMipmaps=!1,e.needsUpdate=!0;var k={idle:0,pylon:1,place:2,selected:3,hover:4,view:5,invalid:6},A={round:0,cone:0,shield:1,field:2,close:3,roam:4,spot:5,repair:6,ring:7},xe={value:0},Se={value:0},Ce={value:0},we={value:0},Te={value:new l(0,0,0,0)},Ee={value:new te},j={value:new te},M={value:new l(0,0,0,0)};function De(e){e?M.value.set(e.x/2,e.z/2,e.radius,e.opacity):M.value.set(0,0,0,0)}var Oe={deploymentRing:M,planVisible:xe,planField:{value:w},rangeAtlas:{value:O},rangeMode:Se,rangeCount:Ce,rangeClock:we,rangeTarget:Te,targetStatus:Ee,gateLink:j,sightOn:E};function ke(e){e?j.value.set(e.x/2,e.z/2,6):j.value.set(0,0,0)}var Ae=32,je=.045;function Me(e,t=0,n=0,r=-1,i=!0,a=!1){Te.value.set((e?.x??0)/2,(e?.z??0)/2,t/2,n/2),Ee.value.set(r,+i,+a)}var N=`idle`,Ne=``,P=!1,F=0,I=[],L,R=()=>!P&&(N===`place`||N===`selected`||N===`hover`);function Pe(e,t){P=t,F=R()?F+e:0,we.value=R()?F:-1}function Fe(e){let t=!1;for(let n=0;n<v;n++){let r=4*n+3,i=S[r]&be|e[n];S[r]!==i&&(S[r]=i,t=!0)}t&&(w.needsUpdate=!0)}var Ie;function Le(e,t=``){if(E.value=e&&(N===`place`||N===`selected`||N===`hover`)?1:0,e&&E.value&&t!==Ie){Ie=t,T=0;for(let t=0;t<v;t++){let n=4*t+3;S[n]=S[n]&-129|(e[t]?be:0),e[t]&&T++}w.needsUpdate=!0}}function Re(e,t,n){z(e,[],n),Le(t,n)}function ze(){return{on:E.value,tiles:E.value?T:0}}function z(e,t,n){E.value=0,(N!==e||Ne!==n)&&(F=0),Ne=n,N=e,I=t,xe.value=Number(e!==`idle`),Se.value=k[e],Ce.value=t.length,Pe(0,P)}function Be(){z(`idle`,[],``)}function Ve(e){L=void 0;let t=!1;for(let n=0;n<e.length;n+=4)(S[n]!==e[n]||S[n+1]!==e[n+1]||S[n+2]!==e[n+2])&&(S[n]=e[n],S[n+1]=e[n+1],S[n+2]=e[n+2],t=!0);t&&(w.needsUpdate=!0)}function He(e){z(`pylon`,[],``),Ve(e)}function Ue(e,t,n=``,r){if(!t.length){Be();return}z(e,t,n);let i=t[0].hidden;if(e===`place`&&r){Se.value=k.pylon;for(let e=0;e<r.length;e+=4)C[e]=r[e],C[e+1]=r[e+1],C[e+2]=0;for(let e of i)C[e*4+2]=255;Ve(C)}else if(e!==`view`&&L!==i){L=i;for(let e=0;e<S.length;e+=4)S[e]=S[e+1]=S[e+2]=0;for(let e of i)S[e*4+2]=255;w.needsUpdate=!0}let a=0,o=!1,s=e=>{let t=Math.fround(e);D[a]!==t&&(D[a]=t,o=!0),a++};for(let{kind:e,x:n,z:r,reach:i,facing:a,shape:o}of t)s(n/2),s(r/2),s(i/2),s(o.blind/2),s(a),s((o.width??0)*ve*.5),s(o.type===`cone`&&!o.locked?(o.turn??0)*ve:0),s(A[e===`bulwark`?`shield`:e===`shield`||e===`repair`?e:o.type]);o&&(O.needsUpdate=!0)}function We(){let e=Ce.value,{x:t,y:n,z:r,w:i}=Te.value;return{planVisible:xe.value,mode:N,count:e,reduced:P,animated:R(),elapsed:F,target:N===`selected`&&r>0?{x:t*2,z:n*2,radius:r*2,hunt:i*2,reload:Ee.value.x}:null,ring:0,wash:N===`view`?e:0,focus:N===`selected`||N===`place`?e:0,blind:I.filter(e=>e.shape.blind>0).length,strong:0,hidden:I[0]?.hidden.length??0,outline:N===`hover`?e:0,field:I.filter(e=>e.shape.type===`field`).length,sight:ze(),ranges:I.map(({kind:e,x:t,z:n,reach:r,facing:i,shape:a})=>({kind:e,x:t,z:n,reach:r,facing:i,blind:a.blind,width:a.width??0,turn:a.type===`cone`&&!a.locked?a.turn??0:0}))}}var Ge=`
+  if(rangeMode==${k.pylon}){
     vec2 ink=texture2D(planField,cellUV).rg;
     vec2 nearX=texture2D(planField,cellUV+vec2(f.x<.5?-1.:1.,0.)/sizeClaim).rg;
     vec2 nearY=texture2D(planField,cellUV+vec2(0.,f.y<.5?-1.:1.)/sizeClaim).rg;
@@ -142,7 +142,7 @@ vec3 rangeLight(vec3 ground,vec3 hue,float light){
     vec3 cyan=mix(vec3(.44,1.,.88),vec3(.64,.82,1.),overlap);
     turf=mix(turf,cyan,newGround*min(1.,.19+.66*lip.g+.41*bracket+.31*overlap*crossHatch));
   }
-`,Ge=`
+`,Ke=`
 // Keep the lines sharp while the world behind a translucent wash
 // still receives depth haze and lens effects.
 #ifdef DISPLAY_GUIDES
@@ -155,9 +155,9 @@ uniform float planVisible, rangeClock;
 uniform int rangeCount, rangeMode;
 uniform sampler2D planField, rangeAtlas;
 uniform float sightOn;
-uniform vec4 rangeTarget;
+uniform vec4 rangeTarget, deploymentRing;
 uniform vec3 targetStatus, gateLink;
-${be}
+${ye}
 
 float rangeCrest(float t,float d,float span,float aa){
   if(t<0. || t>1.)return 0.;
@@ -175,7 +175,7 @@ void paintSight(inout vec3 lit, vec2 p){
   float flatness=smoothstep(.18,.4,abs(du.x*dv.y-du.y*dv.x)/(reach*reach+1e-8));
   if(flatness<=0.)return;
   ivec2 tile=ivec2(floor(p));
-  ivec2 size=ivec2(${_},${x});
+  ivec2 size=ivec2(${h},${b});
   vec2 f=fract(p);
   ivec2 sx=clamp(tile+ivec2(f.x<.5?-1:1,0),ivec2(0),size-1), sy=clamp(tile+ivec2(0,f.y<.5?-1:1),ivec2(0),size-1);
   float here=step(.5,texelFetch(planField,clamp(tile,ivec2(0),size-1),0).a);
@@ -190,14 +190,25 @@ void paintSight(inout vec3 lit, vec2 p){
   lit=mix(lit,vec3(.92,1.02,1.45),.9*eye);
 }
 void paintRange(inout vec3 lit, vec2 p){
+  if(deploymentRing.w>0.){
+    // One narrow, antialiased mint edge. No wash over the playable terrain.
+    float dist=length(p-deploymentRing.xy)-deploymentRing.z;
+    float aa=clamp(fwidth(dist)*.55,.012,.14);
+    float rim=abs(dist);
+    float edge=(1.-smoothstep(.034,.034+aa,rim))*deploymentRing.w;
+    float halo=(1.-smoothstep(.04,.13+aa,rim))*deploymentRing.w;
+    GUIDE_STROKE(.52*edge);
+    lit=mix(lit,vec3(.025,.14,.16),.26*halo);
+    lit=mix(lit,vec3(.42,1.,.83),.67*edge);
+  }
   if(gateLink.z>0.){
     vec2 v=p-gateLink.xy;
     float rim=abs(length(v)-gateLink.z);
     float aa=clamp(fwidth(rim)*.55,.009,.12);
     if(rim<.5){
-      float phase=abs(fract(atan(v.x,v.y)*${ke}./6.28318531)-.5);
+      float phase=abs(fract(atan(v.x,v.y)*${Ae}./6.28318531)-.5);
       float dash=1.-smoothstep(.29-aa,.29+aa,phase);
-      float width=max(${Ae},aa);
+      float width=max(${je},aa);
       float edge=(1.-smoothstep(width,width+aa*2.+.045,rim))*dash;
       float strip=(1.-smoothstep(width-aa,width+aa,rim))*dash;
       GUIDE_STROKE(edge);
@@ -207,7 +218,7 @@ void paintRange(inout vec3 lit, vec2 p){
   }
   if(sightOn>.5)paintSight(lit,p);
   if(rangeCount==0)return;
-  bool view=rangeMode==${O.view}, hover=rangeMode==${O.hover}, invalid=rangeMode==${O.invalid};
+  bool view=rangeMode==${k.view}, hover=rangeMode==${k.hover}, invalid=rangeMode==${k.invalid};
   bool animate=rangeClock>=0.;
   float grow=animate?1.-pow(1.-min(1.,rangeClock/.33),3.):1.;
   float aa=clamp(max(length(dFdx(p)),length(dFdy(p)))*.55,.009,.095);
@@ -219,15 +230,15 @@ void paintRange(inout vec3 lit, vec2 p){
   float wash=0.,edge=0.,under=0.,skyEdge=0.,shieldEdge=0.;
   // Read once, outside the loop: a texture read with derivatives inside a loop of varying length is
   // undefined on Direct3D (HLSL warning X3595), and the read doesn't depend on the range.
-  float shade=texture2D(planField,p/vec2(${_}.,${x}.)).b;
+  float shade=texture2D(planField,p/vec2(${h}.,${b}.)).b;
   for(int i=0;i<rangeCount;i++){
-    ivec2 cell=ivec2(2*(i%${_}),i/${_});
+    ivec2 cell=ivec2(2*(i%${h}),i/${h});
     vec4 site=texelFetch(rangeAtlas,cell,0);
     vec4 shape=texelFetch(rangeAtlas,cell+ivec2(1,0),0);
     vec2 v=p-site.xy;
-    bool shield=shape.w==${k.shield}.;
-    bool field=shape.w==${k.field}.||shape.w==${k.repair}.;
-    bool roam=shape.w==${k.roam}.||shape.w==${k.repair}., spot=shape.w==${k.spot}.;
+    bool shield=shape.w==${A.shield}.;
+    bool field=shape.w==${A.field}.||shape.w==${A.repair}.;
+    bool roam=shape.w==${A.roam}.||shape.w==${A.repair}., spot=shape.w==${A.spot}.;
     float d=length(v);
     float blind=site.w;
     float reach=hover?site.z:mix(blind,site.z,grow);
@@ -282,7 +293,7 @@ void paintRange(inout vec3 lit, vec2 p){
         float span=site.z-blind;
         float travel=phase/.885;
         ripple=rangeCrest(travel,d-blind,span,aa)+.4*rangeCrest(travel-.13/period,d-blind,span,aa);
-        if(shape.w==${k.close}.)ripple+=.25*rangeCrest(travel-.26/period,d-blind,span,aa);
+        if(shape.w==${A.close}.)ripple+=.25*rangeCrest(travel-.26/period,d-blind,span,aa);
         glint=.32*(1.-smoothstep(.0,.095,abs(phase-.885)));
       }
       if(!hover){
@@ -311,11 +322,11 @@ void paintRange(inout vec3 lit, vec2 p){
           light=shape.z>0.?turningCurl(u,gap,span,aa):fixedClasps(u,gap,span,aa);
         }
       }else if(shield)light=fieldFilm(angle,gap,reach,aa);
-      else if(shape.w==${k.ring}.){
+      else if(shape.w==${A.ring}.){
         if(gap<1.4)light=mortarDrops(angle+.92,gap,reach,aa);
         if(blind>0. && d-blind<1.4)light+=mortarDrops(.88-angle,d-blind,blind,aa);
-      }else if(shape.w==${k.close}. && gap<2.3)light=waterCrests(angle,gap,reach,aa);
-      else if(shape.w==${k.round}. && gap<2.5)light=pulseCrescents(angle,gap,reach,aa);
+      }else if(shape.w==${A.close}. && gap<2.3)light=waterCrests(angle,gap,reach,aa);
+      else if(shape.w==${A.round}. && gap<2.5)light=pulseCrescents(angle,gap,reach,aa);
       // Like the threshold, the ornament survives a terrain shadow. The
       // fill and ripples stay absent there so the shadow is still readable.
       float mask=inside*(1.-.25*shade)*smoothstep(.03,.13,dist)*smoothstep(.65,1.,grow);
@@ -332,7 +343,7 @@ void paintRange(inout vec3 lit, vec2 p){
     lit=mix(lit,navy,.61*under);
     lit=mix(lit,mix(mix(mint,sky,skyEdge),primrose,shieldEdge),.87*edge);
   }
-  if(rangeMode==${O.selected} && rangeTarget.z>0.){
+  if(rangeMode==${k.selected} && rangeTarget.z>0.){
     vec2 v=p-rangeTarget.xy;
     float d=length(v),r=rangeTarget.z;
     vec3 hue=targetStatus.y>.5?mint:coral;
@@ -359,15 +370,15 @@ void paintRange(inout vec3 lit, vec2 p){
     }
   }
 }
-`;function Ke(e){let t=e.onBeforeCompile,n=e.customProgramCacheKey();e.customProgramCacheKey=()=>n+`|quarry-range-v5`,e.onBeforeCompile=function(e,n){t.call(this,e,n),Object.assign(e.uniforms,De),e.fragmentShader=Ge+e.fragmentShader.replace(`#include <opaque_fragment>`,`
+`;function qe(e){let t=e.onBeforeCompile,n=e.customProgramCacheKey();e.customProgramCacheKey=()=>n+`|quarry-range-v5`,e.onBeforeCompile=function(e,n){t.call(this,e,n),Object.assign(e.uniforms,Oe),e.fragmentShader=Ke+e.fragmentShader.replace(`#include <opaque_fragment>`,`
       paintRange(outgoingLight,vBoxPos.xz/2.);
       #include <opaque_fragment>
-    `),S.project?.(e)}}var qe=new Map;function Je(e,t=0){let n=g(e),r=ae(e,t),i=e+`:`+(e===`bloom`||e===`foundry`||e===`belt`?t:e===`heliport`||n||r?t%2:0),a=qe.get(i);if(a)return a;let o=[],s=me(e);for(let i=0;i<y;i++){let a=b(i)-(s||n&&t%2==1||r&&r.w%2==0?1:0),c=v(i)-(s||n&&t%2==0||r&&r.d%2==0?1:0),l=de(e,a,c,0,[],()=>!1,t);if(l.reason||l.pad?.x!==a||l.pad.z!==c)continue;let u=_e(e,a,c,t),d=h(e)?ie(e,a,c,t):e===`heliport`?oe(a,c,t):n?ce(a,c,t):s?le(a,c):[{x:a,z:c}];o.push({i,foot:d.map(e=>pe(e.x,e.z)),ink:u&&u.high-u.low>.045?2:1})}return qe.set(i,o),o}function Ye(e,t,n,r){let i=new Uint8Array(y);for(let t of n)t.health>0&&!(e===`belt`&&t.pipe)&&t.x>=0&&t.z>=0&&t.x<_*2&&t.z<x*2&&(i[pe(t.x,t.z)]=1);let a=new Int8Array(y),o=new Uint8Array(y),s=0,c=0;for(let{i:n,foot:l,ink:u}of Je(e,t))l.some(e=>i[e]||(a[e]||=r(b(e),v(e))?1:-1)===1)||(o[n]=u,s++,u===2&&c++);return{field:o,available:s,leveling:c,dots:me(e)||e===`heliport`||g(e)||h(e)}}var Xe={value:0};function Ze(e,t,n=0){let r=t?ae(t,n):null;Xe.value=e?r?r.w%2?r.d%2?2:4:r.d%2?5:3:e.dots?t===`heliport`?2:g(t??``)?4+n%2:3:1:0,e&&Pe(e.field)}var Qe=`
+    `),x.project?.(e)}}var Je=new Map;function Ye(e,t=0){let n=m(e),r=oe(e,t),i=e+`:`+(e===`bloom`||e===`foundry`||e===`belt`?t:e===`heliport`||n||r?t%2:0),a=Je.get(i);if(a)return a;let o=[],s=g(e);for(let i=0;i<v;i++){let a=y(i)-(s||n&&t%2==1||r&&r.w%2==0?1:0),c=_(i)-(s||n&&t%2==0||r&&r.d%2==0?1:0),l=le(e,a,c,0,[],()=>!1,t);if(l.reason||l.pad?.x!==a||l.pad.z!==c)continue;let u=me(e,a,c,t),d=_e(e,a,c,t);o.push({i,foot:d.map(e=>de(e.x,e.z)),ink:u&&u.high-u.low>.045?2:1})}return Je.set(i,o),o}function Xe(e,t,n,r,i){let a=new Uint8Array(v);for(let t of n)t.health>0&&!(e===`belt`&&t.pipe)&&t.x>=0&&t.z>=0&&t.x<h*2&&t.z<b*2&&(a[de(t.x,t.z)]=1);let o=new Int8Array(v),s=new Uint8Array(v),c=0,l=0;for(let{i:n,foot:u,ink:d}of Ye(e,t))i&&i.progress<1&&u.some(e=>!he(i,y(e),_(e)))||u.some(e=>a[e]||(o[e]||=r(y(e),_(e))?1:-1)===1)||(s[n]=d,c++,d===2&&l++);return{field:s,available:c,leveling:l,dots:g(e)||e===`heliport`||m(e)||ae(e)}}var Ze={value:0};function Qe(e,t,n=0){let r=t?oe(t,n):null;Ze.value=e?r?r.w%2?r.d%2?2:4:r.d%2?5:3:e.dots?t===`heliport`?2:m(t??``)?4+n%2:3:1:0,e&&Fe(e.field)}var $e=`
 uniform float surveyShape;
 void paintBuildSurvey(inout vec3 lit,vec3 world){
   if(surveyShape<.5||world.y<.04)return;
   vec2 p=world.xz;
-  vec2 extent=vec2(${_}.,${x}.);
+  vec2 extent=vec2(${h}.,${b}.);
   vec2 seam=surveyShape>4.5?vec2(.5,0.):surveyShape>3.5?vec2(0.,.5):surveyShape>2.5?vec2(.5):vec2(0.);
   vec2 tile=floor(p+seam);
   if(any(lessThan(tile,vec2(0.)))||any(greaterThanEqual(tile,extent)))return;
@@ -397,7 +408,7 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
     lit=mix(lit,rim,diamond*.82);
   }
 }
-`,V={none:0,starved:1,offline:2,paused:3,waiting:4,dry:5},$e=class{critical=!1;building=!1;starving=!1;offline=!1;paused=!1;speed=1;waiting=!1;dry=!1;read(e,t,n){this.critical=e.health>0&&e.health<.3,this.building=e.progress<1,this.starving=!!e.starved,this.offline=!e.online,this.paused=e.mode===`hold`||n===`off`,this.dry=t===`offline`&&e.online,this.waiting=t===`queued`,this.speed=this.offline||this.paused?0:ve(e)}showBuild(e){return this.building&&(e||!this.critical&&!this.starving)}dial(e,t){if(e.x=e.y=e.z=V.none,this.critical&&!t||this.building&&!this.starving)return!1;if(this.starving&&(e.x=V.starved),this.offline||this.dry){let n=this.offline?V.offline:V.dry;e.x?t&&(e.y=n):e.x=n}return this.paused&&(e.x?t&&!e.y?e.y=V.paused:t&&(e.z=V.paused):e.x=V.paused),!e.x&&this.waiting&&(e.x=V.waiting),!!e.x}lamp(e){if(!this.building&&(this.offline||this.starving)){if(this.offline)e.color.setHex(2701129),e.emissiveIntensity=0;else{let t=Math.max(e.color.r,e.color.g,e.color.b);t>.21&&e.color.multiplyScalar(.21/t),e.emissiveIntensity=Math.min(e.emissiveIntensity,.025)}}}},H={queued:new a(`#ffc367`),building:new a(`#71f6e1`),powered:new a(`#5ed3b3`),offline:new a(`#abc5e2`),damage:new a(`#ff866a`),starved:new a(`#e3e9f1`)},et=new a(`#fff4bf`);function tt(e){e.onBeforeCompile=e=>{e.vertexShader=`varying vec3 iris;
+`,B={none:0,starved:1,offline:2,paused:3,waiting:4,dry:5},et=class{critical=!1;building=!1;starving=!1;offline=!1;paused=!1;speed=1;waiting=!1;dry=!1;read(e,t,n){this.critical=e.health>0&&e.health<.3,this.building=e.progress<1,this.starving=!!e.starved,this.offline=!e.online,this.paused=e.mode===`hold`||n===`off`,this.dry=t===`offline`&&e.online,this.waiting=t===`queued`,this.speed=this.offline||this.paused?0:ge(e)}showBuild(e){return this.building&&(e||!this.critical&&!this.starving)}dial(e,t){if(e.x=e.y=e.z=B.none,this.critical&&!t||this.building&&!this.starving)return!1;if(this.starving&&(e.x=B.starved),this.offline||this.dry){let n=this.offline?B.offline:B.dry;e.x?t&&(e.y=n):e.x=n}return this.paused&&(e.x?t&&!e.y?e.y=B.paused:t&&(e.z=B.paused):e.x=B.paused),!e.x&&this.waiting&&(e.x=B.waiting),!!e.x}lamp(e){if(!this.building&&(this.offline||this.starving)){if(this.offline)e.color.setHex(2701129),e.emissiveIntensity=0;else{let t=Math.max(e.color.r,e.color.g,e.color.b);t>.21&&e.color.multiplyScalar(.21/t),e.emissiveIntensity=Math.min(e.emissiveIntensity,.025)}}}},V={queued:new a(`#ffc367`),building:new a(`#71f6e1`),powered:new a(`#5ed3b3`),offline:new a(`#abc5e2`),damage:new a(`#ff866a`),starved:new a(`#e3e9f1`)},tt=new a(`#fff4bf`);function nt(e){e.onBeforeCompile=e=>{e.vertexShader=`varying vec3 iris;
 `+e.vertexShader.replace(`#include <begin_vertex>`,`#include <begin_vertex>
  iris=position/vec3(.8,.52,.8);`),e.fragmentShader=`varying vec3 iris;
 `+e.fragmentShader.replace(`#include <opaque_fragment>`,`
@@ -407,7 +418,7 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
         outgoingLight = .42 * outgoingLight + totalEmissiveRadiance *
           (vec3(1.70, .83, .20) + vec3(.87, 1.49, .20)*centre + vec3(.8, 1.5, 2.)*(line+.95*bar));
         #include <opaque_fragment>
-      `)}}var nt=new d(1,1),rt=`
+      `)}}var rt=new d(1,1),it=`
   uniform float lift, raised;
   uniform vec3 signs;
   varying vec2 mark;
@@ -422,7 +433,7 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
     top.xy+=scale*vec2(mark.x-.5*count,mark.y+.71+.5*raised);
     gl_Position=projectionMatrix*top;
   }
-`,it=`
+`,at=`
   uniform vec3 signs;
   uniform float delivered;
   varying vec2 mark;
@@ -438,9 +449,9 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
     float r=length(p);
     float px=clamp(fwidth(mark.x),.004,.105);
     float aa=.63*px;
-    vec3 hue=glyph==${V.starved}.?vec3(.78,.84,.94):
-             glyph==${V.offline}.?vec3(.38,.65,1.):
-             glyph==${V.dry}.?vec3(.08,.74,.85):vec3(1.,.60,.13);
+    vec3 hue=glyph==${B.starved}.?vec3(.78,.84,.94):
+             glyph==${B.offline}.?vec3(.38,.65,1.):
+             glyph==${B.dry}.?vec3(.08,.74,.85):vec3(1.,.60,.13);
     float wide=smoothstep(.03,.085,px);
     float arc=fract(atan(p.x,p.y+.00001)/6.2831853+1.);
     float line=.031+.022*wide;
@@ -456,19 +467,19 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
     float well=soft(seat-.054,aa+.024);
     float disk=soft(abs(seat-.155)-.019,aa+.007);
     float accent=1., icon=0.;
-    if(glyph==${V.waiting}.) {
+    if(glyph==${B.waiting}.) {
       // The unfilled arcs and three dots are still legible with motion off.
       accent=.11+.89*soft(.134-abs(fract(arc*4.+.5)-.5),aa);
       vec2 dotAt=vec2(abs(p.x)-.132,p.y);
       icon=soft(min(r,length(dotAt))-.044-.008*wide,aa);
-    }else if(glyph==${V.paused}.){
+    }else if(glyph==${B.paused}.){
       icon=stroke(vec2(abs(p.x),p.y),vec2(.079,-.102),vec2(.079,.102),.046,aa);
-    }else if(glyph==${V.dry}.){
+    }else if(glyph==${B.dry}.){
       // An empty water feed can still have power. Draw a hollow drop.
       vec2 q=p+vec2(0.,.062);
       float drop=q.y<.065?length(q)-.136:.88*abs(q.x)+.48*q.y-.137;
       icon=soft(abs(drop)-.035,aa);
-    }else if(glyph==${V.offline}.){
+    }else if(glyph==${B.offline}.){
       // Match the broken link on an isolated foundation.
       icon=max(stroke(p,vec2(-.197,-.113),vec2(-.062,.026),.043,aa),
                stroke(p,vec2(.062,-.026),vec2(.197,.113),.043,aa));
@@ -490,7 +501,7 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }
-`;function at(e){let t={signs:{value:new f},lift:{value:0},raised:{value:0},delivered:{value:0}},n=new s(nt,new p({transparent:!0,depthWrite:!1,uniforms:t,vertexShader:rt,fragmentShader:it}));return S.reserve?.(n.material),n.visible=!1,n.frustumCulled=!1,n.renderOrder=3,{badge:n,meter:t,height:e===`heliport`?2.98:e===`turret`?1.24:e===`water`?1.86:e===`mortar`?3.28:e===`powercell`?2.46:e===`booster`?3.91:e===`pole`?3.38:2.08,state:new $e}}var ot={place:H.queued,ready:H.building,damage:H.damage,offline:H.offline,loss:H.damage},st=new ee(.68,1.14,40);function ct(e){let t=new p({uniforms:{tint:{value:ot[e]},fade:{value:0}},transparent:!0,depthWrite:!1,vertexShader:`
+`;function ot(e){let t={signs:{value:new te},lift:{value:0},raised:{value:0},delivered:{value:0}},n=new s(rt,new f({transparent:!0,depthWrite:!1,uniforms:t,vertexShader:it,fragmentShader:at}));return x.reserve?.(n.material),n.visible=!1,n.frustumCulled=!1,n.renderOrder=3,{badge:n,meter:t,height:e===`heliport`?2.98:e===`turret`?1.24:e===`water`?1.86:e===`mortar`?3.28:e===`powercell`?2.46:e===`booster`?3.91:e===`pole`?3.38:2.08,state:new et}}var st={place:V.queued,ready:V.building,damage:V.damage,offline:V.offline,loss:V.damage},ct=new ee(.68,1.14,40);function lt(e){let t=new f({uniforms:{tint:{value:st[e]},fade:{value:0}},transparent:!0,depthWrite:!1,vertexShader:`
       varying vec2 pos;
       void main(){pos=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
     `,fragmentShader:`
@@ -505,10 +516,10 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }
-    `}),n=new s(st,t);return n.rotation.x=-Math.PI*.5,n}var U=new Uint8Array(y*4),W=new c(U,_,x,e,n);W.minFilter=W.magFilter=r,W.generateMipmaps=!1,W.needsUpdate=!0;var lt={value:W},ut={value:0},dt=[`Claimed Turf`,`Survey Mesh`,`Signal Seeds`,`Stitched Border`],ft={value:0},pt={value:0};function mt(e){let t=dt.indexOf(e);t>=0&&(ft.value=t)}var G=new Uint8Array(y),K,q=new Uint8Array(y),ht=new Float32Array(y).fill(-10),J=new Float32Array(y).fill(-10),gt=1.8,Y=0,X=0,_t=new Uint8Array(y);function vt(e){let t=new Float32Array(y).fill(1/0);for(let n of e.nodes)if(ge(n.kind)&&n.online&&n.progress===1)for(let e of fe(n.x,n.z,n.kind))t[e]=Math.min(t[e],Math.hypot(b(e)-n.x,v(e)-n.z));return t}function yt(e,t){J[e]<-9&&X++,J[e]=Y+(Number.isFinite(t)?t:0)*.09,ht[e]=Y}function bt(){if(!K)return;let e=vt(K);for(let t=0;t<y;t++)q[t]&&yt(t,e[t]);Ct()}function xt(e){K=e;let t=!1,n;for(let r=0;r<y;r++){let i=e.wetTiles[r];G[r]!==i&&(G[r]=i,t=!0);let a=e.claimedTiles[r];q[r]!==a&&(a&&Y-ht[r]>gt&&yt(r,(n??=vt(e))[r]),!a&&J[r]>-9&&(J[r]=-10,X--),q[r]=a,t=!0)}t&&Ct()}function St(e){Y+=e,pt.value=Y,X>0&&Ct()}function Ct(){ut.value=Number(q.includes(1)||_t.includes(1));for(let e=0;e<y;e++){let t=Y-J[e],n=e*4,r=.83;J[e]>-9&&t>=r&&(J[e]=-10,X--),U[n]=q[e]*255,U[n+1]=_t[e]*255,U[n+2]=q[e]&&t>=0&&t<r?Math.round(255*Math.sin(t/r*Math.PI)**1.65):0,U[n+3]=G[e]*255}W.needsUpdate=!0}var Z={warmth:`vec3 warm=turf*vec3(1.34,1.10,.64)+vec3(.118,.045,.009);
-          turf=mix(turf,warm,area*.72);`,survey:`turf=mix(turf,vec3(.67,.77,.25),area*.14);`,seed:`turf=mix(turf,turf*vec3(1.18,1.075,.73)+vec3(.035,.025,0.),area*.58);`,pulse:`turf+=vec3(.119,.083,.012)*glint*area;`},wt=`
+    `}),n=new s(ct,t);return n.rotation.x=-Math.PI*.5,n}var H=new Uint8Array(v*4),U=new c(H,h,b,e,n);U.minFilter=U.magFilter=r,U.generateMipmaps=!1,U.needsUpdate=!0;var ut={value:U},dt={value:0},ft=[`Claimed Turf`,`Survey Mesh`,`Signal Seeds`,`Stitched Border`],pt={value:0},mt={value:0};function ht(e){let t=ft.indexOf(e);t>=0&&(pt.value=t)}var W=new Uint8Array(v),G,K=new Uint8Array(v),gt=new Float32Array(v).fill(-10),q=new Float32Array(v).fill(-10),_t=1.8,J=0,Y=0,vt=new Uint8Array(v);function yt(e){let t=new Float32Array(v).fill(1/0);for(let n of e.nodes)if(pe(n.kind)&&n.online&&n.progress===1)for(let e of ue(n.x,n.z,n.kind))t[e]=Math.min(t[e],Math.hypot(y(e)-n.x,_(e)-n.z));return t}function bt(e,t){q[e]<-9&&Y++,q[e]=J+(Number.isFinite(t)?t:0)*.09,gt[e]=J}function xt(){if(!G)return;let e=yt(G);for(let t=0;t<v;t++)K[t]&&bt(t,e[t]);wt()}function St(e){G=e;let t=!1,n;for(let r=0;r<v;r++){let i=e.wetTiles[r];W[r]!==i&&(W[r]=i,t=!0);let a=e.claimedTiles[r];K[r]!==a&&(a&&J-gt[r]>_t&&bt(r,(n??=yt(e))[r]),!a&&q[r]>-9&&(q[r]=-10,Y--),K[r]=a,t=!0)}t&&wt()}function Ct(e){J+=e,mt.value=J,Y>0&&wt()}function wt(){dt.value=Number(K.includes(1)||vt.includes(1));for(let e=0;e<v;e++){let t=J-q[e],n=e*4,r=.83;q[e]>-9&&t>=r&&(q[e]=-10,Y--),H[n]=K[e]*255,H[n+1]=vt[e]*255,H[n+2]=K[e]&&t>=0&&t<r?Math.round(255*Math.sin(t/r*Math.PI)**1.65):0,H[n+3]=W[e]*255}U.needsUpdate=!0}var X={warmth:`vec3 warm=turf*vec3(1.34,1.10,.64)+vec3(.118,.045,.009);
+          turf=mix(turf,warm,area*.72);`,survey:`turf=mix(turf,vec3(.67,.77,.25),area*.14);`,seed:`turf=mix(turf,turf*vec3(1.18,1.075,.73)+vec3(.035,.025,0.),area*.58);`,pulse:`turf+=vec3(.119,.083,.012)*glint*area;`},Tt=`
       // Visuals are filtered in world space; all four share one authoritative mask.
-      vec2 sizeClaim=vec2(${_}.0,${x}.0);
+      vec2 sizeClaim=vec2(${h}.0,${b}.0);
       vec2 cellUV=(floor(p)+.5)/sizeClaim;
       if(shelf>=-.01){
         vec2 uv=p/sizeClaim;
@@ -540,19 +551,19 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
         float glint=field.b;
         if(harvestStyle<.5){
           // Sunlit grass rather than an additive overlay. A very fine straw lip defines the union.
-          ${Z.warmth}
+          ${X.warmth}
           turf=mix(turf,amber,outline*.23);
-          ${Z.pulse}
+          ${X.pulse}
         } else if(harvestStyle<1.5){
           // Matte chalk grid, with brighter corner pins and a sweep on capture.
-          ${Z.survey}
+          ${X.survey}
           turf=mix(turf,vec3(.84,.9,.48),gridInk*area*.27);
           turf=mix(turf,amber,tipMarks*outline*.76+outline*.11);
           float scan=sin(p.y*4.8+harvestClock*3.1)*.5+.5;
           turf+=vec3(.28,.28,.09)*area*gridInk*pow(scan,9.)*glint;
         } else if(harvestStyle<2.5){
           // Orderly ground-level seeds, not airborne particles; a wider traveling pulse.
-          ${Z.seed}
+          ${X.seed}
           vec2 offset=vec2(.07*sin(floor(p.y)*3.),.055*cos(floor(p.x)*2.));
           float d=length(f-(.5+offset));
           float seed=(1.-smoothstep(.032,.079+min(.04,fwidth(d)),d))*area;
@@ -606,11 +617,11 @@ void paintBuildSurvey(inout vec3 lit,vec3 world){
         float dewAmount=dewOn*(max(dewCore*.79,dewRays*.61)+dewHalo*.20);
         vec3 dewTint=mix(vec3(.94,1.,.72),vec3(1.,.90,.57),dewRand.z);
         turf=mix(turf,dewTint,dewAmount);
-        ${We}
+        ${Ge}
         diffuseColor.rgb=turf;
       }
-`,Tt={value:1},Et={value:0},Dt=e=>{Tt.value=+e},Q=m.cols+1,Ot=m.rows+1;function kt(){let e=new Uint8Array(Q*Ot*4),t=new Uint8Array(e.length),n=new c(e,Q,Ot);n.generateMipmaps=!1,n.needsUpdate=!0;let r={value:0},i=!1;function a({x:e,y:n,z:r},a){let o=Math.floor(e/2),s=Math.floor(r/2);if(o<0||o>=m.cols||s<0||s>=m.rows||n<0)return;let c=4*(s*Q+o),l=a===`damage`?64:a===`offline`?32:a===`building`?128:0,u=1+Math.round(n/(2*ne))+l;t[c]=t[c+4+1]=t[c+Q*4+2]=t[c+(Q+1)*4+3]=u,i=!0}function o(){if(i||r.value){r.value=Number(i);for(let r=0;r<e.length;r++)if(e[r]!==t[r]){e.set(t),n.needsUpdate=!0;break}t.fill(0),i=!1}}return{texture:n,visible:r,stamp:a,finish:o}}var At=kt(),jt={value:0},Mt={value:1},Nt={value:new l(0,0,0,0)};function Pt(e,t=[]){let n=0,r=Mt.value=e?.halfBlocks??1;if(e)for(let i of t){if(r===3){let t=Math.floor((i.x-e.x)/2)+r,a=Math.floor((i.z-e.z)/2)+r,o=a===-1?t:a===6?6+t:t===-1?12+a:18+a;n|=1<<o;continue}let t=2+Math.floor((i.x-e.x)/2),a=2+Math.floor((i.z-e.z)/2);t>=0&&t<4&&a>=0&&a<4&&(n|=1<<t+4*a)}return e?Nt.value.set(e.x/2,e.y/2,e.z/2,n):Nt.value.w=0,n}var Ft={value:new l},It={value:new a};function Lt(e,t){!e||!t?Ft.value.w=0:(Ft.value.set(e.x/2,e.y/2,e.z/2,1),It.value.set(t))}var Rt=`
-${Ge}
+`,Et={value:1},Dt={value:0},Ot=e=>{Et.value=+e},Z=p.cols+1,kt=p.rows+1;function At(){let e=new Uint8Array(Z*kt*4),t=new Uint8Array(e.length),n=new c(e,Z,kt);n.generateMipmaps=!1,n.needsUpdate=!0;let r={value:0},i=!1;function a({x:e,y:n,z:r},a){let o=Math.floor(e/2),s=Math.floor(r/2);if(o<0||o>=p.cols||s<0||s>=p.rows||n<0)return;let c=4*(s*Z+o),l=a===`damage`?64:a===`offline`?32:a===`building`?128:0,u=1+Math.round(n/(2*re))+l;t[c]=t[c+4+1]=t[c+Z*4+2]=t[c+(Z+1)*4+3]=u,i=!0}function o(){if(i||r.value){r.value=Number(i);for(let r=0;r<e.length;r++)if(e[r]!==t[r]){e.set(t),n.needsUpdate=!0;break}t.fill(0),i=!1}}return{texture:n,visible:r,stamp:a,finish:o}}var Q=At(),jt={value:0},Mt={value:1},Nt={value:new l(0,0,0,0)};function Pt(e,t=[]){let n=0,r=Mt.value=e?.halfBlocks??1;if(e)for(let i of t){if(r===3){let t=Math.floor((i.x-e.x)/2)+r,a=Math.floor((i.z-e.z)/2)+r,o=a===-1?t:a===6?6+t:t===-1?12+a:18+a;n|=1<<o;continue}let t=2+Math.floor((i.x-e.x)/2),a=2+Math.floor((i.z-e.z)/2);t>=0&&t<4&&a>=0&&a<4&&(n|=1<<t+4*a)}return e?Nt.value.set(e.x/2,e.y/2,e.z/2,n):Nt.value.w=0,n}var Ft={value:new l},It={value:new a};function Lt(e,t){!e||!t?Ft.value.w=0:(Ft.value.set(e.x/2,e.y/2,e.z/2,1),It.value.set(t))}var Rt=`
+${Ke}
 uniform float grid, lensFloorGrid, harvestStyle, harvestClock, harvestVisible;
 uniform sampler2D harvestField;
 uniform sampler2D siteCorners;
@@ -647,9 +658,9 @@ void castFloorLight(inout vec3 lit, vec2 p, float shelf) {
   }
   if(siteVisible>.5) {
     vec2 k=floor(p+.5);
-    vec4 codes=floor(texture2D(siteCorners,(k+.5)/vec2(${Q}.,${Ot}.))*255.+.5);
+    vec4 codes=floor(texture2D(siteCorners,(k+.5)/vec2(${Z}.,${kt}.))*255.+.5);
     // Reject a different shelf, even a blade overlapping a lower ledge.
-    vec4 tier=(mod(codes,16.)-1.)*${ne};
+    vec4 tier=(mod(codes,16.)-1.)*${re};
     codes*=step(abs(tier-shelf),vec4(.03));
     if(dot(codes,vec4(1.))>0.) {
       vec2 q=p-k;
@@ -702,12 +713,12 @@ void castFloorLight(inout vec3 lit, vec2 p, float shelf) {
     lit=mix(lit,cursorHue*1.14,.77*ring);
   }
 }
-`;function zt(e,t=!1,n=!1){Object.assign(e.uniforms,{grid:Tt,lensFloorGrid:Et,harvestField:lt,harvestStyle:ft,harvestClock:pt,harvestVisible:ut,...De,siteCorners:{value:At.texture},siteVisible:At.visible,siteClock:jt,siteMint:{value:H.building},siteAmber:{value:H.queued},cursorPad:Ft,cursorHue:It,shore:Nt,shoreSize:Mt,siteLost:{value:H.offline},siteDamage:{value:H.damage}}),n&&Object.assign(e.uniforms,{surveyShape:Xe});let r=n&&!t?`#include <normal_fragment_begin>`:`#include <alphamap_fragment>`;e.fragmentShader=(n?Rt.replace(`codes*=step(abs(tier-shelf),vec4(.03));`,``).replace(`abs(shelf-cursorPad.y)<.04`,`abs(shelf-cursorPad.y)<.28`)+Qe:Rt)+e.fragmentShader.replace(r,`
+`;function zt(e,t=!1,n=!1){Object.assign(e.uniforms,{grid:Et,lensFloorGrid:Dt,harvestField:ut,harvestStyle:pt,harvestClock:mt,harvestVisible:dt,...Oe,siteCorners:{value:Q.texture},siteVisible:Q.visible,siteClock:jt,siteMint:{value:V.building},siteAmber:{value:V.queued},cursorPad:Ft,cursorHue:It,shore:Nt,shoreSize:Mt,siteLost:{value:V.offline},siteDamage:{value:V.damage}}),n&&Object.assign(e.uniforms,{surveyShape:Ze});let r=n&&!t?`#include <normal_fragment_begin>`:`#include <alphamap_fragment>`;e.fragmentShader=(n?Rt.replace(`codes*=step(abs(tier-shelf),vec4(.03));`,``).replace(`abs(shelf-cursorPad.y)<.04`,`abs(shelf-cursorPad.y)<.28`)+$e:Rt)+e.fragmentShader.replace(r,`
       ${r}
       float shelf=${t?`rootY`:`here.y`};
       vec2 receiver=here.xz;
       ${t?`
-        if(lensFloorGrid>.001 || grid+harvestVisible+planVisible+siteVisible+cursorPad.w+shore.w+gateLink.z>.5) {
+        if(lensFloorGrid>.001 || deploymentRing.w>0. || grid+harvestVisible+planVisible+siteVisible+cursorPad.w+shore.w+gateLink.z>.5) {
           vec3 ray=vViewPosition*mat3(viewMatrix);
           receiver-=ray.xz*(max(0.,here.y-shelf)/max(ray.y,.30*length(ray)));
         }
@@ -719,7 +730,7 @@ void castFloorLight(inout vec3 lit, vec2 p, float shelf) {
         GUIDE_STROKE(grid*line);
         diffuseColor.rgb*=1.-grid*line*(shelf==0.?.22:.14);
         if(harvestVisible>.5 || (planVisible>.5 && rangeCount==0)) {
-          ${wt}
+          ${Tt}
         }
       }
     `).replace(`#include <opaque_fragment>`,`
@@ -735,7 +746,7 @@ void castFloorLight(inout vec3 lit, vec2 p, float shelf) {
       ${n?`paintBuildSurvey(outgoingLight, here); if(shelf>=.04)`:``}castFloorLight(outgoingLight, receiver, shelf);
       if(shelf>=-.01)paintRange(outgoingLight,receiver);
       #include <opaque_fragment>
-    `),S.project?.(e)}function Bt(e,t){if(e===`hq`)return{x:re,z:re};if(h(e))return he(e,t);if(e===`heliport`)return ue(t);if(g(e))return se(t);let n=me(e)?2:1;return{x:n,z:n}}var Vt=[new Map,new Map];function $(e,t=0){let n=Vt[t%2],r=n.get(e);return r||(r=Bt(e,t),n.set(e,r)),r}function Ht(e){let t=$(e);return e===`hq`?1.26:.7+.06*(Math.max(t.x,t.z)-1)}var Ut=8,Wt=class{lost=new Map;lastId=0;matrix=new u;fade=new a;mesh;ownHqRuin;constructor(e,n=!1){this.ownHqRuin=n;let r=new p({transparent:!0,depthWrite:!1,vertexShader:`
+    `),x.project?.(e)}function Bt(e,t){if(e===`hq`)return{x:ie,z:ie};if(ae(e))return fe(e,t);if(e===`heliport`)return ce(t);if(m(e))return se(t);let n=g(e)?2:1;return{x:n,z:n}}var Vt=[new Map,new Map];function $(e,t=0){let n=Vt[t%2],r=n.get(e);return r||(r=Bt(e,t),n.set(e,r)),r}function Ht(e){let t=$(e);return e===`hq`?1.26:.7+.06*(Math.max(t.x,t.z)-1)}var Ut=8,Wt=class{lost=new Map;lastId=0;matrix=new u;fade=new a;mesh;ownHqRuin;constructor(e,n=!1){this.ownHqRuin=n;let r=new f({transparent:!0,depthWrite:!1,vertexShader:`
         varying vec2 edge;
         varying float alpha;
         void main(){
@@ -753,4 +764,4 @@ void castFloorLight(inout vec3 lit, vec2 p, float shelf) {
           gl_FragColor=vec4(ink,alpha*(.36*rim+.09));
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
-        }`}),i=this.mesh=new te(new d(2,2).rotateX(-Math.PI/2),r,m.cols*m.rows);i.setColorAt(0,this.fade.setScalar(0)),i.instanceColor.setUsage(t),i.count=0,i.visible=i.frustumCulled=!1,i.raycast=()=>{},i.name=`Lost foundations`,i.renderOrder=2,e.add(i)}set(e,t,n,r=!1){r&&(this.lost.clear(),this.lastId=0);for(let n of t??[]){if(n.id<=this.lastId||(this.lastId=n.id,n.kind===`pipe`||this.ownHqRuin&&n.kind===`hq`))continue;let{x:t,y:r,z:i}=n,a=$(n.kind,n.rotation);this.lost.set(n.id,{x:t,y:r,z:i,halfX:a.x,halfZ:a.z,start:e-n.age+Ht(n.kind)})}let i=this.mesh;i.count=0;for(let[t,r]of this.lost){let a=e-r.start;a>=Ut||n.some(e=>{if(e.health<=0||e.motion)return!1;let t=$(e.kind,e.rotation);return Math.abs(e.x-r.x)<r.halfX+t.x&&Math.abs(e.z-r.z)<r.halfZ+t.z})?this.lost.delete(t):a<0||i.count>=i.instanceMatrix.count||(this.matrix.makeScale(r.halfX,1,r.halfZ).setPosition(r.x,r.y+.085,r.z),i.setMatrixAt(i.count,this.matrix),i.setColorAt(i.count++,this.fade.setScalar(Math.min(1,Ut-a))))}if(i.visible=i.count>0,i.visible)for(let e of[i.instanceMatrix,i.instanceColor])e.clearUpdateRanges(),e.addUpdateRange(0,i.count*e.itemSize),e.needsUpdate=!0}};export{Oe as A,Ye as C,ze as D,Ke as E,S as F,He as M,Ie as N,Ue as O,Le as P,at as S,Ne as T,nt as _,Et as a,H as b,zt as c,At as d,dt as f,xt as g,mt as h,Tt as i,Ve as j,je as k,Dt as l,bt as m,Ht as n,Lt as o,St as p,$ as r,Pt as s,Wt as t,jt as u,tt as v,Ze as w,ct as x,et as y};
+        }`}),i=this.mesh=new ne(new d(2,2).rotateX(-Math.PI/2),r,p.cols*p.rows);i.setColorAt(0,this.fade.setScalar(0)),i.instanceColor.setUsage(t),i.count=0,i.visible=i.frustumCulled=!1,i.raycast=()=>{},i.name=`Lost foundations`,i.renderOrder=2,e.add(i)}set(e,t,n,r=!1){r&&(this.lost.clear(),this.lastId=0);for(let n of t??[]){if(n.id<=this.lastId||(this.lastId=n.id,n.kind===`pipe`||this.ownHqRuin&&n.kind===`hq`))continue;let{x:t,y:r,z:i}=n,a=$(n.kind,n.rotation);this.lost.set(n.id,{x:t,y:r,z:i,halfX:a.x,halfZ:a.z,start:e-n.age+Ht(n.kind)})}let i=this.mesh;i.count=0;for(let[t,r]of this.lost){let a=e-r.start;a>=Ut||n.some(e=>{if(e.health<=0||e.motion)return!1;let t=$(e.kind,e.rotation);return Math.abs(e.x-r.x)<r.halfX+t.x&&Math.abs(e.z-r.z)<r.halfZ+t.z})?this.lost.delete(t):a<0||i.count>=i.instanceMatrix.count||(this.matrix.makeScale(r.halfX,1,r.halfZ).setPosition(r.x,r.y+.085,r.z),i.setMatrixAt(i.count,this.matrix),i.setColorAt(i.count++,this.fade.setScalar(Math.min(1,Ut-a))))}if(i.visible=i.count>0,i.visible)for(let e of[i.instanceMatrix,i.instanceColor])e.clearUpdateRanges(),e.addUpdateRange(0,i.count*e.itemSize),e.needsUpdate=!0}};export{De as A,Xe as C,Be as D,qe as E,Re as F,x as I,He as M,Ue as N,We as O,Le as P,ot as S,Pe as T,rt as _,Dt as a,V as b,zt as c,Q as d,ft as f,St as g,ht as h,Et as i,ke as j,Me as k,Ot as l,xt as m,Ht as n,Lt as o,Ct as p,$ as r,Pt as s,Wt as t,jt as u,nt as v,Qe as w,lt as x,tt as y};
