@@ -1,1 +1,0 @@
-export{t as smallAir}from"./small-air-CpvomALe.js";

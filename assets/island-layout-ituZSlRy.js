@@ -1,1 +1,0 @@
-export{r as islandLayout,i as islandRegion}from"./island-layout-D_H07IE2.js";

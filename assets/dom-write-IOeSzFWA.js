@@ -1,0 +1,1 @@
+function e(e,t,n){e.getAttribute(t)!==n&&e.setAttribute(t,n)}function t(e,t){if(e.textContent===t)return;let n=e.firstChild;t&&n?.nodeType===3&&n===e.lastChild?n.nodeValue=t:e.textContent=t}function n(e,t){e.hidden!==t&&(e.hidden=t)}function r(e,t){e.disabled!==t&&(e.disabled=t)}export{t as i,r as n,n as r,e as t};

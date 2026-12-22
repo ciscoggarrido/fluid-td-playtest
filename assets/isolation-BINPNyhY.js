@@ -1,0 +1,1 @@
+function e(){!globalThis.crossOriginIsolated&&isSecureContext&&`serviceWorker`in navigator&&location.hostname!==`localhost`&&location.hostname!==`127.0.0.1`&&navigator.serviceWorker.register(`./coi-sw.js`).catch(()=>{})}export{e as t};
