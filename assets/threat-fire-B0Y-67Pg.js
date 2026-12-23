@@ -6,6 +6,7 @@ void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }`,`
 precision highp float;
 uniform vec2 uRes;
 uniform float uScale;
+uniform vec3 uArc; // center and radius in CSS pixels, zero radius for legacy bar
 uniform vec4 uChan;      // channel rect in CSS px inside the canvas: x0, y0, x1, y1
 uniform float uTime, uFill, uHeat, uRage, uSurge;
 uniform vec3 uSplash;    // x in CSS px, age in s, strength
@@ -60,6 +61,14 @@ vec4 over(vec4 top, vec4 under){ return top + under*(1.0 - top.a); }
 
 void main(){
   vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y)/uScale;
+  if(uArc.z>0.0){
+    vec2 d=px-uArc.xy;
+    float a=atan(-d.y,-d.x);
+    if(a<0.0&&d.x>0.0)a+=6.2831853;
+    float r=length(d);
+    if(a<-.20||a>3.341593||abs(r-uArc.z)>36.0){gl_FragColor=vec4(0.0);return;}
+    px=vec2(mix(uChan.x,uChan.z,a/3.14159265), (uChan.y+uChan.w)*.5+uArc.z-r);
+  }
   float aa = 0.9/uScale, t = uTime;
   float cx0 = uChan.x, cy0 = uChan.y, cx1 = uChan.z, cy1 = uChan.w;
   float cw = cx1 - cx0, ch = cy1 - cy0;
@@ -192,12 +201,13 @@ void main(){
     }
   }
   gl_FragColor = col;
-}`,{res:`uRes`,scale:`uScale`,chan:`uChan`,time:`uTime`,fill:`uFill`,heat:`uHeat`,rage:`uRage`,surge:`uSurge`,splash:`uSplash`,reach:`uReach`});return n&&{ready:n.ready,get broken(){return n.broken},draw(e,r,i){let{gl:a}=n,o=n.ready();if(!o)return;let s=Math.max(1,Math.round(r.width*i)),c=Math.max(1,Math.round(r.height*i));(t.width!==s||t.height!==c)&&(t.width=s,t.height=c),a.viewport(0,0,s,c),a.uniform2f(o.res,s,c),a.uniform1f(o.scale,s/r.width),a.uniform4f(o.chan,...r.chan),a.uniform1f(o.time,e.time),a.uniform1f(o.fill,e.fill),a.uniform1f(o.heat,e.heat),a.uniform1f(o.rage,e.rage),a.uniform1f(o.surge,e.surge),a.uniform1f(o.reach,e.reach<0?-1:r.chan[0]+e.reach*(r.chan[2]-r.chan[0])),a.uniform3f(o.splash,r.chan[0]+e.splash[0]*(r.chan[2]-r.chan[0]),e.splash[1],e.splash[2]),a.clearColor(0,0,0,0),a.clear(a.COLOR_BUFFER_BIT),a.drawArrays(a.TRIANGLES,0,3)}}}function n(t){let n=new Float32Array(9),r=e(t,`Threat bar fire`,`
+}`,{res:`uRes`,scale:`uScale`,chan:`uChan`,arc:`uArc`,time:`uTime`,fill:`uFill`,heat:`uHeat`,rage:`uRage`,surge:`uSurge`,splash:`uSplash`,reach:`uReach`});return n&&{ready:n.ready,get broken(){return n.broken},draw(e,r,i){let{gl:a}=n,o=n.ready();if(!o)return;let s=Math.max(1,Math.round(r.width*i)),c=Math.max(1,Math.round(r.height*i));(t.width!==s||t.height!==c)&&(t.width=s,t.height=c),a.viewport(0,0,s,c),a.uniform2f(o.res,s,c),a.uniform1f(o.scale,s/r.width),a.uniform4f(o.chan,...r.chan),a.uniform3f(o.arc,...r.arc??[0,0,0]),a.uniform1f(o.time,e.time),a.uniform1f(o.fill,e.fill),a.uniform1f(o.heat,e.heat),a.uniform1f(o.rage,e.rage),a.uniform1f(o.surge,e.surge),a.uniform1f(o.reach,e.reach<0?-1:r.chan[0]+e.reach*(r.chan[2]-r.chan[0])),a.uniform3f(o.splash,r.chan[0]+e.splash[0]*(r.chan[2]-r.chan[0]),e.splash[1],e.splash[2]),a.clearColor(0,0,0,0),a.clear(a.COLOR_BUFFER_BIT),a.drawArrays(a.TRIANGLES,0,3)}}}function n(t){let n=new Float32Array(9),r=e(t,`Threat bar fire`,`
 attribute vec2 aPos;
 void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }`,`
 precision highp float;
 uniform vec2 uRes;
 uniform float uScale;
+uniform vec3 uArc;
 uniform vec3 uBulb;      // timer: cx, cy, r (CSS px inside the canvas)
 uniform vec4 uTube;      // tube: x0, y0, x1, y1
 uniform vec3 uMark[3];   // diamonds: cx, cy, half diagonal
@@ -231,6 +241,14 @@ float bar(vec2 p){
 
 void main(){
   vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y)/uScale;
+  vec2 real = p;
+  if(uArc.z>0.0){
+    vec2 d=p-uArc.xy;
+    float a=atan(-d.y,-d.x);
+    if(a<0.0&&d.x>0.0)a+=6.2831853;
+    if(a<-.30||a>3.441593||abs(length(d)-uArc.z)>42.0){gl_FragColor=vec4(0.0);return;}
+    p=vec2(mix(uTube.x,uTube.z,a/3.14159265), (uTube.y+uTube.w)*.5+uArc.z-length(d));
+  }
   float aa = 1.0/uScale, t = uTime;
   float flare = uIgnite < 1.6 ? exp(-uIgnite*2.0) : 0.0;
 
@@ -268,8 +286,8 @@ void main(){
   float glow = (0.45*exp(-away/6.0) + 0.25*exp(-away/15.0))*(0.88 + 0.12*sin(t*8.0 + p.x*0.05))*(1.0 + 0.6*flare);
   glow *= clamp(uRage*1.4, 0.0, 1.0)*smoothstep(sweep + 20.0, sweep - 30.0, p.x);
   // Fade out before the canvas edges, so its box never shows.
-  vec2 size = uRes/uScale, edge = min(p, size - p);
+  vec2 size = uRes/uScale, edge = min(real, size - real);
   glow *= smoothstep(0.0, 16.0, min(edge.x, edge.y));
   vec3 gc = vec3(1.0, 0.36, 0.08)*glow;
   gl_FragColor = vec4(col*a + gc*(1.0 - a), a + glow*(1.0 - a));
-}`,{res:`uRes`,scale:`uScale`,bulb:`uBulb`,tube:`uTube`,marks:`uMark`,time:`uTime`,rage:`uRage`,ignite:`uIgnite`});return r&&{ready:r.ready,get broken(){return r.broken},draw(e,i,a){let{gl:o}=r,s=r.ready();if(!s)return;let c=Math.max(1,Math.round(i.width*a)),l=Math.max(1,Math.round(i.height*a));(t.width!==c||t.height!==l)&&(t.width=c,t.height=l),o.viewport(0,0,c,l),o.uniform2f(s.res,c,l),o.uniform1f(s.scale,c/i.width),o.uniform3f(s.bulb,...i.bulb),o.uniform4f(s.tube,...i.tube),n.fill(-1e4),i.marks.slice(0,3).forEach((e,t)=>n.set(e,t*3)),o.uniform3fv(s.marks,n),o.uniform1f(s.time,e.time),o.uniform1f(s.rage,e.rage),o.uniform1f(s.ignite,e.ignite),o.clearColor(0,0,0,0),o.clear(o.COLOR_BUFFER_BIT),o.drawArrays(o.TRIANGLES,0,3)}}}export{t as n,n as t};
+}`,{res:`uRes`,scale:`uScale`,arc:`uArc`,bulb:`uBulb`,tube:`uTube`,marks:`uMark`,time:`uTime`,rage:`uRage`,ignite:`uIgnite`});return r&&{ready:r.ready,get broken(){return r.broken},draw(e,i,a){let{gl:o}=r,s=r.ready();if(!s)return;let c=Math.max(1,Math.round(i.width*a)),l=Math.max(1,Math.round(i.height*a));(t.width!==c||t.height!==l)&&(t.width=c,t.height=l),o.viewport(0,0,c,l),o.uniform2f(s.res,c,l),o.uniform1f(s.scale,c/i.width),o.uniform3f(s.bulb,...i.bulb),o.uniform3f(s.arc,...i.arc??[0,0,0]),o.uniform4f(s.tube,...i.tube),n.fill(-1e4),i.marks.slice(0,3).forEach((e,t)=>n.set(e,t*3)),o.uniform3fv(s.marks,n),o.uniform1f(s.time,e.time),o.uniform1f(s.rage,e.rage),o.uniform1f(s.ignite,e.ignite),o.clearColor(0,0,0,0),o.clear(o.COLOR_BUFFER_BIT),o.drawArrays(o.TRIANGLES,0,3)}}}export{t as n,n as t};
