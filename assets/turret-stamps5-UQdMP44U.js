@@ -1,3 +1,4 @@
+//# allFunctionsCalledOnLoad
 var e=(e,t,n=!0)=>`<svg viewBox="0 0 72 72" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
   <path fill="var(--deck-paper,#fffcf0)" stroke="var(--deck-paper,#fffcf0)" stroke-width="6" d="${e}${n?`L64 49V58L37 68 8 59V49Z`:`Z`}"/>
   <g fill="#fff4da" stroke="#162848" stroke-width="1.9">

@@ -1,1 +1,2 @@
+//# allFunctionsCalledOnLoad
 var e={grass:.5,ground:.6};function t(e,t){return e.groupOrder===t.groupOrder?e.renderOrder===t.renderOrder?e.material.id===t.material.id?e.materialVariant===t.materialVariant?e.z===t.z?e.id-t.id:e.z<t.z?-1:+(e.z>t.z):e.materialVariant-t.materialVariant:e.material.id-t.material.id:e.renderOrder-t.renderOrder:e.groupOrder-t.groupOrder}function n(e,t){return e.groupOrder===t.groupOrder?e.renderOrder===t.renderOrder?e.z===t.z?e.id-t.id:e.z>t.z?-1:+(e.z<t.z):e.renderOrder-t.renderOrder:e.groupOrder-t.groupOrder}export{n,t as r,e as t};

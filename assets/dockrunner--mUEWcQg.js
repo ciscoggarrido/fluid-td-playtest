@@ -1,3 +1,4 @@
+//# allFunctionsCalledOnLoad
 import{i as e,r as t}from"./three.module-DrXV69aU.js";import{A as n,Ba as r,E as i,Lt as a,O as o,U as s,an as c,ar as l,ct as u,fa as d,io as f,ir as p,j as m,jn as h,jt as ee,mo as te,mr as g,no as _,on as v,or as ne,pn as y,qa as re,qt as b,ro as x,sn as ie,ta as ae,tr as S,z as oe}from"./three.core-DYovrwfO.js";import{t as se}from"./rounded-box-B1ZhUrcu.js";import{n as C}from"./headquarters-CTFghMrd.js";import{n as ce}from"./BufferGeometryUtils-BX4otj2p.js";e.line={worldUnits:{value:1},linewidth:{value:1},resolution:{value:new _},dashOffset:{value:0},dashScale:{value:1},dashSize:{value:1},gapSize:{value:1}},t.line={uniforms:re.merge([e.common,e.fog,e.line]),vertexShader:`
 		#include <common>
 		#include <color_pars_vertex>

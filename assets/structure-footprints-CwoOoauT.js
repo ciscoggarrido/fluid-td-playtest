@@ -1,3 +1,4 @@
+//# allFunctionsCalledOnLoad
 import{$r as e,Dt as t,Ja as n,Rn as r,Rt as i,U as a,_r as o,ar as s,ft as c,io as l,ir as u,jr as d,qi as ee,ro as te,sn as ne,ta as re}from"./three.core-DYovrwfO.js";import{f as ie}from"./surface-Bi5ZE7gA.js";import{i as ae}from"./headquarters-CTFghMrd.js";import{s as oe}from"./island-contact-MODwSEEB.js";import{T as se,d as ce,t as f,w as p}from"./world-7sc-y2TZ.js";import{A as le,D as ue,G as de,H as fe,L as pe,R as me,U as m,X as he,Y as h,b as ge,c as _e,d as g,f as ve,i as _,it as ye,j as be,l as v,n as y,r as b,s as xe,z as Se}from"./coverage-HDe-kuxA.js";import{f as Ce,h as we}from"./network-CPlRCcAL.js";var x={},Te=`
 const float rangeTau=6.28318530718;
 

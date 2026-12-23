@@ -1,1 +1,2 @@
+//# allFunctionsCalledOnLoad
 var e={pipe:1,tower:2,pump:2,heavy:3,building:3},t=.04,n=.2,r=.75,i=1.5,a={w:128,d:128},o={w:64,d:64},s={w:1920,h:1080},c={pitch:50,yaw:0,fov:30,across:28},l={near:16,mid:28,far:48};function u(e){return s.w/e}export{a,s as c,u as d,e as i,i as l,r as n,n as o,c as r,t as s,o as t,l as u};
