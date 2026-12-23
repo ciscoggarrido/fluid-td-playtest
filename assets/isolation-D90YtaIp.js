@@ -1,0 +1,1 @@
+async function e(){if(globalThis.crossOriginIsolated)return!0;if(!isSecureContext||!(`serviceWorker`in navigator)||location.hostname===`localhost`||location.hostname===`127.0.0.1`)return!1;let e=await navigator.serviceWorker.register(`./coi-sw.js`).catch(()=>null);return e&&await navigator.serviceWorker.ready,!!e}export{e as t};

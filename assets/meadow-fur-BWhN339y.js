@@ -1,0 +1,571 @@
+import{n as e}from"./three.module-DrXV69aU.js";import{$r as t,A as n,Fi as r,Fr as i,Gt as a,Ja as o,Ni as s,Rn as c,Yt as l,_r as u,an as d,do as f,ea as p,fa as m,ft as h,io as g,j as _,mr as v,ro as y,tr as b}from"./three.core-DYovrwfO.js";import{d as x,n as S,t as C}from"./world-7sc-y2TZ.js";import{i as w,o as T}from"./surface-Bi5ZE7gA.js";import{c as E,r as D}from"./structure-footprints-CwoOoauT.js";import{l as O,s as k,t as A}from"./surface-CKiuYBC5.js";import{t as ee}from"./headquarters-CTFghMrd.js";import{r as te,t as j}from"./wind-DZHt4ymH.js";import{t as ne}from"./ahead-BYfJduCW.js";import{n as M}from"./noise-DF4vWvkU.js";var N={cut:.01,fade:6.5,fringe:.51,step:.36},re=class{texture;parts;marks;damp;ink;last=NaN;drying=!1;width;terrain;wetLo;wetHi;dampLo;dampHi;constructor(e,t,n){this.width=e,this.terrain=n,this.damp=new Float32Array(e*t),this.wetLo=new Int32Array(t),this.wetHi=new Int32Array(t),this.dampLo=new Int32Array(t).fill(e),this.dampHi=new Int32Array(t).fill(-1),this.ink=new Uint8Array(e*t*2),this.texture=new h(this.ink,e,t,s),this.texture.magFilter=this.texture.minFilter=c,this.texture.needsUpdate=!0,this.parts=new O(this.texture),this.marks=new Uint8Array(this.parts.changed.length)}update(e,t,n,r,i){let{damp:a,ink:o,terrain:s,width:c,wetLo:l,wetHi:u,dampLo:d,dampHi:f,marks:p,parts:{across:m}}=this;if(e===this.last)return;let h=e<this.last,g=!h&&Number.isFinite(this.last)?(e-this.last)/N.fade:0;if(this.last=e,h&&(a.fill(0),o.fill(0),d.fill(c),f.fill(-1),this.drying=!1,this.parts.whole()),!t&&!this.drying)return;let _=e=>!!t&&t[e]>=N.cut&&!n?.[e]&&!r?.[e],v=l.length;for(let e=0;e<v;e++){if(l[e]=c,u[e]=-1,!t)continue;let n=i?i.lo[e]:0,r=i?i.hi[e]:c-1;for(;n<=r&&!_(e*c+n);)n++;for(;r>=n&&!_(e*c+r);)r--;n<=r&&(l[e]=n,u[e]=r)}let y=!1,b=!1;for(let e=0;e<v;e++){let i=d[e],h=f[e];for(let t=Math.max(0,e-1);t<=e+1&&t<v;t++)u[t]>=0&&(i=Math.min(i,l[t]-1),h=Math.max(h,u[t]+1));if(h<i)continue;i=Math.max(0,i),h=Math.min(c-1,h);let x=c,S=-1;for(let l=i,u=e*c+l;l<=h;l++,u++){let i=_(u),d=i?1:Math.max(0,a[u]-g);if(!i&&t&&!n?.[u]&&d<N.fringe){let e=s[u];(l>0&&_(u-1)&&Math.abs(s[u-1]-e)<N.step||l<c-1&&_(u+1)&&Math.abs(s[u+1]-e)<N.step||_(u-c)&&Math.abs(s[u-c]-e)<N.step||_(u+c)&&Math.abs(s[u+c]-e)<N.step)&&(d=N.fringe)}(n?.[u]||r?.[u])&&(d=0),d>0&&(S<0&&(x=l),S=l),a[u]=d;let f=Math.round(255*d),h=i?255:0;(o[2*u]!==f||o[2*u+1]!==h)&&(o[2*u]=f,o[2*u+1]=h,b=!0,p[Math.floor(e/8)*m+Math.floor(l/8)]=1)}d[e]=x,f[e]=S,S>=0&&(y=!0)}this.drying=y,b&&(this.parts.mark(p),p.fill(0))}};function ie(e,t,n,r,i=`1.`){e.uniforms.uDamp=t,e.fragmentShader=`uniform sampler2D uDamp;
+`+e.fragmentShader.replace(`#include <metalnessmap_fragment>`,`
+      #include <metalnessmap_fragment>
+      vec2 spillUV=here.xz/vec2(${n}.,${r}.);
+      vec2 dampMask=texture2D(uDamp,spillUV).rg;
+      float wetSoil=smoothstep(.015,.84,dampMask.r)*${i};
+      diffuseColor.rgb*=mix(vec3(1.),vec3(.42,.52,.56),wetSoil);
+      roughnessFactor=mix(roughnessFactor,.32,wetSoil);
+    `)}var{cols:ae,rows:oe}=C,{abs:P,ceil:se,floor:ce,max:F,min:I,sqrt:le,round:L}=Math,{smoothstep:ue}=b,de=1.65;function R(e,t){return`(1.+vec3(.144,.102,.018)*${e}.r*(.5+.5*dot(${t},vec2(.78,-.62))))
+         *(1.-vec3(.51,.42,.27)*${e}.g)`}function fe(e=4){let n=ae*e,r=oe*e,i=n*r,a=new Uint8Array(i*4),o=new Uint8Array(a.length);for(let e=0;e<a.length;e+=4)a[e+2]=a[e+3]=128;o.set(a);let s=new h(a,n,r,t);s.name=`Whistlepine / pressure and nap`,s.magFilter=s.minFilter=c,s.needsUpdate=!0;let l=new(i>65535?Uint32Array:Uint16Array)(i),u=new Uint8Array(i),d=0;function f(e){u[e]||(u[e]=1,l[d++]=e)}let p=[0,0,n,r],m=(t,i,a,o,s)=>[F(0,ce((t-a-s)*e)),F(0,ce((i-o-s)*e)),I(n,se((t+a+s)*e)),I(r,se((i+o+s)*e))];function g(){let t=new Uint8Array(a.length),r=new(i>65535?Uint32Array:Uint16Array)(i),o=0;function s(e){let i=0;for(let a=0;a<o;a++){let o=r[a];if(e){let t=o%n,a=(o-t)/n;if(t<e[0]||t>=e[2]||a<e[1]||a>=e[3]){r[i++]=o;continue}}t[o*4]=t[o*4+1]=0,f(o)}o=i}function c(i,a,s,c,l,u,d,h,g,_=!1,v=p){if(s<0)return;let y=m(i,a,c,l,d),b=F(v[0],y[0]),x=I(v[2],y[2]),S=F(v[1],y[1]),C=I(v[3],y[3]);for(let p=S;p<C;p++)for(let m=b;m<x;m++){let v=p*n+m,y=v*4,b=M?.((m+.5)/e,(p+.5)/e)??s,x=(m+.5)/e-i,S=(p+.5)/e-a,C=_&&P(x)<c&&P(S)<l;if(b<0||!C&&P(b-s)>.12)continue;let w=P(x)-c+u,T=P(S)-l+u,E=F(w,0),D=F(T,0),O=le(E*E+D*D),k=I(0,F(w,T))+O-u,A=L(255*h*(1-ue(k,-.045,d)));if(A<1||(t[y]||(r[o++]=v,f(v)),t[y+1]=F(t[y+1],L(g*(1-ue(k,-.23,.29)))),A<=t[y]))continue;t[y]=A;let ee=I(1,A/136)*127/F(.01,O);t[y+2]=128+L((x<0?-E:E)*ee),t[y+3]=128+L((S<0?-D:D)*ee)}}function l(i,a,s,c,l,u,d,h,g=p){if(s<0)return;let _=m(i,a,c,l,d),v=F(g[0],_[0]),y=I(g[2],_[2]),b=F(g[1],_[1]),x=I(g[3],_[3]);for(let p=b;p<x;p++)for(let m=v;m<y;m++){let g=p*n+m,_=g*4;if(M&&P(M((m+.5)/e,(p+.5)/e)-s)>.12)continue;let v=(m+.5)/e-i,y=(p+.5)/e-a,b=P(v)-c+u,x=P(y)-l+u,S=F(b,0),C=F(x,0),w=1-ue(I(0,F(b,x))+le(S*S+C*C)-u,-.1,d),T=I(255,L(h*w*Math.sqrt(w)));T<1||T<=t[_+1]||(!t[_]&&!t[_+1]&&(r[o++]=g),f(g),t[_+1]=T)}}return{bytes:t,clear:s,stamp:c,shade:l}}let _=g(),v=g(),y=g(),b=g(),x=g(),S=g(),C=g(),w=[_,v,y,b,x,S,C],E=new(i>65535?Uint32Array:Uint16Array)(i),O=new Float32Array(i),k=new Uint8Array(a.length),A=0;function j(){let e=!1;for(;d;){let t=l[--d],n=t*4;u[t]=0;let r=0,i=0,s=128,c=128;for(let{bytes:e}of w)i=F(i,e[n+1]),e[n]>r&&(r=e[n],s=e[n+2],c=e[n+3]);(r!==o[n]||s!==o[n+2]||c!==o[n+3]||i!==a[n+1])&&(e=!0,a[n+1]=o[n+1]=i,o[n]=r,o[n+2]=s,o[n+3]=c,r<a[n]?(O[t]||(E[A++]=t),O[t]=de,k[n]=a[n],k[n+2]=a[n+2],k[n+3]=a[n+3]):(a[n]=r,a[n+2]=s,a[n+3]=c,O[t]&&(O[t]=-1)))}e&&(s.needsUpdate=!0)}function ne(e){if(!A||e<=0)return;let t=!1;for(let n=A-1;n>=0;n--){let r=E[n],i=r*4,s=O[r]=F(0,O[r]-e);s||(E[n]=E[--A]);let c=s/de,l=c*c*(2-c);for(let e=i;e<=i+3;e++)if(e!==i+1){let n=L(o[e]+(k[e]-o[e])*l);a[e]!==n&&(a[e]=n,t=!0)}}t&&(s.needsUpdate=!0)}let M,N=(e,t)=>M?.(I(ae-.001,F(0,e)),I(oe-.001,F(0,t)))??0,re=[];function ie(e){re=e,_.clear();for(let{kind:e,at:[t,n]}of re){if(e===`Lake`)continue;let[r,i]=e===`Base`?[ee,ee]:T(e)??[.75,.75];_.stamp(t,n,N(t,n),r/2,i/2,.2,.53,1,247)}j()}let R=new Set,fe=(e,t)=>{let n=new te(e,t,p);return R.add(n),n},me=(e,t,n=!1)=>e.redo(t,R.delete(e)||n),z=[],he=(e,t)=>e[t+2]>.465||e[t+3]>.465,ge=(e,t)=>he(e,t)?.3:.51,_e=fe(4,(e,t)=>m(e[t],e[t+1],e[t+2],e[t+3],ge(e,t))),B=0,V=!1;function H(t){let n=!1,r=0,i=0,a=e=>{z[r]!==e&&(z[r]=e,n=!0),r++};for(let n of t){if((n.health??1)<=0||n.motion?.phase===`jump`)continue;if(n.motion&&n.motion.lift>.03){i++;continue}let t=n.kind?D(n.kind,n.rotation):void 0,r=t&&(t.x>1||t.z>1)?t:null;a(r?n.x/2:L(n.x*e/2)/e),a(r?n.z/2:L(n.z*e/2)/e),a(r?r.x/2-.025:.465),a(r?r.z/2-.025:.465)}if(i!==B&&(B=i,V=!0),n||r!==z.length){z.length=r;for(let e of me(_e,z)){y.clear(e);for(let t=0;t<z.length;t+=4){let n=z[t],r=z[t+1],i=he(z,t);y.stamp(n,r,N(n,r),z[t+2],z[t+3],i?.1:.17,ge(z,t),1,242,i,e)}}j()}}let U=NaN;function W(e){let t=0;for(let n of e??[])if(!((n.health??1)<=0)){t=(t*31+n.points.length)%1e9;for(let e of n.points)t=(t*17+L(e.x*8)*3+L(e.z*8)*7)%1e9}if(t!==U){U=t,S.clear();for(let t of e??[]){if((t.health??1)<=0)continue;let e=t.points;for(let t=1;t<e.length;t++){let n=e[t-1],r=e[t],i=n.x/2,a=n.z/2,o=r.x/2,s=r.z/2,c=F(1,se(Math.hypot(o-i,s-a)/.2));for(let e=t===1?0:1;e<=c;e++){let t=e/c,n=i+(o-i)*t,r=a+(s-a)*t;S.stamp(n,r,N(n,r),.2,.2,.2,.42,.9,70)}}}j()}}let G=``;function ve(e,t){let n=e.map(e=>e.x+`,`+e.z).join(` `);if(n===G)return;G=n,C.clear();let r=t/2+.2;for(let t of e){let e=t.x/2,n=t.z/2;C.stamp(e,n,N(e,n),r,r,r,.25,1,250,!0)}j()}let K=[],q=0,ye=(e,t)=>I(e[t+2],e[t+3])/2,be=(e,t)=>.4+.45*ye(e,t),xe=fe(4,(e,t)=>m(e[t]/2,e[t+1]/2,e[t+2]/2,e[t+3]/2,be(e,t)));function Se(e,t=1){let n=t!==q,r=0,i=n;q=t;let a=e=>{K[r]!==e&&(K[r]=e,i=!0),r++};if(t>0)for(let t of e){if(t.health<=0||t.kind===`belt`||t.motion)continue;let e=D(t.kind,t.rotation);a(t.x),a(t.z),a(e.x),a(e.z)}if(i||r!==K.length){K.length=r;for(let e of me(xe,K,n)){x.clear(e);for(let n=0;n<r;n+=4){let r=K[n]/2,i=K[n+1]/2,a=ye(K,n);x.shade(r,i,N(r,i),K[n+2]/2,K[n+3]/2,I(.3,a*.4),be(K,n),t*I(215,160+16*a),e)}}j()}}let J=!1,Ce=!1,Y=[],X=e=>I(.51,.28+.16*e),Z=fe(5,(e,t)=>m(e[t],e[t+1],e[t+3],e[t+3],X(e[t+3]))),we={bind(e){M=e;for(let e of[Z,_e,xe])R.add(e);ie(re),ne(1/0)},begin(){Y.length=0},prop(e,t,n,r,i){Y.push(e,t,n,r*.51,i)},end(){for(let e of me(Z,Y)){v.clear(e);for(let t=0;t<Y.length;t+=5){let n=Y[t+3];v.stamp(Y[t],Y[t+1],Y[t+2],n,n,n,X(n),I(1,Y[t+4]/178),0,!1,e)}}j()},step(e,t,n,r,i=.125+.075*r){J||=(b.clear(),!0);let a=i;b.stamp(e/2,t/2,n/2,a,a,a,.31+.12*r,.84+.16*r,31+29*r)}};function Q(){b.clear(),Ce=J=!1,V=B>0,j(),ne(1/0)}let $=e=>e>0||V?we.step:void 0;function Te(e,t=!1){return(e>0||V)&&(J||Ce)&&(J||b.clear(),Ce=J,J=!1,j()),V=!1,ne(t?1/0:e),A>0}let Ee={texture:s,pins:ie,occupy:H,lines:W,harden:ve,shadeBuildings:Se,advance:Te,sole:we,sampleFeet:$,reset:Q};return pe.set(s,Se),Ee}var pe=new WeakMap;function me(e,t,n=1){e&&pe.get(e)?.(t,n)}var z=`layout(depth_greater) out highp float gl_FragDepth;
+`,he=`#version 300 es
+`,ge=new WeakMap;function _e(e){if(!e)return``;let t=ge.get(e);if(t===void 0&&(t=e.getExtension(`EXT_conservative_depth`)?z:``,ge.set(e,t),t)){let t=e.shaderSource.bind(e);e.shaderSource=(e,n)=>t(e,n.includes(z)?n.replace(he,he+`#extension GL_EXT_conservative_depth : require
+`):n)}return t}var B=`
+  uniform sampler2D flood;
+  uniform float floodTime;
+  const vec2 uBox=vec2(${S.w}.,${S.d}.);
+  const vec2 uTexel=1./(uBox*${w(x).toFixed(2)});
+  #define uField flood
+  #define uTime floodTime
+  ${A}
+  ${k}
+  #undef uField
+  #undef uTime
+
+  // Input: a planted foot in Studio units. XY points away from the pool,
+  // Z bunches the dry pile, W lays it flat and buries it under the lip.
+  vec4 napFront(vec3 foot) {
+    vec3 p=foot*2.;
+    vec2 uv=p.xz/uBox;
+    vec2 raw=texture2D(flood,uv).rg;
+    if(raw.g<=-.18 || raw.r<p.y-.31)return vec4(0.);
+    float shelf=smoothstep(-.30,-.10,raw.r-p.y);
+    if(raw.g>=.26)return vec4(0.,0.,0.,shelf);
+    vec2 edge=bodyAt(p.xz).rg;
+    // Keep an extrapolated pool below a wall from shaving the dry top.
+    float seat=smoothstep(-.30,-.10,edge.r-p.y);
+    float nearBand=smoothstep(-.18,-.12,raw.g)*(1.-smoothstep(.17,.26,raw.g));
+    float wet=mix(shelf*smoothstep(-.004,.053,raw.g),
+                  seat*smoothstep(-.004,.053,edge.g),nearBand);
+    float ridge=nearBand*seat*smoothstep(-.139,-.030,edge.g)*(1.-wet);
+    if(ridge<=0.)return vec4(0.,0.,0.,wet);
+    // A flat remnant should only mat the grass, not stand it on end.
+    vec2 e=vec2(uTexel.x,0.), n=vec2(0.,uTexel.y);
+    vec2 g=vec2(texture2D(flood,uv-e).g-texture2D(flood,uv+e).g,
+                texture2D(flood,uv-n).g-texture2D(flood,uv+n).g);
+    float slope=length(g);
+    return vec4(g/max(.045,slope),ridge*smoothstep(.024,.13,slope),wet);
+  }
+`,{floor:V,max:H,min:U,abs:W,round:G,cos:ve,sin:K}=Math,q=2.5,ye=(e,t,n)=>{let r=U(1,H(0,(n-e)/(t-e)));return r*r*(3-2*r)},be=e=>G(255*U(1,H(0,e/q))),xe=e=>U(255,1+H(0,G(e*4))),Se=(e,t)=>(n,r)=>e(n*2,r*2)>.22&&t(n*2,r*2)===`shelf`,J={across:5,down:4,furPitch:4,shellPitch:2},Ce=(e,t,{across:n,down:r,furPitch:i,shellPitch:a})=>`fur ${e}x${t} by ${i}, ${n}x${r} shells by ${a}`;function Y(e,t,n,r,{across:i,down:a,furPitch:o,shellPitch:s}){let c=n*o,l=r*o,u=new Uint8Array(c*l),d=new Float32Array(c*l);for(let n=0;n<l;n++)for(let r=0;r<c;r++){let i=(r+.5)/o,a=(n+.5)/o,s=n*c+r;d[s]=e(i*2,a*2),u[s]=+!!t(i,a)}let f=new Uint8Array(c*l*4),p=(e,t,n,r)=>[(e*ve(n)-t*K(n))/r,(e*K(n)+t*ve(n))/r];for(let e=0;e<l;e++)for(let t=0;t<c;t++){let n=e*c+t;if(!u[n])continue;let r=0,i=0;for(let a=-1;a<=1;a++)for(let o=-1;o<=1;o++){let s=(2-W(o))*(2-W(a)),f=t+o,p=e+a;if(i+=s,f<0||p<0||f>=c||p>=l)continue;let m=p*c+f;u[m]&&W(d[m]-d[n])<.13&&(r+=s)}let a=(t+.5)/o,s=(e+.5)/o,[m,h]=p(a,s,.61,3.9),[g,_]=p(a,s,-1.1,1.7),[v,y]=p(a,s,2.3,8.5),b=.5+.5*(.72*M(m+5.1,h-2.7,3107613)+.38*M(g-9.3,_+4.4,7455653)),x=.5+.6*M(v+1.9,y+7.7,4973267);f[n*4]=G(255*ye(.6,1,r/i)),f[n*4+1]=G(255*U(1,H(0,b))),f[n*4+2]=G(255*U(1,H(0,x)))}let m=new Uint8Array(c*l*4);for(let e=0;e<l;e++)for(let t=0;t<c;t++){let n=e*c+t,r=u[n]?d[n]:-1/0,i=0,a=0,o=0,s=0,f=0;for(let p=-2;p<=2;p++)for(let m=-2;m<=2;m++){if(!m&&!p)continue;let h=t+m,g=e+p,_=1/(m*m+p*p),v=g*c+h,y=h>=0&&g>=0&&h<c&&g<l;if(!(u[n]&&y&&d[v]>r+.13)){if(s+=_,u[n]){if(y&&u[v]&&W(d[v]-r)<.13){o+=_;continue}i+=m*_,a+=p*_}else y&&u[v]&&d[v]>=d[n]-.02&&(i-=m*_,a-=p*_,f=H(f,1-(W(m)+W(p)-1)/3))}}let p=Math.hypot(i,a);if(p<1e-6)continue;let h=u[n]?ye(.97,.5,o/s):f;h<=0||(m[n*4]=G(127.5+127.5*i/p),m[n*4+1]=G(127.5+127.5*a/p),m[n*4+2]=G(255*U(1,h)),m[n*4+3]=255)}let h=new Float32Array(c*l).fill(1e9);for(let e=0;e<l;e++)for(let t=0;t<c;t++){let n=e*c+t;if(!u[n])h[n]=0;else for(let[r,i]of[[1,0],[-1,0],[0,1],[0,-1]]){let a=t+r,o=e+i;if(a<0||o<0||a>=c||o>=l)continue;let s=o*c+a;if(u[s]&&W(d[s]-d[n])>=.13){h[n]=0;break}}}let g=Math.SQRT2,_=(e,t,n)=>{h[t]+n<h[e]&&(h[e]=h[t]+n)};for(let e=0;e<l;e++)for(let t=0;t<c;t++){let n=e*c+t;t>0&&_(n,n-1,1),e>0&&(_(n,n-c,1),t>0&&_(n,n-c-1,g),t<c-1&&_(n,n-c+1,g))}for(let e=l-1;e>=0;e--)for(let t=c-1;t>=0;t--){let n=e*c+t;t<c-1&&_(n,n+1,1),e<l-1&&(_(n,n+c,1),t<c-1&&_(n,n+c+1,g),t>0&&_(n,n+c-1,g))}let v=new Uint8Array(c*l*4);for(let e=0;e<c*l;e++)v[e*4]=be(h[e]/o),v[e*4+1]=255,v[e*4+3]=255;let y=Array.from({length:i*a},()=>({pos:[],index:[],seen:new Map})),b=n*s,x=r*s,S=o/s;for(let t=0;t<x;t++)for(let n=0;n<b;n++){let r=NaN;for(let e=0;e<S&&Number.isNaN(r);e++)for(let i=0;i<S;i++){let a=(t*S+e)*c+n*S+i;if(f[a*4]>0){r=d[a];break}}if(Number.isNaN(r))continue;for(let e=0;e<S;e++)for(let i=0;i<S;i++)f[((t*S+e)*c+n*S+i)*4+3]=xe(r);let o=U(i-1,V((n+.5)*i/b)),l=y[U(a-1,V((t+.5)*a/x))*i+o],u=(t,n)=>{let i=t/s,a=n/s,o=e(i*2,a*2),c=[i,(W(o-r)<.13?o:r)/2+.004,a],u=Math.fround(c[0])+`,`+Math.fround(c[1])+`,`+Math.fround(c[2]),d=l.seen.get(u);return d===void 0&&(d=l.pos.length/3,l.seen.set(u,d),l.pos.push(...c)),d},p=u(n,t),m=u(n+1,t),h=u(n,t+1),g=u(n+1,t+1);l.index.push(p,h,m,m,h,g)}return{map:f,lip:m,nooks:v,shells:y.filter(e=>e.index.length).map(({pos:e,index:t})=>({position:new Float32Array(e),index:new(e.length/3>65535?Uint32Array:Uint16Array)(t)}))}}var{cols:X,rows:Z}=C,{floor:we,max:Q,min:$,round:Te,cos:Ee,sin:De,PI:Oe}=Math,ke={length:.61,spacing:.05,thickness:1.37,fluff:.95,uneven:.8,patches:1,clumpSize:.4,tuft:.35,parting:.6,clumpVary:.2,clumpLean:.2,shells:46,rootShade:0,tipLight:.4,tipWarm:.89,hue:5,saturation:1,brightness:1,jitter:.105,drift:.9,softness:.6,groundShade:.4,glow:.4,windAngle:-21,lean:.4,gust:.52,gustSize:7,gustSpeed:3.2,sheen:.22,flutter:.35,trim:.07,peek:.12,splash:1.2,spill:1.5,flowers:.3,flowerSize:.08,flowerSpacing:.32,flowerClusters:.75,flowerNooks:.75,flowerPatch:2.2,velvet:0,seedheads:0},Ae={furShape:{value:new g},furShape2:{value:new g},furColour:{value:new g},furTint:{value:new g},furWind:{value:new g},furWind2:{value:new g},furClump:{value:new g},furClump2:{value:new g(0,1)},furTrim:{value:new g},furFlower:{value:new g},furFlower2:{value:new g},groundShade:{value:.4},furGlow:{value:.4}},je={...ke},Me={hidden:!1};function Ne(e={}){Object.assign(je,e);let t=je,n=Ae,r=t.windAngle*Oe/180;j(t.windAngle),n.furShape.value.set(t.length,t.spacing,t.thickness,t.fluff),n.furShape2.value.set(t.uneven,t.patches,n.furShape2.value.z||t.shells,t.softness),n.furColour.value.set(t.rootShade,t.tipLight,t.tipWarm,t.jitter),n.furTint.value.set(t.hue*Oe/180,t.saturation,t.brightness,t.drift),n.furWind.value.set(Ee(r),De(r),t.lean,t.gust),n.furWind2.value.set(t.gustSize,t.gustSpeed,t.sheen,t.flutter),n.furClump.value.set(t.clumpSize,$(.7,t.tuft),t.parting,t.clumpVary),n.furClump2.value.set(t.clumpLean,n.furClump2.value.y,0,0),n.furTrim.value.set(t.trim,t.peek,t.splash,t.spill),n.furFlower.value.set(t.flowers,t.flowerSize,t.flowerSpacing,0),n.furFlower2.value.set(t.flowerClusters,t.flowerNooks,t.flowerPatch,0),n.groundShade.value=Me.hidden?0:t.groundShade,n.furGlow.value=t.glow}Ne();function Pe(e,r,i=J.across,a=J.down,s=4,l=2){let u=X*s,f=Z*s,p={across:i,down:a,furPitch:s,shellPitch:l},g=ne(Ce(X,Z,p),()=>Y(e,r,X,Z,p)),_=g.nooks,v=new h(g.map,u,f,t,o);v.name=`Meadow / fur map`,v.magFilter=v.minFilter=c,v.needsUpdate=!0;let b=new h(g.lip,u,f,t,o);b.name=`Meadow / fur lip spill`,b.magFilter=b.minFilter=c,b.needsUpdate=!0;let x=new h(_,u,f,t,o);x.name=`Meadow / fur nooks`,x.magFilter=x.minFilter=c,x.needsUpdate=!0;let S=[0,0,u,f],C=(e,t,n)=>{let r=n+q;return[Q(0,we((e-r)*s)),Q(0,we((t-r)*s)),$(u,Math.ceil((e+r)*s)),$(f,Math.ceil((t+r)*s))]},w=new te(3,(e,t)=>C(e[t],e[t+1],e[t+2]),S);function T(e){let t=w.redo(e);for(let[n,r,i,a]of t){for(let e=r;e<a;e++)for(let t=e*u+n;t<e*u+i;t++)_[t*4+1]=255;for(let t=0;t+2<e.length;t+=3){let o=e[t],c=e[t+1],l=e[t+2],d=C(o,c,l),f=Q(n,d[0]),p=$(i,d[2]),m=Q(r,d[1]),h=$(a,d[3]);for(let e=m;e<h;e++)for(let t=f;t<p;t++){let n=(e*u+t)*4+1,r=(t+.5)/s-o,i=(e+.5)/s-c,a=l+_[n]/255*q;if(r*r+i*i>=a*a)continue;let d=be(Math.hypot(r,i)-l);d<_[n]&&(_[n]=d)}}}t.length&&(x.needsUpdate=!0)}let E=g.shells.map(({position:e,index:t})=>{let r=new d;return r.setAttribute(`position`,new n(e,3)),r.setIndex(new n(t,1)),r.computeBoundingBox(),r.boundingBox.max.y+=.8,r.boundingBox.expandByVector(new y(.5,0,.5)),r.boundingSphere=r.boundingBox.getBoundingSphere(new m),r.instanceCount=1,r});return{texture:v,spill:b,nooks:x,nearProps:T,chunks:E,dispose:()=>{v.dispose(),b.dispose(),x.dispose();for(let e of E)e.dispose()}}}var Fe=`
+  uniform vec4 furShape, furShape2, furColour, furTint, furWind, furWind2, furClump, furClump2, furTrim, furFlower, furFlower2;
+  uniform sampler2D furMap, furPool, furNooks;
+  varying vec2 furRoot, furLeans;
+  // furRoot is read at the pixel's middle, which may lie past its triangle's
+  // edge; this one stays on the triangle, so it says which one is drawn.
+  centroid varying vec2 furInside;
+  varying float furH, furLen, furRises, furGust, rootY, furWet;
+  varying vec3 contactLight;
+  varying vec2 furBend;
+  uvec4 furPcg(uvec4 v){
+    v=v*1664525u+1013904223u;
+    v.x+=v.y*v.w; v.y+=v.z*v.x; v.z+=v.x*v.y; v.w+=v.y*v.z;
+    v^=v>>16u;
+    v.x+=v.y*v.w; v.y+=v.z*v.x; v.z+=v.x*v.y; v.w+=v.y*v.z;
+    return v;
+  }
+  vec4 furHash(vec2 id,uint seed){
+    return vec4(furPcg(uvec4(uvec2(ivec2(id)+32768),seed,0x9e37u)))*(1./4294967295.);
+  }
+`,Ie=`
+  const vec2 furBox=vec2(${S.w}.,${S.d}.);
+  vec3 furLiquid(sampler2D field,vec2 rootBlocks,float groundWorld){
+    vec2 raw=texture2D(field,rootBlocks*2./furBox).rg;
+    if(abs(raw.r-groundWorld)>.31)return vec3(0.);
+    return vec3(smoothstep(-.17,-.006,raw.g),max(raw.g,0.),step(-.195,raw.g));
+  }
+`,Le=`
+  float furNoise(vec2 p){
+    vec2 i=floor(p),f=fract(p);
+    f=f*f*(3.-2.*f);
+    float a=furHash(i,11u).x,b=furHash(i+vec2(1.,0.),11u).x;
+    float c=furHash(i+vec2(0.,1.),11u).x,d=furHash(i+vec2(1.),11u).x;
+    return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);
+  }
+`,Re=`
+  vec2 fieldSize=vec2(${X}.,${Z}.);
+  vec2 uvRoot=position.xz/fieldSize;
+  vec4 fur=texture2D(furMap,uvRoot);
+  float shells=max(1.,furShape2.z);
+  // Top shell first: instances draw in ID order, so the depth test can skip
+  // the lower layers wherever an upper one already covers the pixel. Each is
+  // drawn as the uppermost of the layers it stands for (furClump2.y of them):
+  // where long grass ends, none of them reaches further.
+  float top=shells-float(gl_InstanceID)*furClump2.y;
+  float h=top/shells;
+  // Broad drifts of longer and shorter grass; none off the shelf.
+  float len=furShape.x*fur.r*furGreen(uvRoot)*mix(1.,.35+1.3*fur.g,furShape2.y);
+  // Feet, crawlers, pipes, foundations and props comb the coat aside.
+  vec4 pad=texture2D(pads,uvRoot);
+  float pressed=smoothstep(.015,.84,pad.r);
+  vec2 push=(pad.ba*255.-128.)/127.;
+  contactLight=${R(`pad`,`push`)};
+  // The goo's edge combs the coat outward too.
+  vec4 front=napFront(position);
+  float film=texture2D(uDamp,uvRoot).g;
+  // Nothing erases the coat (D410): near things it trims to a short turf,
+  // and a liquid's shore shortens it the same way, so the grass recedes
+  // with the goo, water or good goo and stays there under it.
+  float groundWorld=(position.y-.004)*2.;
+  vec3 goo=furLiquid(flood,position.xz,groundWorld);
+  vec3 pool=furLiquid(furPool,position.xz,groundWorld);
+  float shore=max(goo.x,pool.x);
+  float depth=max(goo.y,pool.y)/2.;
+  float turf=min(len,furTrim.x);
+  len=mix(len,turf,max(smoothstep(0.,.6,pressed),max(shore,max(film,front.w))));
+  // Rigid foundations stamp near-max R and G together. Short grass
+  // still reads around the seam, but tall fur never pierces a thin deck.
+  // Tracks, pipes and props do not use that pair. No extra mask or sampler.
+  len*=1.-smoothstep(.955,.997,pad.r)*smoothstep(.89,.94,pad.g);
+  // Under a liquid the turf sits below the surface; in the shallows a few
+  // clumps keep their tips out (the fragment picks which).
+  if(depth>0.)len=min(len,max(0.,depth*.85-.0015)+furTrim.x*(furTrim.y>0.?1.-smoothstep(.05,.16,depth):0.));
+  // Near any liquid each pixel checks the surface itself (the shell mesh is
+  // coarser than the liquid's edge).
+  furWet=max(goo.z,pool.z);
+  // Gusts are soft bands rolling downwind, broken up across the wind.
+  vec2 dir=furWind.xy;
+  float along=dot(position.xz,dir), across=dot(position.xz,vec2(-dir.y,dir.x));
+  float size=max(.5,furWind2.x);
+  vec2 g=vec2(along-furClock*furWind2.y,across*.42)/size;
+  float gust=smoothstep(.38,.86,.66*furNoise(g)+.34*furNoise(g*2.3+vec2(7.1,3.7)));
+  float sway=furWind2.w*.07*sin(furClock*4.1+dot(position.xz,vec2(2.9,1.7)))
+            +furWind2.w*.04*sin(furClock*6.7+dot(position.xz,vec2(-1.3,3.1)));
+  // Spray and splashes comb the coat outward from where the water landed:
+  // strands lean down the damp patch's slope, so a fresh splash's fringe
+  // lies back like grass under a hose (the patch itself is already trimmed).
+  vec2 wetX=vec2(.5/${X}.,0.), wetZ=vec2(0.,.5/${Z}.);
+  vec2 splash=vec2(texture2D(uDamp,uvRoot-wetX).g-texture2D(uDamp,uvRoot+wetX).g,
+                   texture2D(uDamp,uvRoot-wetZ).g-texture2D(uDamp,uvRoot+wetZ).g);
+  // At a shelf's lip the coat leans out over the edge. Its quads' outer
+  // corners have no grass of their own, so they lean as far as the grass
+  // behind them would: the shells drape over the lip instead of ending.
+  vec4 lip=texture2D(furSpill,uvRoot);
+  vec2 spill=(lip.rg*2.-1.)*lip.b*furTrim.w;
+  vec2 bend=dir*(furWind.z+furWind.w*gust+sway)+push*pressed*1.3+front.xy*front.z*.9+splash*furTrim.z+spill;
+  furRises=len*(1.-.32*min(1.,dot(bend,bend)));
+  furLeans=bend*max(len,furShape.x*lip.b*step(.001,furTrim.w));
+  vec3 transformed=position+vec3(furLeans.x*h*h,furRises*h,furLeans.y*h*h);
+  furRoot=position.xz;
+  furInside=furRoot;
+  furH=h;
+  furLen=len;
+  furGust=gust;
+  furBend=bend;
+  rootY=position.y;
+`,ze=`
+  float furBloomNoise(vec2 p){
+    vec2 i=floor(p),f=fract(p);
+    f=f*f*(3.-2.*f);
+    float a=furHash(i,13u).x,b=furHash(i+vec2(1.,0.),13u).x;
+    float c=furHash(i+vec2(0.,1.),13u).x,d=furHash(i+vec2(1.),13u).x;
+    return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);
+  }
+  float furBloom(vec2 p){
+    vec2 uv=p/vec2(${X}.,${Z}.);
+    float chance=smoothstep(.32,.68,textureLod(furMap,uv,0.).b);
+    vec2 nook=textureLod(furNooks,uv,0.).rg*${q.toFixed(2)};
+    float near=1.-smoothstep(.1,1.5,min(nook.x,nook.y));
+    // On the islands the sandy trails painted into the turf are edges too.
+    if(furPaintMask>.5&&albedoReady>.5){
+      vec2 a=.6/vec2(${X}.,${Z}.), b=2.2*a;
+      float bare=1.-min(min(furGreen(uv+vec2(a.x,0.)),furGreen(uv-vec2(a.x,0.))),min(furGreen(uv+vec2(0.,a.y)),furGreen(uv-vec2(0.,a.y))));
+      float nearBy=1.-min(min(furGreen(uv+vec2(b.x,0.)),furGreen(uv-vec2(b.x,0.))),min(furGreen(uv+vec2(0.,b.y)),furGreen(uv-vec2(0.,b.y))));
+      near=max(near,max(bare,.55*nearBy));
+    }
+    vec2 q=p/max(.3,furFlower2.z);
+    float spot=.65*furBloomNoise(q+vec2(17.3,-4.1))+.35*furBloomNoise(q*2.3+vec2(-3.7,9.2));
+    spot+=.5*furFlower2.y*(near-.35);
+    chance*=mix(1.,2.6*smoothstep(.5,.64,spot),furFlower2.x);
+    return chance*mix(1.,.06+2.3*near,furFlower2.y);
+  }
+`,Be=`
+  vec2 furWarp(vec2 root,float size){return root/size+.22*sin(root.yx*(2.7/size)+vec2(1.3,4.1));}
+  vec2 furMiddle(vec2 id,vec4 clump){return id+.5+(clump.xy-.5)*.8;}
+  struct FurClump{float away;vec2 middle;vec4 own;}; // how far (squared), where, and its four random numbers
+  void furSquare(vec2 id,vec2 cp,inout FurClump first,inout FurClump second,inout FurClump third){
+    vec4 own=furHash(id,5u);
+    vec2 middle=furMiddle(id,own), o=middle-cp;
+    float away=dot(o,o);
+    if(away<first.away){third=second;second=first;first=FurClump(away,middle,own);}
+    else if(away<second.away){third=second;second=FurClump(away,middle,own);}
+    else if(away<third.away)third=FurClump(away,middle,own);
+  }
+`,Ve=2,He=13,Ue=6,We=16;function Ge(e){return`
+  float furCover=0.;
+  vec2 furSide=vec2(0.);
+  if(furLen<.012&&furClump2.y<1.5)discard;
+  {
+    // Two interleaved strand grids, so strands can be fat and round
+    // without squaring off at a cell edge.
+    float spacing=max(.005,furShape.y), size=max(.05,furClump.x), shells=max(1.,furShape2.z);
+    // Pixels per strand: far zooms blur the strands into a soft coat.
+    float px=1./max(length(fwidth(furRoot/spacing)),1e-4);
+    float detail=smoothstep(1.,3.2,px);
+    vec3 toEye=isOrthographic?vec3(viewMatrix[0].z,viewMatrix[1].z,viewMatrix[2].z):vViewPosition*mat3(viewMatrix);
+    // How many layers this one stands for, itself the uppermost.
+    float count=min(furClump2.y,floor(furH*shells+.5));
+    vec2 uvRoot=furRoot/vec2(${X}.,${Z}.);
+    here=vec3(furRoot+furLeans*furH*furH,rootY+furRises*furH).xzy;
+    vec4 fur=texture2D(furMap,uvRoot);
+    float green=furGreen(uvRoot);
+    // The layers under it lie a little further along the line of sight. The way there is worked out for the lowest and
+    // for the one halfway, and those between lie on a curve through them. Where the coat falls away so steeply that they
+    // don't (turns), each layer is worked out by itself.
+    float lowest=furH-(count-1.)/shells, thick=smoothstep(0.,.6,fur.r*green), thickLow=thick;
+    vec4 stands=vec4(furLeans,furRises,furLen), standsLow=stands;
+    vec2 low=furRoot, halfway=furRoot, bow=vec2(0.), across=vec2(0.), down=vec2(0.);
+    FurFlat lies=FurFlat(furRoot,stands,vec4(0.),vec4(0.));
+    vec3 mine=vec3(0.), other=mine;
+    float reach=.5;
+    bool edge=false, turns=false;
+    if(count>1.5){
+      furSight=toEye.xz/max(toEye.y,.2*length(toEye));
+      furFoot=furRoot+furLeans*furH*furH-furSight*furRises*furH;
+      // From change per pixel to change per block.
+      vec4 sx=dFdx(stands), sy=dFdy(stands);
+      vec2 rx=dFdx(furRoot), ry=dFdy(furRoot), rise=vec2(dFdx(rootY),dFdy(rootY));
+      float turned=rx.x*ry.y-rx.y*ry.x, faces;
+      if(abs(turned)>1e-12){across=vec2(ry.y,-rx.y)/turned;down=vec2(-ry.x,rx.x)/turned;}
+      furSlope=vec2(dot(rise,across),dot(rise,down));
+      lies.across=sx*across.x+sy*across.y;
+      lies.down=sx*down.x+sy*down.y;
+      low=furStep(lies,lowest,faces);
+      halfway=furStep(lies,.5*(furH+lowest),faces);
+      bow=4.*halfway-2.*(furRoot+low);
+      vec2 uv=low/vec2(${X}.,${Z}.);
+      vec4 there=textureLod(furMap,uv,0.);
+      thickLow=smoothstep(0.,.6,there.r*furGreen(uv));
+      // An edge is near, where the shelf and with it the layer ends.
+      edge=abs(there.a*255.-1.-(rootY-.004)*${8 .toFixed(1)})>1.5;
+      mine=furTriangle(furInside);
+      other=furTriangle(low);
+      if(other!=mine&&furShelf(other)){
+        vec2 straight=low;
+        FurFlat next=furRead(other);
+        low=furStep(next,lowest,faces);
+        standsLow=furStands(next,low);
+        straight-=low;
+        // Not there to be met: the coat falls away before the line of sight gets down to it.
+        if(faces<.01||furTriangle(low)!=other)reach=0.;
+        turns=reach<.1||dot(straight,straight)>4e-4;
+      }else standsLow=furStands(lies,low);
+      if(!turns&&max(furLen,standsLow.w)<.012)discard;
+    }
+    // Strands gather in clumps (nearest of a jittered grid). A clump leans
+    // its own way, its tips draw in toward its middle, and a dark parting
+    // opens between clumps toward the top: the coat reads as soft tufts.
+    // The three nearest are looked for once, from the middle of the layers: two of them are any layer's nearest.
+    vec2 cp=furWarp(turns?mix(furRoot,low,reach):halfway,size);
+    vec2 ci=floor(cp);
+    FurClump first=FurClump(8.,ci,vec4(0.)), second=first, third=first;
+    // The four squares around the pixel first. A middle sits up to .4 off its
+    // square's own, so the far five can't come nearer than this gap: they are
+    // searched only where they could still change the three nearest.
+    vec2 cf=cp-ci, toward=vec2(cf.x<.5?-1.:1.,cf.y<.5?-1.:1.);
+    for(int j=0;j<=1;j++)for(int i=0;i<=1;i++)furSquare(ci+vec2(i,j)*toward,cp,first,second,third);
+    vec2 gap=max(cf,1.-cf)+.099;
+    float far=min(gap.x,gap.y);
+    if(far*far<third.away)for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++)if(i<0||j<0)furSquare(ci+vec2(i,j)*toward,cp,first,second,third);
+    // Near a liquid, every pixel of the coat stays under its surface, bar
+    // the few clumps that peek out of the shallows.
+    float under=1e3;
+    bool peek=false;
+    if(furWet>.001){
+      float gw=(rootY-.004)*2.;
+      vec3 goo=furLiquid(flood,halfway,gw), pool=furLiquid(furPool,halfway,gw);
+      float depth=max(goo.y,pool.y)/2.;
+      peek=depth<.16;
+      if(max(goo.x,pool.x)>.98)under=max(0.,depth*.85-.0015);
+    }
+    float bulk=.5*furShape.z*mix(1.7,1.,detail);
+    // Dark in the depth of the coat, lighter and a touch warmer at the tips.
+    float contrast=mix(.45,1.,detail);
+    vec3 warm=vec3(1.+.09*furColour.z,1.+.05*furColour.z,1.-.16*furColour.z);
+    // Flowers (D415): a few strands end in a small flower head, drawn as a
+    // five-petal disc in the top layers of the coat, so it leans and sways
+    // with the strands. One spot per square; whole drifts bloom together,
+    // in one colour with a few strays. None where the coat is trimmed.
+    bool blooms=furFlower.x>0.&&furLen>.6*furShape.x&&green>.5;
+    float band=max(.05,1.3/shells);
+    // Where the grass ends, strands thin out to nothing in a quarter of a block. Each layer looks that up for itself, or
+    // the tips of some that aren't there hang loose past a shelf's edge.
+    bool thins=min(thick,thickLow)<1.;
+
+    // Down the line of sight, layer by layer, until the pixel is covered.
+    vec3 strands=vec3(0.), petals=vec3(0.);
+    vec2 grows=vec2(0.);
+    float shown=0., high=0.;
+    FurFlat on=lies;
+    vec3 there=mine;
+    for(int s=0;s<${We};s++){
+      float below=float(s);
+      if(below>=count)break;
+      float h=furH-below/shells, way=below/max(count-1.,1.);
+      vec2 at=mix(furRoot,low,way)+bow*(way*(1.-way));
+      vec4 pose=mix(stands,standsLow,way);
+      if(turns&&s>0){
+        // On the triangle where the layer above was met, or on the one or two the way leads on to, or not there to be
+        // met. What is met far from here lies behind the fall: the drawn layer is seen there by itself.
+        FurFlat onto=on;
+        vec3 next=there;
+        bool met=false;
+        for(int k=0;k<3;k++){
+          float faces;
+          at=furStep(onto,h,faces);
+          vec3 to=furTriangle(at);
+          met=faces>.01&&to==next;
+          if(met||faces<.01)break;
+          if(!furShelf(to))break;
+          next=to;
+          onto=furRead(to);
+        }
+        vec2 far=at-furRoot;
+        if(!met||dot(far,far)>.2)continue;
+        on=onto;
+        there=next;
+        pose=furStands(on,at);
+      }
+      float len=pose.w;
+      if(len<.012)continue;
+      // By an edge, only what grows on the drawn layer's own shelf. (Direct3D works out both sides of an && or an ||: what
+      // reads a texture is asked for in an if of its own.)
+      if(edge){if(!furShelf(furTriangle(at)))continue;}
+      vec2 warped=furWarp(at,size), to1=first.middle-warped, to2=second.middle-warped, to3=third.middle-warped;
+      float r1=length(to1), r2=length(to2), r3=length(to3);
+      FurClump near=first;
+      vec2 toCentre=to1;
+      if(r2<r1){near=second;toCentre=to2;float r=r1;r1=r2;r2=r;}
+      if(r3<r1){near=third;toCentre=to3;r2=r1;r1=r3;}
+      else r2=min(r2,r3);
+      bool inBloom=blooms&&h>1.-1.6*band;
+      vec4 clump=near.own;
+      float clumpTop=1.-furClump.w*clump.x;
+      if(h>clumpTop&&!inBloom||h*len>under&&!(peek&&clump.y<furTrim.y))continue;
+      float seam=(r2-r1)*size;
+      float pull=furClump.y*h;
+      vec2 root=at-toCentre*size*pull/(1.-pull)-(clump.zw-.5)*2.*furClump2.x*len*h*h;
+      vec2 cell=root/spacing;
+      float open=mix(1.,smoothstep(0.,.07,seam),furClump.z*h);
+      if(thins){
+        vec2 uv=at/vec2(${X}.,${Z}.);
+        thick=smoothstep(0.,.6,textureLod(furMap,uv,0.).r*furGreen(uv));
+      }
+      float best=-1., d=1., wide=1.;
+      vec2 off=vec2(0.);
+      vec4 seed=vec4(0.);
+      for(int k=0;k<2;k++){
+        vec2 c=cell+(k==1?vec2(.5):vec2(0.));
+        vec4 q=furHash(floor(c),k==1?3u:1u);
+        // Single strand lengths vary; a short one's tip sits low in the coat.
+        float top=(1.-furShape2.x*q.z*q.z)*clumpTop;
+        if(h>top)continue;
+        float along=h/top;
+        // Pointed blade or round tuft, then a little curl near the tip.
+        float width=mix(1.-along,sqrt(max(0.,1.-along*along)),furShape.w);
+        float radius=bulk*thick*width*(.8+.4*q.w)*open;
+        vec2 centre=(q.xy-.5)*.36+(fract(q.zw*7.31)-.5)*.5*along*along;
+        vec2 o=fract(c)-.5-centre;
+        float r=dot(o,o)/max(radius*radius,1e-5);
+        if(r<1.&&along>best){best=along;seed=q;d=r;wide=radius;off=o/max(radius,1e-3);}
+      }
+      vec3 petal=vec3(0.);
+      bool flower=false;
+      if(inBloom){
+        float grid=max(.08,furFlower.z);
+        vec2 fp=at/grid, fi=floor(fp);
+        vec4 fq=furHash(fi,9u);
+        // On top of the coat: lower down, the fluffy strands around hide it.
+        float head=1.-.5*band*fq.w;
+        vec2 fo=(fract(fp)-.5-(fq.yz-.5)*.45)*grid/max(.005,.5*furFlower.y);
+        float r=length(fo);
+        if(h<=head&&h>head-band&&r<1.){
+          float rim=.62+.38*cos(5.*atan(fo.y,fo.x)+6.2832*fq.w);
+          rim*=mix(.75,1.,(h-head+band)/band);
+          // Whether the meadow blooms here takes the most work, so only what a petal would cover asks.
+          if(r<rim){if(fq.x<furFlower.x*furBloom((fi+.5)*grid)){
+            flower=true;
+            // Soft petal edges, like the strands' (the cover below).
+            best=1.;
+            off=vec2(0.);
+            d=(r/rim)*(r/rim);
+            wide=.5*furFlower.y*rim/spacing;
+            vec4 kind=furHash(floor(fi/6.),11u);
+            float pick=fq.y<.8?kind.x:fq.z;
+            petal=pick<.4?vec3(.93,.91,.84):pick<.65?vec3(.96,.78,.22):pick<.85?vec3(.95,.5,.18):vec3(.74,.62,.93);
+            petal=mix(petal,vec3(.95,.72,.12),step(r,.28)*step(.4,pick));
+            petal=mix(petal,vec3(.6,.4,.1),step(r,.24)*step(pick,.4));
+            petal*=.9+.2*r;
+          }}
+        }
+      }
+      if(best<0.)continue;
+      // Soft strand edges (glossary: alpha to coverage): the last pixel of a
+      // strand's edge is partly covered, so the MSAA target blends it with
+      // what is behind instead of a hard cut-out that crawls in the wind. Far
+      // zooms, where strands blur into a coat, keep their solid look.
+      float cover=mix(1.,clamp((1.-sqrt(d))*wide*px*2.,0.,1.),detail);
+      // A sample the layers above have covered is theirs.
+      float share=max(0.,furSamples(cover)-furSamples(furCover))+.001*max(0.,cover-furCover);
+      if(share<=0.)continue;
+      furCover=max(furCover,cover);
+      shown+=share;
+      furHit+=share*h;
+      high+=share*h*pose.z;
+      grows+=share*at;
+      furSide+=share*off*.75*sqrt(max(0.,1.-d));
+      if(flower)petals+=share*petal;
+      else{
+        // The shade deep in the coat is lit by sky, so it cools as it darkens.
+        float deep=furColour.x*contrast*(1.-pow(h,.85));
+        vec3 col=(1.-deep)*mix(vec3(1.),vec3(.86,1.,1.12),deep);
+        float tip=smoothstep(.45,1.,best)*smoothstep(.25,.9,h);
+        col=mix(col,col*(1.+furColour.y)*warm,tip*contrast);
+        col*=1.+furColour.w*((seed.w*2.-1.)*contrast+.6*(clump.y*2.-1.));
+        // The gusts' sheen on bent tips.
+        col*=1.+furWind2.z*furGust*smoothstep(.35,1.,h);
+        strands+=share*col;
+      }
+      if(furSamples(furCover)>=1.)break;
+    }
+    if(shown<=0.)discard;
+    furHit/=shown;
+    grows/=shown;
+    // What the drawn layer's corners tell, at the root of what shows.
+    vec2 aside=grows-furRoot, bend=furBend;
+    vec3 contact=contactLight;
+    if(count>1.5){
+      aside=clamp(aside,-.3,.3);
+      vec2 on=vec2(dot(aside,vec2(across.x,down.x)),dot(aside,vec2(across.y,down.y)));
+      bend+=dFdx(furBend)*on.x+dFdy(furBend)*on.y;
+      contact+=dFdx(contactLight)*on.x+dFdy(contactLight)*on.y;
+      furOn=vec4(furSight.x,1.,furSight.y,0.)*((high/shown-furRises*furH+dot(furSlope,grows-furRoot))*2.);
+    }
+    furSide=furSide/shown+.55*bend*furHit;
+    vec3 ground=${e};
+    if(albedoReady>.5){
+      // The ground under what shows: the drawn layer's own root can lie in a pond beside it.
+      vec2 uv=grows/vec2(${X}.,${Z}.);
+      vec3 baked=textureLod(grassAlbedo,vec2(uv.x,1.-uv.y),0.).rgb;
+      ground=baked*baked;
+    }
+    vec3 col=ground*strands/shown;
+    // Broad drifts.
+    col*=mix(vec3(1.),vec3(1.1,1.09,.9),furTint.w*(fur.b*2.-1.));
+    // Whole-coat grade: hue turn round the grey axis, saturation, brightness.
+    float turn=furTint.x, ct=cos(turn), st=sin(turn);
+    vec3 axis=vec3(.57735);
+    col=col*ct+cross(axis,col)*st+axis*dot(axis,col)*(1.-ct);
+    float luma=dot(col,vec3(.2126,.7152,.0722));
+    col=max(vec3(0.),mix(vec3(luma),col,furTint.y))*furTint.z;
+    diffuseColor.rgb=(col+petals/shown)*contact;
+    diffuseColor.a=furCover;
+  }
+`}var Ke=`
+  uniform sampler2D grassAlbedo;
+  uniform float albedoReady, furPaintMask;
+  float furGreen(vec2 uvRoot){
+    if(furPaintMask<.5||albedoReady<.5)return 1.;
+    vec3 c=textureLod(grassAlbedo,vec2(uvRoot.x,1.-uvRoot.y),0.).rgb;
+    return smoothstep(.015,.07,c.g-max(c.r,c.b));
+  }
+`,qe=`
+  uniform sampler2D furPose;
+  uniform float furPitch; // the mesh's squares to a block
+  // Where the line of sight comes down to the ground, its way on for a block down, and how the ground rises there.
+  vec2 furFoot, furSight, furSlope;
+  // How the coat stands at a root: its lean at the tips, its rise and its length, flat across each triangle of its mesh
+  // as in the layers that are drawn. A pixel knows how the triangle lies that it is on, the corners of another are read
+  // when the walk comes to it.
+  struct FurFlat{vec2 from;vec4 there,across,down;}; // at one root on it, and how it changes per block
+  vec3 furTriangle(vec2 root){
+    vec2 p=root*furPitch, square=floor(p);
+    return vec3(square,step(1.,p.x-square.x+p.y-square.y));
+  }
+  FurFlat furRead(vec3 triangle){
+    float half2=triangle.z;
+    ivec2 i=ivec2(triangle.xy);
+    vec4 corner=texelFetch(furPose,i+ivec2(half2),0), right=texelFetch(furPose,i+ivec2(1,0),0), below=texelFetch(furPose,i+ivec2(0,1),0);
+    return FurFlat((triangle.xy+half2)/furPitch,corner,(half2>.5?corner-below:right-corner)*furPitch,(half2>.5?corner-right:below-corner)*furPitch);
+  }
+  // Whether a triangle is on the same shelf as the pixel.
+  bool furShelf(vec3 triangle){
+    return abs(texelFetch(furMap,ivec2(triangle.xy)*2,0).a*255.-1.-(rootY-.004)*${8 .toFixed(1)})<1.5;
+  }
+  vec4 furStands(FurFlat on,vec2 at){return on.there+on.across*(at.x-on.from.x)+on.down*(at.y-on.from.y);}
+  // Where the line of sight comes to the layer at height h, on the plane of a triangle. That is flat, so it is one step.
+  // faces: how much of it is turned to the eye there, nothing or less if it is turned away.
+  vec2 furStep(FurFlat on,float h,out float faces){
+    vec2 off=on.from+on.there.xy*h*h-furSight*(dot(furSlope,on.from-furRoot)+on.there.z*h)-furFoot, up=furSlope+h*vec2(on.across.z,on.down.z);
+    vec2 a=vec2(1.,0.)+h*h*on.across.xy-furSight*up.x, b=vec2(0.,1.)+h*h*on.down.xy-furSight*up.y;
+    faces=a.x*b.y-b.x*a.y;
+    return on.from-vec2(b.y*off.x-b.x*off.y,a.x*off.y-a.y*off.x)/max(faces,.01);
+  }
+  // The point that was drawn. The ink of plans and ranges goes there: it asks how fast its place changes from pixel to
+  // pixel, and what shows jumps up and down between two of them.
+  vec3 here=vec3(0.);
+  float furHit=0.;
+  // From the point that was drawn to what shows, in the world.
+  vec4 furOn=vec4(0.);
+  // How many of the picture's samples so much cover takes.
+  float furSamples(float cover){return floor(cover*2.+.5)*.5;}
+`,Je=`
+  #include <dithering_fragment>
+  {
+    float z=dot(vec3(viewMatrix[0].z,viewMatrix[1].z,viewMatrix[2].z),furOn.xyz)-vViewPosition.z;
+    vec2 clip=vec2(projectionMatrix[2].z,projectionMatrix[2].w)*z+vec2(projectionMatrix[3].z,projectionMatrix[3].w);
+    gl_FragDepth=max(gl_FragCoord.z,.5*clip.x/clip.y+.5);
+  }
+`,Ye=`
+  #include <project_vertex>
+  float within=.5*(min(furClump2.y,top)-1.)/shells;
+  if(within>0.){
+    vec3 away=isOrthographic?vec3(0.,0.,-1.):normalize(mvPosition.xyz);
+    vec4 further=projectionMatrix*vec4(mvPosition.xyz+away*(within*furRises*2./max(.2,-dot(away,viewMatrix[1].xyz))),1.);
+    gl_Position.z=further.z/further.w*gl_Position.w;
+  }
+`,Xe=`
+  uniform float furGlow;
+  float furThrough(vec3 n,vec3 toLight,vec3 toEye){
+    float back=.5*max(0.,-dot(n,toLight))+pow(max(0.,dot(-toEye,toLight)),4.);
+    return furGlow*back*smoothstep(.3,1.,furHit);
+  }
+`,Ze=e.lights_physical_pars_fragment.replace(`reflectedLight.directDiffuse += irradiance * diffuseBRDF * ( 1.0 - F );`,`reflectedLight.directDiffuse += ( irradiance * ( 1.0 - F ) + furThrough( geometryNormal, directLight.direction, geometryViewDir ) * directLight.color ) * diffuseBRDF;`),Qe=`
+  #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+    vec4 furSun[ NUM_DIR_LIGHT_SHADOWS ];
+    for ( int k = 0; k < NUM_DIR_LIGHT_SHADOWS; k ++ ) furSun[ k ] = vDirectionalShadowCoord[ k ] + directionalShadowMatrix[ k ] * furOn;
+    #define vDirectionalShadowCoord furSun
+  #endif
+  #include <lights_fragment_begin>
+  #undef vDirectionalShadowCoord
+`,$e=`
+  #include <shadowmap_pars_fragment>
+  #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+    uniform mat4 directionalShadowMatrix[ NUM_DIR_LIGHT_SHADOWS ];
+  #endif
+`,et=`
+  #include <normal_fragment_begin>
+  {
+    vec3 n=normalize(vec3(furSide.x,1.,furSide.y));
+    n=normalize(mix(n,vec3(0.,1.,0.),furShape2.w));
+    normal=normalize((viewMatrix*vec4(n,0.)).xyz);
+  }
+`,tt=new h(new Uint8Array([255,255,255,255]),1,1);tt.needsUpdate=!0;var nt=new h(new Uint8Array([128,128,0,255]),1,1);nt.needsUpdate=!0;var rt=(e,t)=>({...Ae,furMap:{value:e},furSpill:{value:t.spill??nt},furNooks:{value:t.nooks??tt},furPaintMask:{value:+!!t.paintMask},pads:{value:t.pads},uDamp:t.damp,flood:t.flood,floodTime:t.floodTime,furPool:t.pool,furClock:t.clock,grassAlbedo:{value:t.albedo?.texture??null},albedoReady:t.albedo?.ready??{value:0}}),it=Fe+Ke+B+Ie+Le+`uniform sampler2D pads, uDamp, furSpill; uniform float furClock;
+`;function at(e,t,n=`vec3(.16,.29,.07)`){let r=new v({roughness:.88,metalness:0});return r.alphaToCoverage=!0,r.name=`Meadow / fur`,r.customProgramCacheKey=()=>r.name,r.onBeforeCompile=(r,i)=>{let a=_e(i?.getContext());if(Object.assign(r.uniforms,rt(e,t),t.pose),r.vertexShader=it+r.vertexShader.replace(`#include <beginnormal_vertex>`,`vec3 objectNormal=vec3(0.,1.,0.);`).replace(`#include <begin_vertex>`,Re).replace(`#include <project_vertex>`,a?`#include <project_vertex>`:Ye),!Ze.includes(`furThrough`))throw Error(`Fur: unexpected direct light chunk`);r.fragmentShader=a+Fe+Ke+Be+qe+Xe+ze+`uniform sampler2D flood;
+uniform mat4 projectionMatrix;
+`+Ie+r.fragmentShader.replace(`#include <lights_physical_pars_fragment>`,Ze).replace(`#include <color_fragment>`,Ge(n)).replace(`#include <normal_fragment_begin>`,et).replace(`#include <shadowmap_pars_fragment>`,$e).replace(`#include <lights_fragment_begin>`,Qe).replace(`#include <dithering_fragment>`,a?Je:`#include <dithering_fragment>`),ie(r,t.damp,X,Z),E(r,!0,!0)},r}var ot=class{reads;target;scene=new p;corners=new _;paint;frame=-1;constructor(e,t,o=2){let s=X*o+1,c=Z*o+1;this.target=new f(s,c,{type:l,minFilter:u,magFilter:u,depthBuffer:!1,generateMipmaps:!1}),this.target.texture.name=`Meadow / fur pose`,this.reads={furPose:{value:this.target.texture},furPitch:{value:o}};let d=e.chunks.map(e=>e.attributes.position.array),p=new Float32Array(d.reduce((e,t)=>e+t.length,0)),m=0;for(let e of d)p.set(e,m),m+=e.length;this.corners.setAttribute(`position`,new n(p,3)),this.paint=new r({name:`Meadow / fur pose`,glslVersion:a,uniforms:t,blending:0,depthTest:!1,depthWrite:!1,vertexShader:`
+        precision highp float;
+        precision highp int;
+        #define varying out
+        #define texture2D texture
+        in vec3 position;
+        ${it}
+        void main(){
+          ${Re}
+          gl_Position=vec4((position.xz*${o.toFixed(1)}+.5)/vec2(${s}.,${c}.)*2.-1.,0.,1.);
+          gl_PointSize=1.;
+        }`,fragmentShader:`
+        precision highp float;
+        in vec2 furLeans;
+        in float furRises, furLen;
+        out vec4 pose;
+        void main(){pose=vec4(furLeans,furRises,furLen);}`});let h=new i(this.corners,this.paint);h.frustumCulled=!1,this.scene.add(h)}draw(e,t){let{render:n}=e.info;if(n.frame===this.frame)return;let r=e.getRenderTarget(),{autoClear:i}=e;e.autoClear=!1,e.setRenderTarget(this.target),e.render(this.scene,t),e.setRenderTarget(r),e.autoClear=i,this.frame=n.frame}dispose(){this.target.dispose(),this.corners.dispose(),this.paint.dispose()}};function st(e,t=je.shells){let n=$(t,Q(4,Te(t*.4)));return Te(n+(t-n)*ye(.025,.11,e))}var ct=Number(new URLSearchParams(globalThis.location?.search??``).get(`furdraws`));function lt(e,t,n=ct){return Q(1,n?$(We,Math.ceil(e/n)):$(t?He:Ue,Math.ceil(e/Ve)))}export{R as _,je as a,st as c,Ae as d,Se as f,me as g,fe as h,Pe as i,Me as l,_e as m,ot as n,at as o,B as p,Ne as r,rt as s,ke as t,lt as u,re as v,ie as y};
