@@ -1,5 +1,5 @@
 //# allFunctionsCalledOnLoad
-import{Dt as e,U as t,ct as n,ir as r,sn as i,ta as a}from"./three.core-DYovrwfO.js";import{t as o}from"./palette-LuVf7wpx.js";var{water:s}=o,c=()=>({core:{value:new t(s.core)},body:{value:new t(s.body)},rim:{value:new t(s.rim)},clock:{value:0}}),l={mouth:.169,spread:.217,speed:.88,crest:.21,echo:.1};function u(e,t){let n=e-t*l.speed,r=Math.max(0,Math.sin(n*15+.72*Math.sin(n*9)))**4,i=Math.max(0,Math.cos(n*29+1.6))**4;return(l.mouth+l.spread*e**1.55)*(1+(l.crest*r+l.echo*i)*Math.sqrt(e))}function d(){return new a({uniforms:c(),transparent:!0,depthWrite:!1,vertexShader:`
+import{Dt as e,U as t,ct as n,ir as r,sn as i,ta as a}from"./three.core-DYovrwfO.js";import{t as o}from"./palette-B0CcVm9A.js";var{water:s}=o,c=()=>({core:{value:new t(s.core)},body:{value:new t(s.body)},rim:{value:new t(s.rim)},clock:{value:0}}),l={mouth:.169,spread:.217,speed:.88,crest:.21,echo:.1};function u(e,t){let n=e-t*l.speed,r=Math.max(0,Math.sin(n*15+.72*Math.sin(n*9)))**4,i=Math.max(0,Math.cos(n*29+1.6))**4;return(l.mouth+l.spread*e**1.55)*(1+(l.crest*r+l.echo*i)*Math.sqrt(e))}function d(){return new a({uniforms:c(),transparent:!0,depthWrite:!1,vertexShader:`
       varying vec2 tube;
       varying vec3 eye;
       void main(){
