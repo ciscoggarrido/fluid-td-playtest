@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{a as e,o as t}from"./headquarters-CTFghMrd.js";var n=.5,r=1.4,i=1,a=n;function o(e){i=e?r:1,a=n*i}var s,c=!1;function l(n,r,i=!1,a,l=!1,u=!1){if(c||s)throw Error(`Quarry has already selected a level.`);o(!!n.sculpt&&!i||u),t(e(n)),s={level:n,scene:r,stockPace:i,...a?{runoff:a}:{},...l?{tutorial:!0}:{},...u?{currentPlaytest:!0}:{}}}var u=()=>s?.level;function d(){return c=!0,s}export{a,n as i,d as n,i as o,l as r,r as s,u as t};
