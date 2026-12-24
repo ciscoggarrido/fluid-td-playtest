@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+var e=`goo-skin`;function t(t=typeof location==`object`?location.search:``){let n=new URLSearchParams(t).get(`skin`),r=null;try{n!==null&&sessionStorage.setItem(e,n),r=sessionStorage.getItem(e)}catch{}return(n??r)!==`off`}export{t};

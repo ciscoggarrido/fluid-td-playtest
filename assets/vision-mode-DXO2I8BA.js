@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+var e=`:indigo-node-lab`,t=()=>typeof location<`u`&&new URLSearchParams(location.search).get(`indigoNode`)!==`0`;function n(e=globalThis.location?.search??``){return new URLSearchParams(e).get(`vision`)!==`off`}var r=`:vision-off`;export{t as i,n,e as r,r as t};

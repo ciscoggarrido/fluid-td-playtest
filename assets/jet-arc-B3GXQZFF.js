@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+var e=.45;function t(t,n,r,i,a=!1){let o=Math.min(1,Math.max(0,(r-.8)/7.2)),s=o*o*(3-2*o),c=i?a?.065+.095*s:.115:a?.09+.14*s:.18,l=t+(n-t)*e,u=Math.max(t,n)+r*c,d=Math.min(1,r);return l+(u-l)*d}function n(n,r,i,a){return Math.atan2(t(n,r,i,a,!0)-n,i*e)}export{t as n,n as r,e as t};
