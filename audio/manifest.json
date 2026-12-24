@@ -1878,6 +1878,30 @@
    "seconds": 2.86,
    "stereo": false,
    "made": "tools/audio/gate_intake.py"
+  },
+  "hub.bells": {
+   "file": "hub.bells.mp3",
+   "kind": "one",
+   "role": "ui",
+   "bus": "ui",
+   "slice": 2,
+   "variants": [
+    [
+     0.12,
+     1.584
+    ],
+    [
+     1.824,
+     1.55
+    ],
+    [
+     3.494,
+     1.765
+    ]
+   ],
+   "seconds": 1.584,
+   "stereo": false,
+   "made": "tools/audio/hub_shop.py"
   }
  }
 }
