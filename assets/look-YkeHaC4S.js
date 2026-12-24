@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{c as e}from"./graphics-settings-BKUF9xcU.js";import{a as t}from"./tokens-CHl0_BOc.js";function n(n=.9,r=1.2){let i=document.documentElement;i.classList.add(`skin`);for(let[e,n]of t())i.style.setProperty(e,n);let a=e(void 0,location.search),o=matchMedia(`(prefers-reduced-motion: reduce)`).matches;i.toggleAttribute(`data-skin-plain`,o||a.shadows===`low`||a.grass===`simple`);let s=()=>i.style.setProperty(`--k`,Math.max(n,Math.min(r,innerWidth/1600,innerHeight/900)).toFixed(3));return s(),addEventListener(`resize`,s),{still:o}}export{n as t};
