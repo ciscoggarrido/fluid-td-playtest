@@ -1830,6 +1830,54 @@
    ],
    "seconds": 12,
    "stereo": true
+  },
+  "gate.take": {
+   "file": "gate.take.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "machine",
+   "slice": 2,
+   "variants": [
+    [
+     0.0,
+     1.1
+    ],
+    [
+     1.1,
+     1.1
+    ],
+    [
+     2.2,
+     1.1
+    ],
+    [
+     3.3,
+     1.1
+    ],
+    [
+     4.4,
+     1.1
+    ]
+   ],
+   "seconds": 5.5,
+   "stereo": false,
+   "made": "tools/audio/gate_intake.py"
+  },
+  "gate.cell": {
+   "file": "gate.cell.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "machine",
+   "slice": 2,
+   "variants": [
+    [
+     0.0,
+     2.86
+    ]
+   ],
+   "seconds": 2.86,
+   "stereo": false,
+   "made": "tools/audio/gate_intake.py"
   }
  }
 }
