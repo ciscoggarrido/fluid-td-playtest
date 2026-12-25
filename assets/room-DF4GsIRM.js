@@ -1,5 +1,5 @@
 //# allFunctionsCalledOnLoad
-import{$r as e,Ja as t,Rn as n,Rt as r,_r as i,ft as a,in as o,io as s,no as c,ro as l,tr as ee}from"./three.core-DYovrwfO.js";import"./surface-BFOvAo-e.js";import"./world-2_7wA9As.js";import{d as u,f as d,i as f,l as p,n as m,r as h,s as g}from"./coverage-DxgCS5EY.js";import{S as _}from"./network-DZusqOJj.js";var v={},y=`
+import{$r as e,Ja as t,Rn as n,Rt as r,_r as i,ft as a,in as o,io as s,no as c,ro as l,tr as ee}from"./three.core-DYovrwfO.js";import"./surface-BFOvAo-e.js";import"./world-2_7wA9As.js";import{c as u,d,i as f,n as p,o as m,r as h,u as g}from"./coverage-BTVJJKN3.js";import{S as _}from"./network-7tED13o1.js";var v={},y=`
 const float rangeTau=6.28318530718;
 
 // An ornament is made of strokes of light and beads. Each kind only says where its own are, and one piece of code draws
@@ -59,26 +59,25 @@ vec3 rangeLight(vec3 ground,vec3 hue,float light){
   vec3 highlight=mix(hue,vec3(1.53,1.72,1.68),.54*smoothstep(.35,1.08,light));
   return mix(ground,highlight,clamp(light,0.,1.));
 }
-`,{smoothstep:te}=ee,b={mint:[.2,1.31,.92],sky:[.33,.86,1.48],primrose:[1.54,1.29,.33],coral:[1.38,.18,.124],gold:[1.72,1.02,.07],reach:[.14,1.36,.7]},ne={rangeRim:{value:new s},rangeFill:{value:new s},rangeShade:{value:new c},rangeGrow:{value:new s},rangeGlint:{value:new s},rangeSweep:{value:new l(0,1,0)},crestAt:{value:new l},crestLight:{value:new l},rangeHue:{value:new l},crestHue:{value:new l}};function re({kind:e,shape:t}){let n=e===`shield`||e===`bulwark`,r=e===`repair`,i=n||r?``:t.type;return{shield:n,field:r||i===`field`,roam:r||i===`roam`,spot:i===`spot`,cone:i===`cone`}}var ie=({shape:e})=>e.type===`cone`&&!e.locked?(e.turn??0)*_:0;function ae(e,t,n){let{shape:r}=t,i=t.reach/2,a=r.blind/2,o=(r.width??0)*_*.5,s=ie(t),{shield:c,field:l,roam:ee,spot:u,cone:d}=re(t),f=ee||c||u,p=e===`view`,m=e===`hover`,h=e===`invalid`,g=n>=0,v=g?1-(1-Math.min(1,n/.33))**3:1,y=ne,ae=p?`mint`:h?`coral`:c?`primrose`:l?`sky`:`reach`;if(y.rangeHue.value.fromArray(b[ae]),y.rangeRim.value.set(p?.036:m||f?.05:.065,p?1:m?1.4:1.5,p?.61:m?.6:.34,p?.87:1),y.rangeShade.value.set(p||m?0:.1,p?0:.6),y.rangeFill.value.set(p?.071:h?.08:m?0:u?.03:f?.04:d?.09:.05,h?.2:0,p||m||h?0:u?.1:f?.16:d?.34:.22,Math.max(.6,(i-a)*(d?.85:.45))),y.rangeGlint.value.set(0,0,0,h?Math.max(8,Math.floor(i*5)):0),y.rangeSweep.value.set(0,1,0),y.crestAt.value.setScalar(0),y.crestLight.value.setScalar(0),y.crestHue.value.fromArray(c?b.primrose:[.62,1.36,1.02]),g&&!h&&!p){let r=Math.min(5,2.6+t.reach/30),c=Math.max(0,n-.24)/r;if(!m||c<1){let e=c%1;[0,.13,.26].forEach((t,n)=>{let o=e/.885-t/r;o<0||o>1||(y.crestAt.value.setComponent(n,a+(i-a)*o),y.crestLight.value.setComponent(n,(1-o*.8)*[.8,.3,0][n]))}),y.rangeGlint.value.x=.32*(1-te(Math.abs(e-.885),0,.095))}m||(y.rangeGlint.value.y=.2,y.rangeGlint.value.z=.8975979*n%(2*Math.PI),s>0&&e===`selected`&&y.rangeSweep.value.set(Math.abs(n*s%(4*o)-2*o)-o,.38*o,.155/i))}y.rangeGrow.value.set(m?0:(1-v)*(i-a),m&&v<1?v:2,d&&!p&&!m&&!h?te(v,.65,1):0,Math.max(1.2,i/6))}var oe=128,x=64,se=-999,S=new Uint8Array(m*4),C=new Uint8Array(m*4),w=new a(S,f,h),T=0,E={value:0},D=new Float32Array(Math.ceil(m/x)*x*8),O=new a(D,128,D.length/x/8,e,r);for(let e of[w,O])e.minFilter=e.magFilter=i,e.generateMipmaps=!1,e.needsUpdate=!0;var k={idle:0,pylon:1,place:2,selected:3,hover:4,view:5,invalid:6},ce={value:0},le={value:0},A={value:0},j={value:0},M={value:new s(0,0,0,0)},N={value:new l},ue={value:new l},de={value:new c(12,0)},P={value:new l},F={value:new s(0,0,0,0)};function fe(e){e?F.value.set(e.x/2,e.z/2,e.radius,e.opacity):F.value.set(0,0,0,0)}var pe={deploymentRing:F,planVisible:ce,planField:{value:w},rangeAtlas:{value:O},rangeMode:le,rangeCount:A,rangeClock:j,rangeTarget:M,targetStatus:N,targetHue:ue,targetDots:de,gateLink:P,sightOn:E,...ne};function me(e){e?P.value.set(e.x/2,e.z/2,6):P.value.set(0,0,0)}var he=32,ge=.045;function _e(e,t=0,n=0,r=-1,i=!0,a=!1){M.value.set((e?.x??0)/2,(e?.z??0)/2,t/2,n/2),N.value.set(r,+i,+a),ue.value.fromArray(b[i?`mint`:`coral`]),de.value.set(Math.max(12,Math.floor(n/2*11)),+(n>0))}var I=`idle`,ve=``,L=!1,R=0,z=[],B,V=()=>!L&&(I===`place`||I===`selected`||I===`hover`);function ye(e,t){L=t,R=V()?R+e:0,j.value=V()?R:-1,z[0]&&ae(I,z[0],j.value)}function be(e){let t=!1;for(let n=0;n<m;n++){let r=4*n+3,i=S[r]&oe|e[n];S[r]!==i&&(S[r]=i,t=!0)}t&&(w.needsUpdate=!0)}var xe;function Se(e,t=``){if(E.value=e&&(I===`place`||I===`selected`||I===`hover`)?1:0,e&&E.value&&t!==xe){xe=t,T=0;for(let t=0;t<m;t++){let n=4*t+3;S[n]=S[n]&-129|(e[t]?oe:0),e[t]&&T++}w.needsUpdate=!0}}function Ce(e,t,n){H(e,[],n),Se(t,n)}function we(){return{on:E.value,tiles:E.value?T:0}}function H(e,t,n){E.value=0,(I!==e||ve!==n)&&(R=0),ve=n,I=e,z=t,ce.value=Number(e!==`idle`),le.value=k[e],A.value=t.length,ye(0,L)}function Te(){H(`idle`,[],``)}function Ee(e){B=void 0;let t=!1;for(let n=0;n<e.length;n+=4)(S[n]!==e[n]||S[n+1]!==e[n+1]||S[n+2]!==e[n+2])&&(S[n]=e[n],S[n+1]=e[n+1],S[n+2]=e[n+2],t=!0);t&&(w.needsUpdate=!0)}function De(e){H(`pylon`,[],``),Ee(e)}function Oe(e,t,n=``,r){if(!t.length){Te();return}H(e,t,n);let i=t[0].hidden;if(e===`place`&&r){le.value=k.pylon;for(let e=0;e<r.length;e+=4)C[e]=r[e],C[e+1]=r[e+1],C[e+2]=0;for(let e of i)C[e*4+2]=255;Ee(C)}else if(e!==`view`&&B!==i){B=i;for(let e=0;e<S.length;e+=4)S[e]=S[e+1]=S[e+2]=0;for(let e of i)S[e*4+2]=255;w.needsUpdate=!0}let a=0,o=!1,s=e=>{let t=Math.fround(e);D[a]!==t&&(D[a]=t,o=!0),a++};for(let n of t){let{x:t,z:r,reach:i,facing:a,shape:o}=n,{field:c,shield:l}=re(n);s(t/2),s(r/2),s(i/2),s(o.blind>0?o.blind/2:se),s(a),s((o.width??0)*_*.5),s(+(e===`view`&&c)),s(+(e===`view`&&l))}o&&(O.needsUpdate=!0)}function ke(){let e=A.value,{x:t,y:n,z:r,w:i}=M.value;return{planVisible:ce.value,mode:I,count:e,reduced:L,animated:V(),elapsed:R,target:I===`selected`&&r>0?{x:t*2,z:n*2,radius:r*2,hunt:i*2,reload:N.value.x}:null,ring:0,wash:I===`view`?e:0,focus:I===`selected`||I===`place`?e:0,blind:z.filter(e=>e.shape.blind>0).length,strong:0,hidden:z[0]?.hidden.length??0,outline:I===`hover`?e:0,field:z.filter(e=>e.shape.type===`field`).length,sight:we(),ranges:z.map(({kind:e,x:t,z:n,reach:r,facing:i,shape:a})=>({kind:e,x:t,z:n,reach:r,facing:i,blind:a.blind,width:a.width??0,turn:a.type===`cone`&&!a.locked?a.turn??0:0}))}}var Ae=k.pylon,je=`
-// The Pylons' forecast. claimed: what the ground is worth already. mark, on: the corner brackets, and whether it is ground.
-void paintPlan(inout vec3 turf, vec2 p, vec2 cell, vec2 f, vec2 seam, float claimed, float mark, float on){
-  const vec2 size=vec2(${f}.,${h}.);
-  vec2 at=(cell+.5)/size, next=(step(.5,f)*2.-1.)/size;
-  vec2 ink=textureLod(planField,at,0.).rg;
-  // The nearer tile of either side, and both hatches.
-  vec4 thin=1.-smoothstep(vec4(.055,.055,.035,.035),vec4(.105,.105,.115,.115),vec4(seam,abs(fract(vec2(p.x+p.y,p.x-p.y))-.5)));
-  vec2 lip=max(step(.2,ink-textureLod(planField,at+vec2(next.x,0.),0.).rg)*thin.x,
-               step(.2,ink-textureLod(planField,at+vec2(0.,next.y),0.).rg)*thin.y);
-  // Ground it would claim, by itself or as one of several; new ground, and where it overlaps.
-  vec4 is=step(vec4(.22,.8,.29,.60),ink.rrgg);
-  float stitch=lip.r*step(.24,fract((p.x+p.y)*2.8)), cross=.31*(1.-is.w)*thin.w, alone=.22*is.y*thin.w;
+`,{smoothstep:te}=ee,b={mint:[.2,1.31,.92],sky:[.33,.86,1.48],primrose:[1.54,1.29,.33],coral:[1.38,.18,.124],gold:[1.72,1.02,.07],reach:[.14,1.36,.7]},ne={rangeRim:{value:new s},rangeFill:{value:new l},rangeShade:{value:new c},rangeGrow:{value:new s},rangeGlint:{value:new s},rangeSweep:{value:new l(0,1,0)},crestAt:{value:new l},crestLight:{value:new l},rangeHue:{value:new l},crestHue:{value:new l}};function re({kind:e,shape:t}){let n=e===`shield`||e===`bulwark`,r=e===`repair`,i=n||r?``:t.type;return{shield:n,field:r||i===`field`,roam:r||i===`roam`,spot:i===`spot`,cone:i===`cone`}}var ie=({shape:e})=>e.type===`cone`&&!e.locked?(e.turn??0)*_:0;function ae(e,t,n){let{shape:r}=t,i=t.reach/2,a=r.blind/2,o=(r.width??0)*_*.5,s=ie(t),{shield:c,field:l,roam:ee,spot:u,cone:d}=re(t),f=ee||c||u,p=e===`view`,m=e===`hover`,h=e===`invalid`,g=n>=0,v=g?1-(1-Math.min(1,n/.33))**3:1,y=ne,ae=p?`mint`:h?`coral`:c?`primrose`:l?`sky`:`reach`;if(y.rangeHue.value.fromArray(b[ae]),y.rangeRim.value.set(p?.036:m||f?.05:.065,p?1:m?1.4:1.5,p?.61:m?.6:.34,p?.87:1),y.rangeShade.value.set(p||m?0:.1,p?0:.6),y.rangeFill.value.set(p?.071:h?.02:m?0:u?.03:f?.04:d?.09:.05,p||m?0:h?.16:u?.1:f?.16:d?.34:.22,Math.max(.6,(i-a)*(d?.85:.45))),y.rangeGlint.value.set(0,0,0,h?Math.max(8,Math.floor(i*5)):0),y.rangeSweep.value.set(0,1,0),y.crestAt.value.setScalar(0),y.crestLight.value.setScalar(0),y.crestHue.value.fromArray(c?b.primrose:[.62,1.36,1.02]),g&&!h&&!p){let r=Math.min(5,2.6+t.reach/30),c=Math.max(0,n-.24)/r;if(!m||c<1){let e=c%1;[0,.13,.26].forEach((t,n)=>{let o=e/.885-t/r;o<0||o>1||(y.crestAt.value.setComponent(n,a+(i-a)*o),y.crestLight.value.setComponent(n,(1-o*.8)*[.8,.3,0][n]))}),y.rangeGlint.value.x=.32*(1-te(Math.abs(e-.885),0,.095))}m||(y.rangeGlint.value.y=.2,y.rangeGlint.value.z=.8975979*n%(2*Math.PI),s>0&&e===`selected`&&y.rangeSweep.value.set(Math.abs(n*s%(4*o)-2*o)-o,.38*o,.155/i))}y.rangeGrow.value.set(m?0:(1-v)*(i-a),m&&v<1?v:2,d&&!p&&!m&&!h?te(v,.65,1):0,Math.max(1.2,i/6))}var oe=128,x=64,se=-999,S=new Uint8Array(p*4),C=new Uint8Array(p*4),w=new a(S,f,h),ce=0,T={value:0},E=new Float32Array(Math.ceil(p/x)*x*8),le=new a(E,128,E.length/x/8,e,r);for(let e of[w,le])e.minFilter=e.magFilter=i,e.generateMipmaps=!1,e.needsUpdate=!0;var D={idle:0,pylon:1,place:2,selected:3,hover:4,view:5,invalid:6},ue={value:0},de={value:0},fe={value:0},pe={value:0},me={value:new s(0,0,0,0)},he={value:new l},ge={value:new l},_e={value:new c(12,0)},ve={value:new l},ye={value:new s(0,0,0,0)};function be(e){e?ye.value.set(e.x/2,e.z/2,e.radius,e.opacity):ye.value.set(0,0,0,0)}var xe={deploymentRing:ye,planVisible:ue,planField:{value:w},rangeAtlas:{value:le},rangeMode:de,rangeCount:fe,rangeClock:pe,rangeTarget:me,targetStatus:he,targetHue:ge,targetDots:_e,gateLink:ve,sightOn:T,...ne};function Se(e){e?ve.value.set(e.x/2,e.z/2,6):ve.value.set(0,0,0)}var Ce=1.2;function we(e,t=0,n=0,r=-1,i=!0,a=!1){me.value.set((e?.x??0)/2,(e?.z??0)/2,t/2,n/2),he.value.set(r,+i,+a),ge.value.fromArray(b[i?`mint`:`coral`]),_e.value.set(Math.max(12,Math.floor(n/2*11)),+(n>0))}var O=`idle`,Te=``,k=!1,A=0,j=[],M,N=()=>!k&&(O===`place`||O===`selected`||O===`hover`);function Ee(e,t){k=t,A=N()?A+e:0,pe.value=N()?A:-1,j[0]&&ae(O,j[0],pe.value)}function De(e){let t=!1;for(let n=0;n<p;n++){let r=4*n+3,i=S[r]&oe|e[n];S[r]!==i&&(S[r]=i,t=!0)}t&&(w.needsUpdate=!0)}var Oe;function ke(e,t=``){if(T.value=e&&(O===`place`||O===`selected`||O===`hover`)?1:0,e&&T.value&&t!==Oe){Oe=t,ce=0;for(let t=0;t<p;t++){let n=4*t+3;S[n]=S[n]&-129|(e[t]?oe:0),e[t]&&ce++}w.needsUpdate=!0}}function Ae(e,t,n){P(e,[],n),ke(t,n)}function je(){return{on:T.value,tiles:T.value?ce:0}}function P(e,t,n){T.value=0,(O!==e||Te!==n)&&(A=0),Te=n,O=e,j=t,ue.value=Number(e!==`idle`),de.value=D[e],fe.value=t.length,Ee(0,k)}function Me(){P(`idle`,[],``)}function Ne(e){M=void 0;let t=!1;for(let n=0;n<e.length;n+=4)(S[n]!==e[n]||S[n+1]!==e[n+1]||S[n+2]!==e[n+2])&&(S[n]=e[n],S[n+1]=e[n+1],S[n+2]=e[n+2],t=!0);t&&(w.needsUpdate=!0)}function Pe(e){P(`pylon`,[],``),Ne(e)}function Fe(e,t,n=``,r){if(!t.length){Me();return}P(e,t,n);let i=t[0].hidden;if(e===`place`&&r){de.value=D.pylon;for(let e=0;e<r.length;e+=4)C[e]=r[e],C[e+1]=r[e+1],C[e+2]=0;for(let e of i)C[e*4+2]=255;Ne(C)}else if(e!==`view`&&M!==i){M=i;for(let e=0;e<S.length;e+=4)S[e]=S[e+1]=S[e+2]=0;for(let e of i)S[e*4+2]=255;w.needsUpdate=!0}let a=0,o=!1,s=e=>{let t=Math.fround(e);E[a]!==t&&(E[a]=t,o=!0),a++};for(let n of t){let{x:t,z:r,reach:i,facing:a,shape:o}=n,{field:c,shield:l}=re(n);s(t/2),s(r/2),s(i/2),s(o.blind>0?o.blind/2:se),s(a),s((o.width??0)*_*.5),s(+(e===`view`&&c)),s(+(e===`view`&&l))}o&&(le.needsUpdate=!0)}function Ie(){let e=fe.value,{x:t,y:n,z:r,w:i}=me.value;return{planVisible:ue.value,mode:O,count:e,reduced:k,animated:N(),elapsed:A,target:O===`selected`&&r>0?{x:t*2,z:n*2,radius:r*2,hunt:i*2,reload:he.value.x}:null,ring:0,wash:O===`view`?e:0,focus:O===`selected`||O===`place`?e:0,blind:j.filter(e=>e.shape.blind>0).length,strong:0,hidden:j[0]?.hidden.length??0,outline:O===`hover`?e:0,field:j.filter(e=>e.shape.type===`field`).length,sight:je(),ranges:j.map(({kind:e,x:t,z:n,reach:r,facing:i,shape:a})=>({kind:e,x:t,z:n,reach:r,facing:i,blind:a.blind,width:a.width??0,turn:a.type===`cone`&&!a.locked?a.turn??0:0}))}}var Le=D.pylon,Re=`
+// With a Pylon in hand: the ground there is claimed already comes forward, and what other Pylons that are planned will claim
+// has a soft gold wash, warmer where nothing would feed them. claimed: how much of that ground is here. on: whether it is ground.
+void paintPlan(inout vec3 turf, vec2 p, float claimed, float on){
+  ivec2 last=ivec2(${f-1},${h-1}), cell=ivec2(floor(p-.5));
+  vec2 ease=smoothstep(0.,1.,fract(p-.5));
+  // The four blocks around, eased into each other.
+  vec4 four=vec4(texelFetch(planField,clamp(cell,ivec2(0),last),0).r,texelFetch(planField,clamp(cell+ivec2(1,0),ivec2(0),last),0).r,
+    texelFetch(planField,clamp(cell+ivec2(0,1),ivec2(0),last),0).r,texelFetch(planField,clamp(cell+1,ivec2(0),last),0).r);
+  vec4 there=step(.22,four), apart=step(.8,four);
+  vec4 side=mix(vec4(there.xz,apart.xz),vec4(there.yw,apart.yw),ease.x);
+  vec2 is=mix(side.xz,side.yw,ease.y);
+  float lip=1.-smoothstep(.07,.2,abs(is.x-.5));
   vec3 gold=vec3(.99,.74,.28);
   turf=mix(turf,gold,claimed);
-  turf=mix(turf,mix(gold,vec3(.99,.60,.34),is.y),is.x*min(1.,.16+.40*thin.z+alone+.67*stitch));
-  turf=mix(turf,mix(vec3(.64,.82,1.),vec3(.44,1.,.88),is.w),is.z*min(1.,.19+.66*lip.g+.41*mark+cross));
-  GUIDE_STROKE(on*max(is.x*max(stitch,max(.4*thin.z,alone)),is.z*max(max(lip.g,mark),cross)));
+  turf=mix(turf,mix(gold,vec3(.99,.60,.34),is.y),.17*is.x+.33*lip);
+  GUIDE_STROKE(on*.33*lip);
 }
-`,Me=e=>`vec3(${b[e].map(e=>e.toFixed(3)).join()})`,Ne=`
+`,ze=e=>`vec3(${b[e].map(e=>e.toFixed(3)).join()})`,Be=`
 // Keep the lines sharp while the world behind a translucent wash
 // still receives depth haze and lens effects.
 #ifdef DISPLAY_GUIDES
@@ -94,8 +93,8 @@ uniform vec4 rangeTarget, deploymentRing;
 uniform vec3 targetStatus, targetHue, gateLink;
 uniform vec2 targetDots;
 // How a range by itself is lit in this frame: range-look.ts says what is what.
-uniform vec4 rangeRim, rangeFill, rangeGrow, rangeGlint;
-uniform vec3 rangeSweep, rangeHue, crestHue, crestAt, crestLight;
+uniform vec4 rangeRim, rangeGrow, rangeGlint;
+uniform vec3 rangeFill, rangeSweep, rangeHue, crestHue, crestAt, crestLight;
 uniform vec2 rangeShade;
 ${y}
 
@@ -104,22 +103,26 @@ const vec3 navy=vec3(.009,.029,.078);
 const vec3 edgeLight=vec3(.62,1.66,1.16);
 
 // Two circles of light that belong to no range: the HQ's deployment edge, one narrow mint line with no wash over the
-// playable terrain, and a Gate's reach to its artifacts, a dashed one.
+// playable terrain, and how far a Gate or a Pylon links: beads on a breath of light, as down the sides of a cone.
 void paintLinks(inout vec3 lit, vec2 p, float on){
   vec2 v=p-gateLink.xy;
   vec2 rim=vec2(length(p-deploymentRing.xy)-deploymentRing.z,abs(length(v)-gateLink.z));
   vec2 aa=clamp(fwidth(rim)*.55,vec2(.012,.009),vec2(.14,.12));
-  float width=max(${ge},aa.y);
-  float phase=abs(fract(atan(v.x,v.y)*${he}./6.28318531)-.5);
-  float dash=(1.-smoothstep(.29-aa.y,.29+aa.y,phase))*step(.0001,gateLink.z);
-  // The edge's light and its shadow, the dashes' shadow and their light.
-  vec4 line=1.-smoothstep(vec4(.034,.04,width,width-aa.y),vec4(.034+aa.x,.13+aa.x,width+aa.y*2.+.045,width+aa.y),abs(rim).xxyy);
-  line*=on*vec4(vec2(deploymentRing.w),vec2(dash));
-  GUIDE_STROKE(max(line.x,line.z));
-  lit=mix(lit,vec3(.025,.14,.16),.26*line.y);
-  lit=mix(lit,vec3(.42,1.,.83),.67*line.x);
-  lit=mix(lit,vec3(.035,.025,.12),.78*line.z);
-  lit=mix(lit,vec3(1.18,.85,1.63),line.w);
+  float beads=max(1.,floor(6.28318531*gateLink.z/${Ce}));
+  float along=abs(fract(atan(v.x,v.y)*beads/6.28318531)-.5)*6.28318531*gateLink.z/beads, bead=length(vec2(rim.y,along));
+  float core=max(.075,aa.y*1.7);
+  // The edge's light and its shadow; a bead's middle, its shadow, its glow and the breath of light between two.
+  vec2 edge=1.-smoothstep(vec2(.034,.04),vec2(.034,.13)+aa.x,abs(rim.xx));
+  vec4 soft=1.-smoothstep(vec4(core-aa.y,core,0.,0.),vec4(core+aa.y,core+.13+aa.y,.52,.5),vec4(bead,bead,bead,rim.y));
+  edge*=on*deploymentRing.w;
+  soft*=on*step(.0001,gateLink.z);
+  float glow=.9*soft.z*soft.z+.20*soft.w*soft.w;
+  GUIDE_STROKE(max(edge.x,soft.x));
+  lit=mix(lit,vec3(.025,.14,.16),.26*edge.y);
+  lit=mix(lit,vec3(.42,1.,.83),.67*edge.x);
+  lit=mix(lit,vec3(.035,.025,.12),.30*soft.y);
+  lit=mix(lit,lit*.7+vec3(.42,.16,.80),min(1.,glow));
+  lit=mix(lit,vec3(1.42,1.16,1.78),soft.x);
 }
 // D448 sight: a dotted pale line round the blocks it sees, with no fill:
 // the fog itself already shows what is seen. du and dv: a pixel's step across and up, wide: the longer one, squared.
@@ -178,19 +181,19 @@ void paintReach(inout vec3 lit, vec2 p, float aa){
     float shade=mix(pair.x,pair.y,ease.y);
     float angle=atan(v.x,v.y+1e-9), cycle=fract(.5+angle/rangeTau);
     float bearing=mod(angle-shape.x+3.14159265,rangeTau)-3.14159265;
-    // How far round the rim is drawn, the glow in from it, a turning cone's sweep, the hatch of a wrong place.
-    vec4 soft=1.-smoothstep(vec4(rangeGrow.y-.02,0.,0.,.055),vec4(rangeGrow.y,rangeFill.w,rangeSweep.y,.13),
-      vec4(cycle,max(0.,dist),abs(bearing-rangeSweep.x),abs(fract((p.x+p.y)*1.45)-.5)));
-    // The shine that goes round, and the gaps between the dashes.
-    vec2 turn=smoothstep(vec2(.76,.56),vec2(1.,.69),vec2(cos(angle-rangeGlint.z),fract(cycle*rangeGlint.w)));
+    // How far round the rim is drawn, the glow in from it, a turning cone's sweep.
+    vec3 soft=1.-smoothstep(vec3(rangeGrow.y-.02,0.,0.),vec3(rangeGrow.y,rangeFill.z,rangeSweep.y),
+      vec3(cycle,max(0.,dist),abs(bearing-rangeSweep.x)));
+    // The shine that goes round.
+    float turn=smoothstep(.76,1.,cos(angle-rangeGlint.z));
     vec3 crest=abs(d-crestAt);
     float ripple=dot(crestLight,.41*(1.-smoothstep(.023,.06+aa,crest))+.17*(1.-smoothstep(.04,.38+aa,crest)));
-    float glint=rangeGlint.x+rangeGlint.y*turn.x;
+    float glint=rangeGlint.x+rangeGlint.y*turn;
     // A cone's light fades toward its sides, so they don't cut the ground like a ruler.
     float area=cover.x*(1.-shade*rangeShade.y)*(1.-rangeGrow.z*.75*(1.-smoothstep(0.,min(1.6,.6*d*shape.y),side)));
     // Close to the edge the light is at its strongest.
     float lip=1.-smoothstep(0.,1.2,dist);
-    float fill=rangeFill.x+rangeFill.y*soft.w+rangeFill.z*(soft.y*soft.y+1.5*lip*lip)+rangeSweep.z*soft.z*d;
+    float fill=rangeFill.x+rangeFill.y*(soft.y*soft.y+1.5*lip*lip)+rangeSweep.z*soft.z*d;
     lit=mix(lit,navy,cover.x*shade*rangeShade.x);
     GUIDE_STROKE(fill*area);
     lit=mix(lit,rangeHue,fill*area);
@@ -206,11 +209,17 @@ void paintReach(inout vec3 lit, vec2 p, float aa){
       lit=mix(lit,rangeHue,breath);
       lit=mix(lit,edgeLight,glow.x);
     }
-    vec2 rim=cover.yz*soft.x;
+    // The edge of a wrong place is no line, but a row of beads.
+    float pegs=step(.5,rangeGlint.w), peg=length(vec2(dist-.13,(fract(cycle*rangeGlint.w)-.5)*rangeTau*d/max(1.,rangeGlint.w)));
+    vec2 pearl=(1.-smoothstep(vec2(.10-aa,0.),vec2(.12+aa,.6),vec2(peg)))*pegs*smoothstep(-aa,aa,side);
+    GUIDE_STROKE(pearl.x);
+    lit=mix(lit,rangeHue,.5*pearl.y*pearl.y);
+    lit=mix(lit,mix(rangeHue,vec3(1.65),.22),pearl.x);
+    vec2 rim=cover.yz*soft.x*(1.-pegs);
     GUIDE_STROKE(rim.x);
     lit=mix(lit,navy,rangeRim.z*rim.x);
-    vec3 hue=mix(mix(rangeHue,${Me(`sky`)},kin.x),${Me(`primrose`)},kin.y);
-    lit=mix(lit,mix(mix(hue,edgeLight,.45*step(.0001,rangeFill.z)),vec3(1.65),glint),rangeRim.w*rim.y*(1.-turn.y));
+    vec3 hue=mix(mix(rangeHue,${ze(`sky`)},kin.x),${ze(`primrose`)},kin.y);
+    lit=mix(lit,mix(mix(hue,edgeLight,.45*step(.0001,rangeFill.y)),vec3(1.65),glint),rangeRim.w*rim.y);
     lit+=rangeHue*glint*soft.y*area;
   }
 }
@@ -252,16 +261,18 @@ void paintRange(inout vec3 lit, vec2 p, vec2 du, vec2 dv, float on){
     if(sightOn>.5)paintSight(lit,p,aa,du,dv,wide);
     if(rangeCount>0){
       paintReach(lit,p,aa);
-      if(rangeMode==${k.selected} && rangeTarget.z>0.)paintTarget(lit,p,aa);
+      if(rangeMode==${D.selected} && rangeTarget.z>0.)paintTarget(lit,p,aa);
     }
   }
 }
-`;function Pe(e){let t=e.onBeforeCompile,n=e.customProgramCacheKey();e.customProgramCacheKey=()=>n+`|quarry-range-v8`,e.onBeforeCompile=function(e,n){t.call(this,e,n),Object.assign(e.uniforms,pe),e.fragmentShader=Ne+e.fragmentShader.replace(`#include <opaque_fragment>`,`
+`;function Ve(e){let t=e.onBeforeCompile,n=e.customProgramCacheKey();e.customProgramCacheKey=()=>n+`|quarry-range-v9`,e.onBeforeCompile=function(e,n){t.call(this,e,n),Object.assign(e.uniforms,xe),e.fragmentShader=Be+e.fragmentShader.replace(`#include <opaque_fragment>`,`
       vec2 rangeAt=vBoxPos.xz/2.;
       paintRange(outgoingLight,rangeAt,dFdx(rangeAt),dFdy(rangeAt),1.);
       #include <opaque_fragment>
-    `),v.project?.(e)}}var U=new Uint8Array(m*4),W=new a(U,f,h,e,t);W.minFilter=W.magFilter=n,W.generateMipmaps=!1,W.needsUpdate=!0;var Fe={value:W},Ie={value:0},Le=[`Claimed Turf`,`Survey Mesh`,`Signal Seeds`,`Stitched Border`],Re={value:0},ze={value:0};function Be(e){let t=Le.indexOf(e);t>=0&&(Re.value=t)}var G=new Uint8Array(m),K,q=new Uint8Array(m),Ve=new Float32Array(m).fill(-10),J=new Float32Array(m).fill(-10),He=1.8,Y=.83,X=0,Z=0,Ue=new Uint8Array(m),We=0;function Ge(e){let t=X-J[e],n=e*4;J[e]>-9&&t>=Y&&(J[e]=-10,Z--),U[n]=q[e]*255,U[n+1]=Ue[e]*255,U[n+2]=q[e]&&t>=0&&t<Y?Math.round(255*Math.sin(t/Y*Math.PI)**1.65):0,U[n+3]=G[e]*255}function Q(){Ie.value=Number(We>0),W.needsUpdate=!0}function Ke(e){let t=new Float32Array(m).fill(1/0);for(let n of e.nodes)if(d(n.kind)&&n.online&&n.progress===1)for(let e of g(n.x,n.z,n.kind))t[e]=Math.min(t[e],Math.hypot(p(e)-n.x,u(e)-n.z));return t}function qe(e,t){J[e]<-9&&Z++,J[e]=X+(Number.isFinite(t)?t:0)*.09,Ve[e]=X}function Je(){if(!K)return;let e=Ke(K);for(let t=0;t<m;t++)q[t]&&(qe(t,e[t]),Ge(t));Q()}var Ye=m>>2,$=e=>e.byteOffset&3?void 0:new Uint32Array(e.buffer,e.byteOffset,Ye),Xe=$(G),Ze=$(q);function Qe(e){K=e;let t=!1,n,r=r=>{let i=e.wetTiles[r],a=e.claimedTiles[r];(G[r]!==i||q[r]!==a)&&(G[r]=i,t=!0,q[r]!==a&&(a&&X-Ve[r]>He&&qe(r,(n??=Ke(e))[r]),!a&&J[r]>-9&&(J[r]=-10,Z--),We+=Number(a===1)-Number(q[r]===1),q[r]=a),Ge(r))},i=$(e.wetTiles),a=$(e.claimedTiles);if(i&&a){for(let e=0;e<Ye;e++)if(Xe[e]!==i[e]||Ze[e]!==a[e])for(let t=4*e;t<4*e+4;t++)r(t);for(let e=4*Ye;e<m;e++)r(e)}else for(let e=0;e<m;e++)r(e);t&&Q()}function $e(e){if(X+=e,ze.value=X,Z){for(let e=0;e<m;e++)J[e]>-9&&Ge(e);Q()}}var et=`
+    `),v.project?.(e)}}var F=new Uint8Array(p*4),I=new a(F,f,h,e,t);I.minFilter=I.magFilter=n,I.generateMipmaps=!1,I.needsUpdate=!0;var He={value:I},Ue={value:0},We=[`Claimed Turf`,`Survey Mesh`,`Signal Seeds`,`Stitched Border`],Ge={value:0},Ke={value:0},L={value:new s},R={value:new l};function qe(e){let t=We.indexOf(e);t>=0&&(Ge.value=t)}var z=new Uint8Array(p),Je,B=new Uint8Array(p),Ye=new Float32Array(p).fill(-10),V=new Float32Array(p).fill(-10),Xe=1.8,Ze=.83,H=0,U=0,W=new Uint8Array(p),Qe=0;function G(e){let t=H-V[e],n=e*4;V[e]>-9&&t>=Ze&&(V[e]=-10,U--),F[n]=B[e]*255,F[n+1]=W[e],F[n+2]=B[e]&&t>=0&&t<Ze?Math.round(255*Math.sin(t/Ze*Math.PI)**1.65):0,F[n+3]=z[e]*255}function K(){Ue.value=Number(Qe>0),I.needsUpdate=!0}var $e=32,et=128;function tt(e){let t=new Set(e),n=new Map,r=e=>Math.max(0,Math.abs(e)-.5),i=(e,n,i)=>{let a=e%f,o=Math.floor(e/f),s=n+.5;for(let c=-n;c<=n;c++)for(let l=-n;l<=n;l++)(a+l>=0&&a+l<f&&o+c>=0&&o+c<h&&t.has(e+c*f+l))!==i&&(s=Math.min(s,Math.hypot(r(l),r(c))));return s};for(let e of t){n.set(e,i(e,4,!0));let r=e%f,a=Math.floor(e/f);for(let o=-2;o<=2;o++)for(let s=-2;s<=2;s++){let c=e+o*f+s;r+s>=0&&r+s<f&&a+o>=0&&a+o<h&&!t.has(c)&&!n.has(c)&&n.set(c,-i(c,2,!1))}}return n}var q=``,J=0,Y=0,X=new Map;function nt(e=[]){let t=e.join();if(t===q)return;q=t;let n=X;X=e.length?tt(e):new Map;for(let e of new Set([...n.keys(),...X.keys()])){let t=X.get(e),n=t===void 0?0:Math.max(1,Math.min(255,Math.round(et+t*$e)));W[e]!==n&&(Qe+=Number(n>0)-Number(W[e]>0),W[e]=n,G(e))}if(Y=Math.max(0,...X.values()),e.length){let t=e.map(e=>e%f),n=e.map(e=>Math.floor(e/f));R.value.set((Math.min(...t)+Math.max(...t)+1)/2,(Math.min(...n)+Math.max(...n)+1)/2,R.value.z)}rt(),K()}function rt(e=!1){if(!q){L.value.set(0,0,0,0);return}let t=e?1:1-(1-Math.min(1,J/.33))**3,n=e?1:Math.max(0,J-.24)/3%1/.885;L.value.set(Math.max(.9,Y*.72),Y*(1-n),e||n>=1?0:.8*(1-n*.8),(1-t)*Y),R.value.z=e?-9:.8975979*J%(2*Math.PI)}function it(e){let t=new Float32Array(p).fill(1/0);for(let n of e.nodes)if(d(n.kind)&&n.online&&n.progress===1)for(let e of m(n.x,n.z,n.kind))t[e]=Math.min(t[e],Math.hypot(u(e)-n.x,g(e)-n.z));return t}function at(e,t){V[e]<-9&&U++,V[e]=H+(Number.isFinite(t)?t:0)*.09,Ye[e]=H}function ot(){if(!Je)return;let e=it(Je);for(let t=0;t<p;t++)B[t]&&(at(t,e[t]),G(t));K()}var Z=p>>2,Q=e=>e.byteOffset&3?void 0:new Uint32Array(e.buffer,e.byteOffset,Z),st=Q(z),ct=Q(B);function lt(e){Je=e;let t=!1,n,r=r=>{let i=e.wetTiles[r],a=e.claimedTiles[r];(z[r]!==i||B[r]!==a)&&(z[r]=i,t=!0,B[r]!==a&&(a&&H-Ye[r]>Xe&&at(r,(n??=it(e))[r]),!a&&V[r]>-9&&(V[r]=-10,U--),Qe+=Number(a===1)-Number(B[r]===1),B[r]=a),G(r))},i=Q(e.wetTiles),a=Q(e.claimedTiles);if(i&&a){for(let e=0;e<Z;e++)if(st[e]!==i[e]||ct[e]!==a[e])for(let t=4*e;t<4*e+4;t++)r(t);for(let e=4*Z;e<p;e++)r(e)}else for(let e=0;e<p;e++)r(e);t&&K()}function ut(e,t=!1){if(H+=e,Ke.value=H,q?(J+=e,rt(t)):J=0,U){for(let e=0;e<p;e++)V[e]>-9&&G(e);K()}}var dt=`
 uniform float harvestStyle, harvestClock, harvestVisible;
+uniform vec4 claimLook;
+uniform vec3 claimShine;
 uniform sampler2D harvestField;
 /** The three that are only for tests. lean: which way the claim's edge runs. */
 void paintTestStyle(inout vec3 turf, vec2 p, vec2 cell, vec2 f, float area, float outline, float gridInk, float pins, float glint, float danger, vec3 amber, vec2 lean){
@@ -315,13 +326,13 @@ void paintTurf(inout vec3 turf, vec2 p, vec2 dx, vec2 dy, float shelf){
       lean=about.zw-about.xy;
     }
     float dry=1.-step(.55,tile.a), glint=field.b;
-    vec2 soft=fwidth(vec2(bled,edge));
+    float soft=fwidth(bled);
     float footprint=max(length(dx),length(dy)), pixel=clamp(footprint,.012,.15);
     // Inside the claim, goo near by, off the grid's lines, off the claim's edge.
-    vec4 a=smoothstep(vec4(.43,.08,.023,.032),vec4(.64,.47,.055+min(.045,max(wide.x,wide.y)),.096+max(soft.x,.017)),
+    vec4 a=smoothstep(vec4(.43,.08,.023,.032),vec4(.64,.47,.055+min(.045,max(wide.x,wide.y)),.096+max(soft,.017)),
       vec4(bled,field.a,edge,abs(bled-.51)));
-    // Out of a tile's corner for the pins and for the brackets, off the brackets' line, too far away for dew.
-    vec4 b=1.-smoothstep(vec4(.105,.17,.07,.128),vec4(.207,.30,.12+min(.035,soft.y),.25),vec4(corner,corner,edge,footprint));
+    // Out of a tile's corner for the pins, too far away for dew.
+    vec2 b=1.-smoothstep(vec2(.105,.128),vec2(.207,.25),vec2(corner,footprint));
     float area=a.x*dry, outline=(1.-a.w)*dry, gridInk=1.-a.z;
     vec3 amber=mix(vec3(1.,.84,.32),vec3(1.,.36,.1),a.y);
     if(harvestStyle<.5){
@@ -330,11 +341,6 @@ void paintTurf(inout vec3 turf, vec2 p, vec2 dx, vec2 dy, float shelf){
       turf=mix(turf,amber,outline*.23);
       turf+=vec3(.119,.083,.012)*glint*area;
     }else paintTestStyle(turf,p,cell,f,area,outline,gridInk,b.x,glint,a.y,amber,lean);
-    // Keep placement forecasting distinct from existing income, in any style: it
-    // uses cool corner brackets while established territory stays warm.
-    float future=tile.g*dry*(1.-tile.r), bracket=b.z*b.y;
-    GUIDE_STROKE(ground*future*bracket);
-    turf=mix(turf,vec3(.51,.96,.89),future*(.09+.13*gridInk+.61*bracket));
     // Dew-like pinpricks on earned territory. One subtly jittered candidate per
     // 3 x 2 patch, with independent slow breaths to avoid a whole field blinking.
     vec2 bed=floor(cell/vec2(3.,2.));
@@ -350,10 +356,40 @@ void paintTurf(inout vec3 turf, vec2 p, vec2 dx, vec2 dy, float shelf){
       vec4(across,min(at.x,at.y)+across*.22,far,far));
     // Use the nearest tile's authoritative bits, never the filtered visual
     // union or the cursor mask, so there is no seepage over a goo/claim boundary.
-    float dewOn=step(.5,tile.r)*dry*(1.-min(1.,dot(miss,miss)))*b.w*breathe;
+    float dewOn=step(.5,tile.r)*dry*(1.-min(1.,dot(miss,miss)))*b.y*breathe;
     turf=mix(turf,mix(vec3(.94,1.,.72),vec3(1.,.90,.57),rand.z),dewOn*(max(dew.z*.79,dew.x*dew.y*.61)+dew.w*.20));
-    if(rangeMode==${Ae})paintPlan(turf,p,cell,f,seam,area*.08+outline*.34,bracket,ground);
+    if(rangeMode==${Le})paintPlan(turf,p,area*.08+outline*.34,ground);
     turf=mix(bare,turf,ground);
   }
 }
-`;function tt(e,t){let{itemSize:n,normalized:r,usage:i}=e,a=new e.array.constructor(n*t);return a.set(e.array),new o(a,n,r).setUsage(i)}function nt(e){let{instanceMatrix:t,instanceColor:n,count:r}=e;r<t.count||(e.dispose(),e.instanceMatrix=tt(t,2*t.count),n&&(e.instanceColor=tt(n,2*t.count)))}function rt(e,t,n){if(!(n<e.attributes[t].count)){e.dispose();for(let[t,n]of Object.entries(e.attributes))n instanceof o&&e.setAttribute(t,tt(n,2*n.count))}}export{De as C,be as D,Ce as E,b as O,me as S,Se as T,Ne as _,ze as a,_e as b,Re as c,Be as d,Qe as f,je as g,Te as h,$e as i,v as k,Ie as l,Pe as m,nt as n,Fe as o,ye as p,Le as r,et as s,rt as t,Je as u,ke as v,Oe as w,fe as x,pe as y};
+// What a building in hand would harvest, in the ranges' light (concept 558, D683): one fine bright edge, rounded as claimed
+// ground is, and a soft fill that gathers toward it. Ground that is claimed already keeps a third of it. Painted after the
+// lights of the world, as the ranges are, so it glows. aa: half a pixel. on: 0 for what lies too low.
+void paintClaim(inout vec3 lit, vec2 p, float aa, float on){
+  const vec2 size=vec2(${f}.,${h}.);
+  vec2 here=textureLod(harvestField,p/size,0.).rg;
+  vec4 about=vec4(textureLod(harvestField,(p-vec2(.42,0.))/size,0.).g,textureLod(harvestField,(p-vec2(0.,.42))/size,0.).g,
+    textureLod(harvestField,(p+vec2(.42,0.))/size,0.).g,textureLod(harvestField,(p+vec2(0.,.42))/size,0.).g);
+  float dist=((here.g*.2+dot(about,vec4(.2)))*255.-${et}.)/${$e}.-claimLook.w;
+  if(on*here.g>0. && dist>-1.1){
+    float stroke=max(.05,aa*1.4), fresh=1.-.68*smoothstep(.3,.7,here.r), crest=abs(dist-claimLook.y);
+    const vec3 claimHue=vec3(${b.reach.map(e=>e.toFixed(3)).join()});
+    vec2 v=p-claimShine.xy;
+    // Off the rim's shadow, off the rim, inside, the light round it.
+    vec4 t=smoothstep(vec4(stroke,stroke-aa,-aa,-.6),vec4(stroke+aa*2.+.046,stroke+aa,aa,0.),vec4(vec2(abs(dist)),vec2(dist)));
+    // The glow in from the rim, its strongest part, the ripple and its trail, the shine that goes round.
+    vec4 g=1.-smoothstep(vec4(0.,0.,.023,.04),vec4(claimLook.x,1.2,.06+aa,.38+aa),vec4(vec2(max(0.,dist)),vec2(crest)));
+    float glint=.2*smoothstep(.76,1.,cos(atan(v.x,v.y+1e-9)-claimShine.z))*step(-5.,claimShine.z);
+    float fill=fresh*t.z*(.05+.22*g.x*g.x+.30*g.y*g.y), halo=fresh*t.w*t.w*(1.-t.z), ripple=fresh*t.z*claimLook.z*(.41*g.z+.17*g.w);
+    vec2 rim=fresh*(1.-t.xy);
+    // Only the rim: the grass inside lives on under the light (a mark takes it away).
+    GUIDE_STROKE(rim.y);
+    lit=mix(lit,claimHue,fill);
+    lit+=claimHue*halo*.22;
+    lit=mix(lit,vec3(.62,1.36,1.02),ripple);
+    lit=mix(lit,navy,.34*rim.x);
+    lit=mix(lit,mix(mix(claimHue,edgeLight,.45),vec3(1.65),glint),rim.y);
+    lit+=claimHue*glint*g.x*t.z*fresh;
+  }
+}
+`;function $(e,t){let{itemSize:n,normalized:r,usage:i}=e,a=new e.array.constructor(n*t);return a.set(e.array),new o(a,n,r).setUsage(i)}function ft(e){let{instanceMatrix:t,instanceColor:n,count:r}=e;r<t.count||(e.dispose(),e.instanceMatrix=$(t,2*t.count),n&&(e.instanceColor=$(n,2*t.count)))}function pt(e,t,n){if(!(n<e.attributes[t].count)){e.dispose();for(let[t,n]of Object.entries(e.attributes))n instanceof o&&e.setAttribute(t,$(n,2*n.count))}}export{De as A,we as C,Fe as D,Pe as E,v as M,ke as O,xe as S,Se as T,Ve as _,L as a,Be as b,He as c,Ue as d,ot as f,Ee as g,lt as h,ut as i,b as j,Ae as k,dt as l,qe as m,ft as n,R as o,nt as p,We as r,Ke as s,pt as t,Ge as u,Me as v,be as w,Ie as x,Re as y};
