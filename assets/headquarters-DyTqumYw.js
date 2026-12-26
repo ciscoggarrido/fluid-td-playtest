@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{d as e}from"./big-small-CkSXzu-W.js";var t=5,n=t/3,r=2.59*n,i=t,a=e?6:7,o=e=>e.sculpt?.voxels?a:5;function s(e){t=e,n=e/3,r=2.59*n,i=e}export{a,i,n,o,t as r,s,r as t};

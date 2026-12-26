@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{a as e}from"./pace--Ihapgbe.js";import{o as t,s as n}from"./headquarters-DZIk4USI.js";var r,i=!1;function a(a,o,s=!1,c,l=!1,u=!1){if(i||r)throw Error(`Quarry has already selected a level.`);e(!!a.sculpt&&!s||u),n(t(a)),r={level:a,scene:o,stockPace:s,...c?{runoff:c}:{},...l?{tutorial:!0}:{},...u?{currentPlaytest:!0}:{}}}var o=()=>r?.level;function s(){return i=!0,r}export{s as n,a as r,o as t};
