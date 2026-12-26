@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-var e=`:pace`,t=`goo-pace`;function n(n){if(n.document){let e=new URLSearchParams(n.location?.search??``);if(e.get(`map`)===`tutorial`)return!1;let r=e.get(`progress`);try{r===null?r=n.sessionStorage?.getItem(t)??null:n.sessionStorage?.setItem(t,r)}catch{}return r===`new`}return typeof n.name==`string`&&n.name?n.name.includes(e):n.process?.env?.PACE===`new`}var r=n(globalThis),i=r?e:``;export{i as n,r as t};
