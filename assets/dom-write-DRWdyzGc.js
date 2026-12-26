@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+function e(e,t,n){e.getAttribute(t)!==n&&e.setAttribute(t,n)}function t(e,t){if(e.textContent===t)return;let n=e.firstChild;t&&n?.nodeType===3&&n===e.lastChild?n.nodeValue=t:e.textContent=t}var n=[],r;function i(e){n.push(e),n.length>1||(r??=new ResizeObserver(()=>{for(let e of n.splice(0))e()}),r.unobserve(document.documentElement),r.observe(document.documentElement))}function a(e,t){e.hidden!==t&&(e.hidden=t)}function o(e,t){e.disabled!==t&&(e.disabled=t)}export{t as a,a as i,e as n,o as r,i as t};

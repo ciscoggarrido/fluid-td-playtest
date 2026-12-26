@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-quarry-demo data-demo-map="fused" data-build="da78995721036e8c215ab59ab55228286d7bf93f" lang="en">
+<html data-quarry-demo data-demo-map="fused" data-build="c83a21e5bf71ba7585df659a409e0452ad346681" lang="en">
   <head>
 <script>
   const params = new URLSearchParams(location.search);
@@ -12,17 +12,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#16213d">
-    <meta name="description" content="Play the Project Goo demo. Defend Fused Shelves, Crown Lagoon, or Three Continents against the goo, charge the Gates and escape through the rift.">
+    <meta name="description" content="Play the Project Goo demo. Defend Fused Shelves and the new grey maps against the goo, charge the Gates and escape through the rift.">
     <title>Project Goo · Playtest</title>
     <link rel="icon" href="data:,">
     <script>
       // The new look (src/quarry/skin/on.ts) shows nothing of the old menu first. main.ts takes this away again.
       try { if ((new URLSearchParams(location.search).get('skin') ?? sessionStorage.getItem('goo-skin')) !== 'off') document.documentElement.classList.add('skin-coming'); } catch { /* a tab without storage */ }
     </script>
-    <script type="module" crossorigin src="./assets/play-BBEFA6tT.js"></script>
+    <script type="module" crossorigin src="./assets/play-yWGo4HuR.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="modulepreload" crossorigin href="./assets/level-catalog-CWg-aqHA.js">
-    <link rel="modulepreload" crossorigin href="./assets/tutorial-preferences-dKtyZUCM.js">
+    <link rel="modulepreload" crossorigin href="./assets/level-catalog-QMH9xQii.js">
+    <link rel="modulepreload" crossorigin href="./assets/tutorial-preferences-DSA72-W8.js">
     <link rel="modulepreload" crossorigin href="./assets/out-of-sight-BPyYUnom.js">
     <link rel="modulepreload" crossorigin href="./assets/sfx-BzjPa-4g.js">
     <link rel="modulepreload" crossorigin href="./assets/music-28t0G89Y.js">
@@ -34,7 +34,7 @@
     <link rel="modulepreload" crossorigin href="./assets/planets-WXifvy3I.js">
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
     <link rel="stylesheet" crossorigin href="./assets/settings-menu-JXt4zdpH.css">
-    <link rel="stylesheet" crossorigin href="./assets/play-7cuS4bXq.css">
+    <link rel="stylesheet" crossorigin href="./assets/play-BcJXPeCF.css">
   </head>
   <body>
     <!-- A real frame of Fused Shelves, drifting slowly behind the menu. -->
@@ -52,7 +52,7 @@
         </header>
         <button id="choose-level" type="button" aria-haspopup="dialog" aria-controls="level-selector">
           <span class="selected-level-art"><img alt=""></span>
-          <span class="selected-level-copy"><span>SELECTED LEVEL</span><strong>Fused Shelves</strong><small>Small · 80 × 56</small></span>
+          <span class="selected-level-copy"><span>SELECTED LEVEL</span><strong>Fused Shelves</strong><small>Medium · 184 × 128</small></span>
           <span class="selected-level-action">Change level <span aria-hidden="true">›</span></span>
         </button>
         <p id="map-brief" aria-live="polite">Build on the high shelves or take the flooded shortcut. Light all three Gates and escape.</p>
@@ -120,14 +120,8 @@
     </main>
 
     <dialog id="level-selector" class="level-picker" aria-labelledby="level-title">
-      <header class="level-heading"><div><p>PROJECT GOO / PLAYTEST</p><h2 id="level-title">Choose a level</h2><p>Start with the main islands, try new terrain, or revisit a retired map.</p></div><button id="close-level" type="button" aria-label="Close level selector">×</button></header>
-      <nav class="level-shelves" aria-label="Level collections">
-        <button type="button" data-shelf="main" aria-pressed="true">Main maps <b>3</b></button>
-        <button type="button" data-shelf="test" aria-pressed="false">Experiments <b>9</b></button>
-        <button type="button" data-shelf="archive" aria-pressed="false">Archive <b>5</b></button>
-      </nav>
-      <p class="level-shelf-note" id="level-shelf-note"></p>
-      <div id="level-cards" class="level-cards" aria-label="Levels in this collection"></div>
+      <header class="level-heading"><div><p>PROJECT GOO / PLAYTEST</p><h2 id="level-title">Choose a level</h2><p>Fused Shelves, and the new maps we are drawing.</p></div><button id="close-level" type="button" aria-label="Close level selector">×</button></header>
+      <div id="level-cards" class="level-cards" aria-label="Levels"></div>
       <div class="level-foot"><p id="level-current" aria-live="polite">Selected: Fused Shelves</p><button id="accept-level" type="button">Use selected map</button></div>
     </dialog>
     <!-- Sound and Settings (18 Dec): corner buttons with popups, like any game. Filled by src/menu/main.ts. -->

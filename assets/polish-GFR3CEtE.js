@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{l as e}from"./big-small-CkSXzu-W.js";var t=e&&(typeof location>`u`||new URLSearchParams(location.search).get(`polish`)!==`0`),n=t&&(typeof location>`u`||new URLSearchParams(location.search).get(`edge`)!==`0`),r=t&&(typeof location>`u`||new URLSearchParams(location.search).get(`plants`)!==`old`),i=typeof location>`u`||new URLSearchParams(location.search).get(`wither`)!==`0`,a=[1,1.2,.58];export{t as a,i,n,r,a as t};
