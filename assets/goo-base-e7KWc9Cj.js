@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+var e=`:oldbase`;function t(e){return new URLSearchParams(e.document?e.location?.search??``:``).get(`goobase`)!==`0`}function n(n){return n.document?t(n):!(typeof n.name==`string`&&n.name.includes(e))&&n.process?.env?.GOOBASE!==`0`}var r=t(globalThis),i=n(globalThis),a=r?``:e;export{a as n,i as r,r as t};
