@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{g as e,l as t}from"./credits-D1x5wv1j.js";var n=`:pace`,r=`goo-pace`;function i(i,a=e){if(i.document){let e=new URLSearchParams(i.location?.search??``);if(e.get(`map`)===`tutorial`)return!1;if(e.get(`mission`))return!0;let n=e.get(`progress`);try{n===null?n=i.sessionStorage?.getItem(r)??null:i.sessionStorage?.setItem(r,n)}catch{}return n===`new`||n!==`old`&&t(i,a)}return typeof i.name==`string`&&i.name?i.name.includes(n):i.process?.env?.PACE===`new`}var a=i(globalThis),o=a?n:``;export{o as n,a as t};
