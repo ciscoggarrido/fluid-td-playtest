@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{in as e}from"./three.core-DYovrwfO.js";function t(t,n){let{itemSize:r,normalized:i,usage:a}=t,o=new t.array.constructor(r*n);return o.set(t.array),new e(o,r,i).setUsage(a)}function n(e){let{instanceMatrix:n,instanceColor:r,count:i}=e;i<n.count||(e.dispose(),e.instanceMatrix=t(n,2*n.count),r&&(e.instanceColor=t(r,2*n.count)))}function r(n,r,i){if(!(i<n.attributes[r].count)){n.dispose();for(let[r,i]of Object.entries(n.attributes))i instanceof e&&n.setAttribute(r,t(i,2*i.count))}}export{n,r as t};

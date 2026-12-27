@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{n as e}from"./goo-mesh-DiBPyFfv.js";var t=await e(new URL(new URL(`goo-spire-mesh.bin-CEEOpwSY.gz`,import.meta.url).href,``+import.meta.url),{bloom1:{corners:7774,index:41796,lo:[-3.89835,-2,-3.44556],size:[7.79873,8.04269,6.89125],bytes:185341},bloom2:{corners:6178,index:29802,lo:[-4.72631,-2.1,-4.82113],size:[9.91976,11.44951,9.66516],bytes:143466},bloom3:{corners:13736,index:67119,lo:[-9.27784,-2.2,-8.60657],size:[17.9496,17.70456,17.79989],bytes:315623}});export{t as gooSpireMesh};
