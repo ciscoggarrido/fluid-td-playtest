@@ -1,5 +1,5 @@
 //# allFunctionsCalledOnLoad
-import{i as e,n as t,o as n,r,t as i}from"./tokens-CHl0_BOc.js";import{n as a,t as o}from"./writing-CH_MurHo.js";import{t as s}from"./dom-write-DRWdyzGc.js";import{n as c,t as l}from"./mount-t18aQFBC.js";var u=`#version 300 es
+import{i as e,n as t,o as n,r,t as i}from"./tokens-CHl0_BOc.js";import{n as a,t as o}from"./writing-CH_MurHo.js";import{t as s}from"./dom-write-DRWdyzGc.js";import{n as c,t as l}from"./mount-HodT8yEe.js";var u=`#version 300 es
 in vec2 at; uniform vec4 rect; uniform vec2 view; uniform float pad; out vec2 p;
 void main() { p = at * (rect.zw + 2. * pad) - pad; vec2 s = (rect.xy + p) / view * 2. - 1.; gl_Position = vec4(s.x, -s.y, 0., 1.); }`,d=`#version 300 es
 precision highp float;
