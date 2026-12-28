@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+var e={water:0,pyro:1,electro:2,cryo:3},t=25e-6,n=1.5,r={burn:0,burnTime:0,zap:0,zapRange:0,stun:0,stunEvery:0,expose:0,exposeTime:0,slow:0,chill:0,chillTime:0},i=[{...r,clear:1,yield:1,soak:0,contact:1},{...r,clear:1.51,yield:16/9,soak:.045,contact:n,burn:.5,burnTime:5},{...r,clear:.416,yield:2.1,soak:.024,contact:n,zap:.756,zapRange:1.6,stun:.5,stunEvery:3,expose:.1,exposeTime:3},{...r,clear:.5875,yield:2.5,soak:.018,contact:n,slow:.85,chill:.5,chillTime:3}],a=t=>t===e.pyro||t===e.electro||t===e.cryo;export{a as i,e as n,i as r,t};
