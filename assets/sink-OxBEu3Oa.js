@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{m as e}from"./level-catalog-DMr5UYlI.js";import"./dress-BC0OJ6LJ.js";var t={levelling:.36,swarm:.47,lab:.46,powercell:.46,burner:.25,booster:.45,silo:.25,radar:.25,shield:.42,teleporter:.59,cryo:.44,pylon:.35,bazaar:.25,heavy:.4,mech:.42,outpost:.53},n=n=>n===`outpost`&&e(`outpost`)?0:t[n]??0,r=new Map;export{r as n,n as t};
