@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-quarry-demo data-demo-map="fused" data-build="a08e03f26847b7d0b51427d2d8713351488fbd98" lang="en">
+<html data-quarry-demo data-demo-map="fused" data-build="a3869b0bfe9267fed3b361c71707145871553f76" lang="en">
   <head>
 <script>
   const params = new URLSearchParams(location.search);
@@ -12,33 +12,37 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#16213d">
-    <meta name="description" content="Play the Endobastion: Coda demo. Defend Fused Shelves and the new grey maps against Gloom, charge the Gates and escape through the rift.">
+    <meta name="description" content="Play the Endobastion: Coda demo. Defend Fused Shelves and the new grey maps against Gloom, charge the Gates and call the dreadnought.">
     <title>Endobastion: Coda · Playtest</title>
     <link rel="icon" type="image/png" sizes="64x64" href="./assets/icon-ChI93kMj.png">
     <link rel="apple-touch-icon" href="./assets/icon-touch-B_eGw-um.png">
     <script>
       // The new look (src/quarry/skin/on.ts) shows nothing of the old menu first. main.ts takes this away again.
-      try { if ((new URLSearchParams(location.search).get('skin') ?? sessionStorage.getItem('goo-skin')) !== 'off') document.documentElement.classList.add('skin-coming'); } catch { /* a tab without storage */ }
+      const asked = new URLSearchParams(location.search).get('skin');
+      let kept = null;
+      try { kept = sessionStorage.getItem('goo-skin'); } catch { /* a tab without storage */ }
+      if (innerWidth >= 900 && innerHeight >= 560 && (asked ?? kept) !== 'off') document.documentElement.classList.add('skin-coming');
     </script>
-    <script type="module" crossorigin src="./assets/play-Bb6TyFO6.js"></script>
+    <script type="module" crossorigin src="./assets/play-DkOrpSBx.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="modulepreload" crossorigin href="./assets/updates-f-77iXcY.js">
-    <link rel="modulepreload" crossorigin href="./assets/level-catalog-DqLCn-QZ.js">
-    <link rel="modulepreload" crossorigin href="./assets/tutorial-preferences-DKxKDlx-.js">
+    <link rel="modulepreload" crossorigin href="./assets/updates-ib8_mEph.js">
+    <link rel="modulepreload" crossorigin href="./assets/level-catalog-DMr5UYlI.js">
+    <link rel="modulepreload" crossorigin href="./assets/tutorial-preferences-DOl9PF3C.js">
     <link rel="modulepreload" crossorigin href="./assets/out-of-sight-BPyYUnom.js">
-    <link rel="modulepreload" crossorigin href="./assets/sfx-I-n6wJej.js">
-    <link rel="modulepreload" crossorigin href="./assets/music-B1JRcpad.js">
-    <link rel="modulepreload" crossorigin href="./assets/sound-settings-NNPT5WeR.js">
+    <link rel="modulepreload" crossorigin href="./assets/sfx-68IipbNh.js">
+    <link rel="modulepreload" crossorigin href="./assets/music-B35FvvKj.js">
+    <link rel="modulepreload" crossorigin href="./assets/sound-settings-2Yf3AJeb.js">
     <link rel="modulepreload" crossorigin href="./assets/graphics-settings-CGT08LGY.js">
     <link rel="modulepreload" crossorigin href="./assets/interface-size-CtuYujm7.js">
-    <link rel="modulepreload" crossorigin href="./assets/settings-menu-CyC1G_l_.js">
+    <link rel="modulepreload" crossorigin href="./assets/settings-menu--xtxwU7o.js">
     <link rel="modulepreload" crossorigin href="./assets/auto-water-4xEmNukT.js">
     <link rel="modulepreload" crossorigin href="./assets/isolation-D90YtaIp.js">
     <link rel="modulepreload" crossorigin href="./assets/on-BRmxoVlJ.js">
     <link rel="modulepreload" crossorigin href="./assets/planets-CoitUMfi.js">
+    <link rel="modulepreload" crossorigin href="./assets/backdrop-CnKeMAF7.js">
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
     <link rel="stylesheet" crossorigin href="./assets/settings-menu-JXt4zdpH.css">
-    <link rel="stylesheet" crossorigin href="./assets/play-BcJXPeCF.css">
+    <link rel="stylesheet" crossorigin href="./assets/play-D8j_zwL5.css">
   <meta property="og:url" content="https://ciscoggarrido.github.io/fluid-td-playtest/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Endobastion: Coda">
@@ -53,13 +57,13 @@
   <body>
     <!-- A real frame of Fused Shelves, drifting slowly behind the menu. -->
     <div class="backdrop" aria-hidden="true">
-      <img src="./assets/backdrop-kGQGH0Tw.webp" alt="" width="1920" height="1008" fetchpriority="high" decoding="async">
+      <img alt="" width="1920" height="1008" fetchpriority="high" decoding="async">
     </div>
     <main>
       <nav class="controls" aria-label="Main menu">
         <header class="title">
           <div class="emblem" aria-hidden="true">
-            <img src="./assets/drops-Coci5SI1.webp" alt="" width="400" height="360">
+            <img alt="" width="400" height="360">
             <canvas width="400" height="360"></canvas>
           </div>
           <h1>Endobastion: Coda <span>Playtest</span></h1>

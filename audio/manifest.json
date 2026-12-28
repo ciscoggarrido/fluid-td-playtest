@@ -1917,6 +1917,7 @@
    ],
    "seconds": 6.764,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.brake": {
@@ -1933,6 +1934,7 @@
    ],
    "seconds": 2.172,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.touchdown": {
@@ -1949,6 +1951,7 @@
    ],
    "seconds": 3.765,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.pod": {
@@ -1969,6 +1972,7 @@
    ],
    "seconds": 2.436,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.unfold": {
@@ -1985,6 +1989,7 @@
    ],
    "seconds": 6.02,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.plate": {
@@ -2009,6 +2014,7 @@
    ],
    "seconds": 4.781,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.claw": {
@@ -2033,6 +2039,7 @@
    ],
    "seconds": 3.244,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.lift": {
@@ -2047,6 +2054,7 @@
    ],
    "seconds": 2.0,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.lock": {
@@ -2071,6 +2079,7 @@
    ],
    "seconds": 3.236,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.engine_start": {
@@ -2087,6 +2096,7 @@
    ],
    "seconds": 3.68,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.engine": {
@@ -2101,6 +2111,7 @@
    ],
    "seconds": 4.0,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.arm": {
@@ -2115,6 +2126,7 @@
    ],
    "seconds": 3.0,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.part": {
@@ -2135,6 +2147,7 @@
    ],
    "seconds": 5.886,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.weld": {
@@ -2159,6 +2172,7 @@
    ],
    "seconds": 4.009,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.swap_down": {
@@ -2175,6 +2189,7 @@
    ],
    "seconds": 3.986,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.swap_up": {
@@ -2191,6 +2206,7 @@
    ],
    "seconds": 4.189,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.armour_shut": {
@@ -2207,6 +2223,7 @@
    ],
    "seconds": 2.155,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.armour_ring": {
@@ -2231,6 +2248,7 @@
    ],
    "seconds": 5.533,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.armour_open": {
@@ -2247,6 +2265,7 @@
    ],
    "seconds": 3.148,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "corner.shield": {
@@ -2263,6 +2282,7 @@
    ],
    "seconds": 6.373,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "corner.claw": {
@@ -2279,6 +2299,7 @@
    ],
    "seconds": 3.901,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "corner.seeds": {
@@ -2295,6 +2316,7 @@
    ],
    "seconds": 2.933,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "corner.dish": {
@@ -2311,6 +2333,7 @@
    ],
    "seconds": 5.247,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "dreadnought.pass": {
@@ -2327,6 +2350,7 @@
    ],
    "seconds": 9.618,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.knock": {
@@ -2351,6 +2375,7 @@
    ],
    "seconds": 2.123,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "shuttle.jets": {
@@ -2365,6 +2390,7 @@
    ],
    "seconds": 3.0,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "shuttle.leave": {
@@ -2381,6 +2407,7 @@
    ],
    "seconds": 4.857,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.core_beat": {
@@ -2397,6 +2424,7 @@
    ],
    "seconds": 3.512,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.burst": {
@@ -2425,6 +2453,7 @@
    ],
    "seconds": 7.4,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.core_burst": {
@@ -2441,6 +2470,7 @@
    ],
    "seconds": 6.304,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.last_light": {
@@ -2457,6 +2487,7 @@
    ],
    "seconds": 7.692,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   },
   "hq.piston": {
@@ -2481,6 +2512,7 @@
    ],
    "seconds": 3.051,
    "stereo": false,
+   "scales": true,
    "made": "tools/audio/hq_sounds.py"
   }
  }
