@@ -1902,6 +1902,586 @@
    "seconds": 1.584,
    "stereo": false,
    "made": "tools/audio/hub_shop.py"
+  },
+  "hq.fall": {
+   "file": "hq.fall.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     6.764
+    ]
+   ],
+   "seconds": 6.764,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.brake": {
+   "file": "hq.brake.mp3",
+   "kind": "one",
+   "role": "bigshot",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     2.172
+    ]
+   ],
+   "seconds": 2.172,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.touchdown": {
+   "file": "hq.touchdown.mp3",
+   "kind": "one",
+   "role": "bigshot",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     3.765
+    ]
+   ],
+   "seconds": 3.765,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.pod": {
+   "file": "hq.pod.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     1.246
+    ],
+    [
+     1.246,
+     1.19
+    ]
+   ],
+   "seconds": 2.436,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.unfold": {
+   "file": "hq.unfold.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     6.02
+    ]
+   ],
+   "seconds": 6.02,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.plate": {
+   "file": "hq.plate.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     1.484
+    ],
+    [
+     1.484,
+     1.655
+    ],
+    [
+     3.138,
+     1.643
+    ]
+   ],
+   "seconds": 4.781,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.claw": {
+   "file": "hq.claw.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     1.051
+    ],
+    [
+     1.051,
+     1.053
+    ],
+    [
+     2.104,
+     1.14
+    ]
+   ],
+   "seconds": 3.244,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.lift": {
+   "file": "hq.lift.mp3",
+   "kind": "loop",
+   "role": "loop",
+   "bus": "heavy",
+   "slice": 4,
+   "loop": [
+    0.15,
+    2.15
+   ],
+   "seconds": 2.0,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.lock": {
+   "file": "hq.lock.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     1.075
+    ],
+    [
+     1.075,
+     1.077
+    ],
+    [
+     2.153,
+     1.083
+    ]
+   ],
+   "seconds": 3.236,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.engine_start": {
+   "file": "hq.engine_start.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     3.68
+    ]
+   ],
+   "seconds": 3.68,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.engine": {
+   "file": "hq.engine.mp3",
+   "kind": "loop",
+   "role": "loop",
+   "bus": "machine",
+   "slice": 4,
+   "loop": [
+    0.15,
+    4.15
+   ],
+   "seconds": 4.0,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.arm": {
+   "file": "hq.arm.mp3",
+   "kind": "loop",
+   "role": "loop",
+   "bus": "machine",
+   "slice": 4,
+   "loop": [
+    0.15,
+    3.15
+   ],
+   "seconds": 3.0,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.part": {
+   "file": "hq.part.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "light",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     2.987
+    ],
+    [
+     2.987,
+     2.899
+    ]
+   ],
+   "seconds": 5.886,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.weld": {
+   "file": "hq.weld.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "machine",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     1.33
+    ],
+    [
+     1.33,
+     1.347
+    ],
+    [
+     2.676,
+     1.333
+    ]
+   ],
+   "seconds": 4.009,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.swap_down": {
+   "file": "hq.swap_down.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     3.986
+    ]
+   ],
+   "seconds": 3.986,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.swap_up": {
+   "file": "hq.swap_up.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     4.189
+    ]
+   ],
+   "seconds": 4.189,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.armour_shut": {
+   "file": "hq.armour_shut.mp3",
+   "kind": "one",
+   "role": "bigshot",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     2.155
+    ]
+   ],
+   "seconds": 2.155,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.armour_ring": {
+   "file": "hq.armour_ring.mp3",
+   "kind": "one",
+   "role": "hit",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     1.862
+    ],
+    [
+     1.862,
+     1.84
+    ],
+    [
+     3.703,
+     1.83
+    ]
+   ],
+   "seconds": 5.533,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.armour_open": {
+   "file": "hq.armour_open.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     3.148
+    ]
+   ],
+   "seconds": 3.148,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "corner.shield": {
+   "file": "corner.shield.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     6.373
+    ]
+   ],
+   "seconds": 6.373,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "corner.claw": {
+   "file": "corner.claw.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "machine",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     3.902
+    ]
+   ],
+   "seconds": 3.901,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "corner.seeds": {
+   "file": "corner.seeds.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "machine",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     2.933
+    ]
+   ],
+   "seconds": 2.933,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "corner.dish": {
+   "file": "corner.dish.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "machine",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     5.247
+    ]
+   ],
+   "seconds": 5.247,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "dreadnought.pass": {
+   "file": "dreadnought.pass.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     9.618
+    ]
+   ],
+   "seconds": 9.618,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.knock": {
+   "file": "hq.knock.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     0.733
+    ],
+    [
+     0.733,
+     0.706
+    ],
+    [
+     1.439,
+     0.684
+    ]
+   ],
+   "seconds": 2.123,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "shuttle.jets": {
+   "file": "shuttle.jets.mp3",
+   "kind": "loop",
+   "role": "loop",
+   "bus": "heavy",
+   "slice": 4,
+   "loop": [
+    0.15,
+    3.15
+   ],
+   "seconds": 3.0,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "shuttle.leave": {
+   "file": "shuttle.leave.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     4.857
+    ]
+   ],
+   "seconds": 4.857,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.core_beat": {
+   "file": "hq.core_beat.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     3.512
+    ]
+   ],
+   "seconds": 3.512,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.burst": {
+   "file": "hq.burst.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     1.84
+    ],
+    [
+     1.84,
+     1.871
+    ],
+    [
+     3.711,
+     1.884
+    ],
+    [
+     5.596,
+     1.804
+    ]
+   ],
+   "seconds": 7.4,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.core_burst": {
+   "file": "hq.core_burst.mp3",
+   "kind": "one",
+   "role": "bigshot",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     6.304
+    ]
+   ],
+   "seconds": 6.304,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.last_light": {
+   "file": "hq.last_light.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     7.692
+    ]
+   ],
+   "seconds": 7.692,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
+  },
+  "hq.piston": {
+   "file": "hq.piston.mp3",
+   "kind": "one",
+   "role": "event",
+   "bus": "heavy",
+   "slice": 4,
+   "variants": [
+    [
+     0.0,
+     1.007
+    ],
+    [
+     1.007,
+     1.03
+    ],
+    [
+     2.037,
+     1.014
+    ]
+   ],
+   "seconds": 3.051,
+   "stereo": false,
+   "made": "tools/audio/hq_sounds.py"
   }
  }
 }
