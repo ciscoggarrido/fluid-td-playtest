@@ -1,5 +1,5 @@
 //# allFunctionsCalledOnLoad
-import"./surface-DyXZc0-4.js";import{A as e,Dt as t,Lt as n,Rn as r,Tt as i,U as a,Yt as o,an as s,ar as c,ft as l,in as u,j as d,jr as f,mt as p,no as m,or as h,qt as g,ro as _,ta as v,zi as y}from"./three.core-DYovrwfO.js";import{d as b}from"./goo-look-BdFvHigt.js";import{F as ee}from"./painted-lights-DI06FIp0.js";import{i as x,t as S}from"./palette-C4cx_Vsy.js";import{n as te}from"./friendly-liquid-BfBWYKQO.js";import{h as ne}from"./rect-pads-hD24m-wc.js";import"./world-CzyW9gAy.js";import{S as re,U as C}from"./tuning-svp58Zyw.js";import{r as ie}from"./structure-footprints-DUsoDvEc.js";var w=10,T=`
+import"./surface-DyXZc0-4.js";import{A as e,Dt as t,Lt as n,Rn as r,Tt as i,U as a,Yt as o,an as s,ar as c,ft as l,in as u,j as d,jr as f,mt as p,no as m,or as h,qt as g,ro as _,ta as v,zi as y}from"./three.core-DYovrwfO.js";import{d as b}from"./goo-look-BdFvHigt.js";import{F as ee}from"./painted-lights-X8QqUqf6.js";import{i as x,t as S}from"./palette-C4cx_Vsy.js";import{n as te}from"./friendly-liquid-BfBWYKQO.js";import{h as ne}from"./rect-pads-hD24m-wc.js";import"./world-CzyW9gAy.js";import{S as re,U as C}from"./tuning-svp58Zyw.js";import{r as ie}from"./structure-footprints-DUsoDvEc.js";var w=10,T=`
   float sat(float x) { return clamp(x, 0., 1.); }
   float sq(float x) { return x*x; }
   float hash(float x) {
