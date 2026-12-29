@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+var e=[`network`,`effects`,`machines`,`camera`,`floor`,`gloom`,`ambience`,`hud`,`terrain`];function t(t){let n=new URLSearchParams(t).getAll(`artpass`).flatMap(e=>e.split(`,`).map(e=>e.trim()));if(n.includes(`0`)||n.includes(`off`))return new Set;let r=n.includes(`all`)?[]:e.filter(e=>n.includes(e));return new Set(r.length?r:e)}var n=t(globalThis.window?.location?.search??``);function r(e){return n.has(e)}export{r as t};
