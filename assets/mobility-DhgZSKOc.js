@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{t as e}from"./roster-BRK6-tT7.js";var t=`:drives`;function n(e){return e.document?new URLSearchParams(e.location?.search??``).get(`looks`)!==`old`:typeof e.name==`string`?e.name.includes(t):e.process?.env?.LOOKS===`new`}var r=n(globalThis),i=r?t:``,a={turret:!0,...e(e=>e.walks),outpost:r};function o(e){return(e.mobile??(e.kind!==`hq`&&a[e.kind]))===!0}export{i as n,o as t};
