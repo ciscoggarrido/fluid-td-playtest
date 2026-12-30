@@ -9,6 +9,17 @@
 // script handed on from here would cost more than the detour: Chrome keeps no
 // compiled code for one, and would compile the whole game again on every visit.
 const NEED = ['document', 'iframe', 'worker'];
+/** The site sometimes fails to send a file: ask twice more before that is the answer. A worker that misses its first file
+ * leaves its work to the page, and a page that does is GitHub's error. (Every other file: src/load-again.page.js.) */
+const WAITS = [400, 1500];
+async function ask(request) {
+  for (const wait of WAITS) {
+    const response = await fetch(request).catch(() => undefined);
+    if (response && response.status < 500 && response.status !== 429) return response;
+    await new Promise(done => setTimeout(done, wait));
+  }
+  return fetch(request);
+}
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', event => {
@@ -17,7 +28,7 @@ self.addEventListener('fetch', event => {
   // Static imports have destination 'worker' too. They use CORS and start no new client, so keep the browser's script cache.
   if (request.destination === 'worker' && request.mode === 'cors' && event.resultingClientId === '') return;
   if (request.cache === 'only-if-cached' && request.mode !== 'same-origin') return;
-  event.respondWith(fetch(request).then(response => {
+  event.respondWith(ask(request).then(response => {
     if (response.status === 0 || response.type === 'opaque' || response.type === 'opaqueredirect') return response;
     const headers = new Headers(response.headers);
     headers.set('Cross-Origin-Opener-Policy', 'same-origin');

@@ -1,14 +1,75 @@
 <!doctype html>
-<html data-quarry-demo data-demo-map="fused" data-build="65cac73049c0680430854f6ed8f6090355dc81ab" lang="en" data-true-paint>
+<html data-quarry-demo data-demo-map="fused" data-build="0bb21a9a46522c5d36283ad7af0530606acfef4f" lang="en" data-true-paint>
   <head>
     <meta charset="UTF-8" />
+    <script>(() => {
+  const KEY = 'goo-load-again', TRIES = 2, WAITS = [1000, 3000, 6000];
+  const MISSING = /dynamically imported module|importing a module script|unable to preload|failed to fetch|networkerror|load failed|did not load/i;
+  const framed = window.name === 'match-behind-menu' && window.parent !== window;
+  let seen = !framed, up = false, busy = false, otherwise = [];
+  if (framed) addEventListener('message', e => { if (e.source === window.parent && e.data && e.data.menu === 'show') seen = true; });
+  const here = location.pathname + location.search;
+  const tried = () => { const [n, at] = JSON.parse(sessionStorage.getItem(KEY) || '[0]'); return at === here ? n : 0; };
+  const forget = () => { try { sessionStorage.removeItem(KEY); } catch { /* a tab without storage */ } };
+  function say(text, over) {
+    if (over) document.documentElement.classList.remove('skin-coming');
+    const cover = document.getElementById('boot-cover'), line = cover && cover.querySelector('p');
+    if (!line) return;
+    line.textContent = text;
+    if (!over) return;
+    cover.classList.add('failed');
+    const bar = cover.querySelector('.boot-bar');
+    if (bar) bar.hidden = true;
+  }
+  function giveUp() {
+    busy = false;
+    forget(); // The player's own reload starts afresh.
+    say('Something went wrong while loading. Reload the page to try again.', true);
+    for (const next of otherwise.splice(0)) next();
+  }
+  function whenItAnswers(tries, round) {
+    if (round === WAITS.length) return giveUp();
+    setTimeout(async () => {
+      const answer = await fetch(location.href, { cache: 'no-store' }).catch(() => null);
+      if (up) return;
+      if (!answer || !answer.ok) return whenItAnswers(tries, round + 1);
+      try { sessionStorage.setItem(KEY, JSON.stringify([tries + 1, here])); } catch { return giveUp(); }
+      if (framed) window.parent.location.replace(location.href); else location.reload();
+    }, WAITS[round]);
+  }
+  function missed() {
+    if (up || !seen || busy) return;
+    let tries;
+    try { tries = tried(); } catch { return giveUp(); }
+    if (tries >= TRIES) return giveUp();
+    busy = true;
+    say('A file didn’t load. Trying again');
+    whenItAnswers(tries, 0);
+  }
+  const isMissing = error => MISSING.test(String(error && error.message || error));
+  addEventListener('error', e => {
+    const from = e.target;
+    if (from && (from.tagName === 'SCRIPT' || from.tagName === 'LINK' && from.rel === 'stylesheet')) missed();
+  }, true);
+  addEventListener('unhandledrejection', e => { if (isMissing(e.reason)) missed(); });
+  window.loadAgain = {
+    missed(error, next) {
+      if (up || !seen || !isMissing(error)) return next();
+      otherwise.push(next);
+      missed();
+    },
+    busy: () => busy,
+    done() { up = true; busy = false; forget(); },
+  };
+})();
+</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Quarry Escape · Endobastion: Coda</title>
     <link rel="icon" type="image/png" sizes="64x64" href="./assets/icon-ChI93kMj.png" />
     <link rel="apple-touch-icon" href="./assets/icon-touch-B_eGw-um.png" />
     <meta name="claude:search" content="A Three.js meadow corner for a 3D tower defense: bright tiered grass terraces with rounded edges and stone-block cliffs, a ramp, an island, a pond, round trees, boulders, flowers and a red-roofed cottage, with glossy black Gloom flowing out of a crack in the ground, reflecting the scene, wilting the grass, and a water cannon on the island that squirts it back." />
     <script>try{const s=new URLSearchParams(location.search).get("skin")??sessionStorage.getItem("goo-skin");if(s!=="off")document.documentElement.classList.add("skin-coming")}catch{}</script>
-    <script type="module" crossorigin src="./assets/meadow-XN3Tio0O.js"></script>
+    <script type="module" crossorigin src="./assets/meadow-DloQg0nM.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
     <link rel="modulepreload" crossorigin href="./assets/level-catalog-Kz_3MJmo.js">
     <link rel="modulepreload" crossorigin href="./assets/big-small-CGc0sBy9.js">
@@ -56,74 +117,74 @@
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
     <link rel="stylesheet" crossorigin href="./assets/meadow-Cs6vFT0v.css">
     <link rel="stylesheet" crossorigin href="./assets/style-DvbdOu86.css">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/main-pgZ1X1Hj.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/boss-bar-BKohOP_3.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/stage-DE8U94S4.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/main-ByVXsEwo.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/boss-bar-CHfaMeeb.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/stage-CfF3WNsK.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/art-pass-BnT88r0_.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/glsl-BcxHEgWQ.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/blight-ChEwj0Vg.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/fx-CpVUGDTj.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/water-seam-DoO2eM2V.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/surface-HM_bKxYd.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/meadow-fur-CXchLTlR.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/meadow-fur-DFar8F3U.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/canal-ring-BYvnTbr7.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/gate-feed-DRDxyyyS.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/gate-feed-BXrUvdo3.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/far-shapes-p0WUs1GY.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/weather-BUivTOvv.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/corner-shade-PYlyUVJI.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/credits-BcuWpBEF.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/play-ui-CX3FqksB.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/play-ui-C-gB_skV.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/old-places-BOIOf6eT.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/model-BOpUaUjc.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/power-view-CMd1I1IU.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/mortar-footprint-5uLRjqjf.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/model-Br40ceUM.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/power-view-BAAYl5GC.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/mortar-footprint-zv_gfJNw.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/world-BLW_YpnW.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/backdrop-CfGTDpel.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/backdrop-CFL8-fh9.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/polish-CSwFPsBQ.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/meadow-DDSFe61L.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/turrets-D2VWpIVy.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/studio-mesh-D3-bH2Nb.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/turrets-DBKIu8fk.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/studio-mesh-Bye-5YHv.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/sea-DsbUg1ga.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/coastal-air-lKFEQifg.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/fused-dressing-D4L2j1NK.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/fused-dressing-C_tzFesk.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/waterside-BKS_ikOV.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/BufferGeometryUtils-BX4otj2p.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/estuary-H2dp84Ls.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/estuary-wzYBlWXp.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/pines-C2s1_4MK.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/withered-DZeTh3J6.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/reacts-vKpXCoOO.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/part-texture-DLaOCVhQ.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/structure-footprints-CVQZ4O5b.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/structure-footprints-FomrXfez.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/rounded-box-B1ZhUrcu.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/scene-walk-CZKVDTSo.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/shader-noise-BpngFJIe.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/goo-roots-8Rw9WfzK.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/goo-taste-CTXjTxkQ.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/spikes-BMAN1zZn.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/goo-roots-DoRXBfOh.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/goo-taste-B7oB-dbu.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/spikes-DXHlUGLg.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/greybox-Cdu7Ydu7.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/cinder-view-6hupoyKL.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/cinder-view-DorTgTxQ.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/wind-BTusD0r-.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/Pass-1SyHT_ae.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/power-B3xcjy7S.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/power-DLTsji9U.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/dom-write-CwI3JDoD.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/held-healing-B5lN5I53.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/director-NvN2VN5H.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/streak-ink-CcepeQ59.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/roster-Cm5RPCFT.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/ground-pipes-Cog1G74G.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/support-view-h9yW6Hn9.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/held-healing-C3e0eZIy.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/director-5VnNMwME.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/streak-ink-DyZ7eHMr.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/roster-aeE2PMrt.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/ground-pipes-B7JK7j3v.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/support-view-DBkDoTb3.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/word-looks-BqBJTzml.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/cinder-hud-DnVLA0vT.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/cinder-hud-DC2PKrvo.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/selection-portraits-DqtSOIwH.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/goo-float-DQH-xxEi.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/helix-view-CP4LWn6I.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/placement-BetD5RJX.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/indigo-view-TGuLPbIT.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/helix-view-D5GMe2vb.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/placement-CsNbJSap.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/indigo-view-B4JAfio4.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/island-contact-CGvN3osu.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/structure-readout-is1RV3k1.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/spawner-status-DCa1YxOI.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/structure-readout-CxFCe535.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/spawner-status-C-6rYJe-.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/progress-pace-QDFGrBAN.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/coverage-view-BbMkkpQo.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/coverage-view-DqbRMVQ7.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/room-CmCkUEw_.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/serpent-rig-Dr7BPPDZ.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/vision-mode-DXO2I8BA.js">
@@ -136,23 +197,23 @@
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/picture-pFJn3wov.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/pool-cut-CsN9lCyf.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/sfx-68IipbNh.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/rect-pads-zZjOm6Oz.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/host-D-t1e5BM.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/rect-pads-BtUmmthC.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/host-CA170U3z.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/music-B35FvvKj.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/sound-panel-CfnZ1yGu.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/sound-settings-2Yf3AJeb.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/roulette-H0Ce06vM.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/worlds-Cci1MdmS.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/state-DABuQJFw.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/ui-CbiN3yvj.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/science-Dxfk6XPM.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/floor-light-ChB9DWKy.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/state-C1cLDg5H.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/ui-2puKjLJr.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/science-ConCrSrT.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/floor-light-CQICx7pn.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/gate-status-D3l_TIYP.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/network-R-jne2za.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/network-Tn5OIK56.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/tip-dtt22iwQ.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/auto-water-4xEmNukT.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/interface-study-DcxBKdPa.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/evacuation-B4nKRKL3.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/evacuation-D6eqwaAP.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/page-shows-B8sEbMCa.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/interface-size-CtuYujm7.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/settings-menu-bQQYsYb6.js">
@@ -161,13 +222,13 @@
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/tutorial-preferences-DvK3Z-dz.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/meteor-Q1TYcYjy.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/camera-C62CZzZ5.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/quest-words-XgDm9ArK.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/mobility-DzBEldl4.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/build-slots-C7j39SsZ.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/camps-BodV-XGF.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/quest-words-D-9uXcr9.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/mobility-B0RZlG7w.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/build-slots-C2dljfQs.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/camps-CI-zRDc1.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/simple-shapes-CmynyTt1.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/tiled-draws-C9vAoSWO.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/boot-cover-BCMnKiDp.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/boot-cover-DOZNgthR.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/sky-4MJKlhLI.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/draw-order-DgQUOuvx.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/mesh-DZpaVaXs.js">
@@ -183,28 +244,28 @@
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/water-ink-QiVVVxMf.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/marks-C7A8iA23.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/fused-cascade-B2h0C6FB.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/gate-model-Btp9m-L_.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/gate-model-CsCqtx-T.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/strands-DH3ogYkE.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/network-ink-DTCOk4tR.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/water-budget-BuLtpB4i.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/water-budget-CE0pJLqZ.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/dockrunner-Bg2BynO1.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/Torro-128-OrLorSJ3.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/vents-DSo7tWvm.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/unit-ground-ChGs6Qt6.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/variant-cards-DWbsZl_4.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/vents-cfWq3ldG.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/unit-ground-BROkQ82v.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/variant-cards-By5mxojd.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/job-signs-CjPU8OP1.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/upgrade-bazaar-Cmg73vYJ.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/mecha-bay-CpRZxmLr.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/upgrade-bazaar-BdmT0la2.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/mecha-bay-D02jVxn5.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/building-coat-OHEnKrvk.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/rigid-fuse-BEm8u5oM.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/level5-works-CwL0BupW.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/level5-works-Dho990yL.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/dress-CxOH80RO.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/bit-by-bit-WcRKfp7p.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/pulse-turret-rig-D4oHD9Xm.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/pulse-turret-rig-OCjHCyXF.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/ray-runs-CFiUVvxb.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/gatling-post-rig-D7_vHbTB.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/gatling-post-rig-DarSWlSx.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/sink-Dv6IY3Jy.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/goo-wither-CmnLpPSe.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/goo-wither-CsTsRiVO.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/spot-light-DJZxVhGK.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/goo-sim-COTYM1rm.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/footprints-B16lsfNP.js">
@@ -213,7 +274,7 @@
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/goo-mesh-DiBPyFfv.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/goo-base-e7KWc9Cj.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/ConvexGeometry-CDgZlvvY.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/cinder-bars-C-UJepFF.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/cinder-bars-D3AvQ1YF.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/snapshot-clock-BbzeheO5.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/flock-OB9GHj2t.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/threat-fire-CCLqXmrs.js">
@@ -221,8 +282,9 @@
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/writing-CH_MurHo.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/icons-DcKKDSwZ.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/goo-wasm-ChoQciDn.js">
-    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/buildings-CtNxXnMD.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/buildings-Bo25YzHJ.js">
     <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/concrete-stamps-DH80_wg1.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/load-again-CF2-F2S3.js">
   <meta property="og:type" content="website">
 <meta property="og:title" content="Endobastion: Coda">
 <meta property="og:description" content="Gloom floods your world. Push it back with big water machines. Play the demo.">
