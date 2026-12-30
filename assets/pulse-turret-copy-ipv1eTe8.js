@@ -1,0 +1,157 @@
+//# allFunctionsCalledOnLoad
+import{s as e}from"./three.module-D_XAK0-V.js";import{ar as t,j as n}from"./three.core-DYovrwfO.js";import{t as r}from"./rounded-box-B1ZhUrcu.js";import{i,t as a}from"./shader-noise-BpngFJIe.js";import{t as o}from"./art-pass-BnT88r0_.js";function s(e){let t=new URLSearchParams(e),n=new Set(t.getAll(`allied2`).flatMap(e=>e.split(`,`).map(e=>e.trim()))),r=new Set(t.getAll(`round2off`).flatMap(e=>e.split(`,`))),i=t.get(`round2`)!==`0`&&!n.has(`0`)&&t.get(`finish`)!==`plain`&&t.get(`round`)!==`0`;return e=>i&&!r.has(e)&&(!n.size||n.has(e))&&(e!==`power`||t.get(`station`)!==`0`)}var c=s(globalThis.location?.search??`?allied2=0`),l=(e=typeof location>`u`?``:location.search)=>new URLSearchParams(e).get(`finish`)!==`plain`,u=typeof location>`u`||new URLSearchParams(location.search).get(`round`)!==`0`,d=-1e3,f={ceramic:{steel:.1,edge:.45,chips:.22,tone:.06},team:{steel:.3,edge:1,chips:.45,tone:.16},metal:{steel:1,edge:u?.7:1.2,chips:0,tone:.2},rubber:{steel:.35,edge:.45,chips:0,tone:.08}},p=e=>e.toFixed(3),m=e=>{let{steel:t,edge:n,chips:r,tone:i}=f[e];return`vec4(${[t,n,r,i].map(p).join(`, `)})`},h=`
+  float most = max(vColor.r, max(vColor.g, vColor.b)), least = min(vColor.r, min(vColor.g, vColor.b)), hue = smoothstep(.10, .25, (most - least) / max(most, .001));
+  look = mix(mix(${m(`metal`)}, mix(${m(`rubber`)}, ${m(`team`)}, smoothstep(.06, .16, most)), hue), ${m(`ceramic`)}, smoothstep(.45, .65, least));
+  look.z *= .5;`,g=c(`frame`)?`
+        // Thick, coarse castings have a low broad reflection. Let the sky catch only the upper lip.
+        float castIron = 1. - smoothstep(.114, .176, max(diffuse.r, max(diffuse.g, diffuse.b)));
+        float crown = smoothstep(.28, .82, lit);
+        float lip = light * crown * far * smoothstep(.5, .9, ptDetail.w);
+        roughnessFactor = mix(roughnessFactor, .81 + .06 * (broad - .5) - .34 * lip, castIron);
+        ptSky *= mix(1., .22 + .54 * lip, castIron);
+        float slab = mix(.64, 1.47, crown) + .26 * (broad - .5);
+        diffuseColor.rgb *= mix(1., slab, castIron);`:``;function _(e){let t=e.userData.role,n=o(`machines`);if(t!==`tinted`&&!f[t])return e;let r=t===`metal`?g:``;return e.customProgramCacheKey=()=>`painted-finish/8/`+t+(n?`/quiet`:``)+(r?`/allied2`:``),e.onBeforeCompile=e=>{let o=`varying vec3 ptP, ptEdge; varying vec4 ptDetail;
+`;e.vertexShader=o+`attribute vec3 rimDistance; attribute vec4 trimData;
+`+e.vertexShader.replace(`#include <begin_vertex>`,`
+      #include <begin_vertex>
+      ptP = position * 284.444444; ptEdge = rimDistance; ptDetail = trimData;
+    `),e.fragmentShader=o+a(`ptHash`)+i(`ptNoise`,`ptHash`)+`float ptSky;
+`+e.fragmentShader.replace(`#include <roughnessmap_fragment>`,`
+        #include <roughnessmap_fragment>
+        vec4 look = ${t===`tinted`?`vec4(0.)`:m(t)}; // Its steel, its edges, its chips, its tone.
+        ${t===`tinted`?h:``}
+        // The plate's own plane, or the grain is drawn out into streaks on a slanted one.
+        vec3 lies = abs(cross(dFdx(ptP), dFdy(ptP)));
+        vec2 st = lies.x > lies.y && lies.x > lies.z ? ptP.zy : lies.y > lies.z ? ptP.xz : ptP.xy;
+        float px = max(.01, length(fwidth(ptP))), near = 1. - smoothstep(1., 7., px);${n?`
+        // At tactical distance, keep the folds and base colour, but let minor seams and mottling recede.
+        float quietDetail = smoothstep(4., 12., px); look.w *= 1. - .22 * quietDetail;`:``}
+        // Three sizes of unevenness: a plate's, a hand's, a scratch's.
+        float broad = ptNoise(st * .011), patchy = ptNoise(st * .052 + 7.), fleck = near > 0. ? ptNoise(st * .55) : .5;
+        vec3 goes = step(ptEdge, vec3(${p(d/2)})), away = mix(max(ptEdge, 0.), vec3(100.), goes), inward = mix(vec3(100.), max(${p(d)} - ptEdge, 0.), goes);
+        float rim = min(away.x, min(away.y, away.z)), nook = min(inward.x, min(inward.y, inward.z));
+        vec2 cuts = abs(ptDetail.xy);
+        ${t===`ceramic`?`cuts = abs(cuts - ptDetail.zz);`:``}
+        float seam = min(cuts.x, cuts.y);
+        // Never thinner than a pixel, and fainter as it gets wider than it was drawn.
+        float wide = .9 + .55 * px, light = 1. - smoothstep(wide * .45, wide, rim), far = 1.4 / (1.4 + .10 * px);
+        float cut = (1. - smoothstep(.25, .75 + .6 * px, seam)) * (1.25 / (1.25 + .12 * px));
+        float dark = 1. - smoothstep(0., 2.2 + .9 * px, nook);
+        // Soft shade in a corner, and dust behind a worn edge: what a painter lays round every plate.
+        float shade = exp(-nook * .16), dust = exp(-rim * .22) * smoothstep(.35, .75, patchy * .6 + broad * .4);
+        // Paint comes off in small bites out of a fold, here and there: from play height nothing of it is left.
+        float bite = near > 0. && look.z > 0. ? ptNoise(st * .16 + 3.) * .72 + fleck * .28 : 0.;
+        float chip = (1. - smoothstep(.4, 1.1, rim - ${t===`tinted`?`3.5`:`6.`} * (bite - .72))) * step(.67, bite) * smoothstep(.42, .60, broad) * near;
+        ${t===`metal`||t===`tinted`?`
+          vec2 brush = vec2(dot(ptP, vec3(.05, .02, .04)), ptDetail.z * 1.7 + ptP.y * .35);
+          float lines = (ptNoise(brush) - .5) * near;
+          diffuseColor.rgb *= 1. + .20 * lines * smoothstep(.5, 1., look.x);`:``}
+        diffuseColor.rgb *= ptDetail.w * (1. + look.w * (broad - .5 + .6 * (patchy - .5)));
+        diffuseColor.rgb *= 1. - .70 * cut${n?` * (1. - .25 * quietDetail)`:``};
+        diffuseColor.rgb *= (1. - .50 * dark) * (1. - .34 * shade) * (1. - look.w * 1.3 * dust);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.66, .60, .53), look.z * chip);
+        // What sits deep keeps its dark edges, or a mark cut into a lamp turns grey.
+        // A light fold on a machine's outline brings dark steel close to the grass behind it: the sky lights what faces up, the sides stay dark.
+        float lit = ${u?`mix(.25, 1., smoothstep(.35, .8, inverseTransformDirection(normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))), viewMatrix).y))`:`1.`};
+        diffuseColor.rgb += (diffuseColor.rgb * .8 + .05) * look.y * light * lit * far * smoothstep(.5, .9, ptDetail.w);
+        roughnessFactor = clamp(roughnessFactor + .10 * (patchy - .5) + .12 * chip, .18, .84);
+        ptSky = look.x * (1. - .6 * dark) * ptDetail.w;${r}
+      `).replace(`#include <normal_fragment_maps>`,`
+        #include <normal_fragment_maps>
+        vec3 plane = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));
+        normal = normalize(mix(plane, normal, smoothstep(.86, .96, dot(plane, normal))));
+      `).replace(`#include <opaque_fragment>`,`
+        // What a dull mirror shows out here: a light sky, a line of haze, dark ground.
+        vec3 back = inverseTransformDirection(reflect(-normalize(vViewPosition), normal), viewMatrix);
+        float up = back.y + .10 * (ptNoise(st * vec2(.02, .09)) - .5), sheen = smoothstep(-.15, .30, up) * .55 + smoothstep(.35, .95, up) * .75;
+        // What lies flat under this camera keeps its colour (sheen is 1 there), sides go darker.
+        outgoingLight *= mix(1., .68 + .30 * sheen, min(1., ptSky));
+        // A round part and a slope catch the sky's brightest spot, in the colour of their metal.
+        float bright = 1. - up; bright = (exp(-bright * bright * 24.) + .55 * exp(-(up - .02) * (up - .02) * 40.)) * max(0., ptSky - .3);
+        outgoingLight += ptSky * vec3(.006, .007, .009) * sheen + .16 * bright * diffuseColor.rgb / max(.02, max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)));
+        #include <opaque_fragment>
+      `)},e}function v(e,t,n={}){let r=e,o=Math.PI/2,s=.9/255,c=.9/256,l=s,u=(e,t,n,i=0)=>new r.MeshStandardMaterial({color:e,roughness:t,metalness:n,emissive:i?e:0,emissiveIntensity:i}),d=u(0xe6e6e5,.39,.055),f=u(0xdf7027,.31,.14),p=u(6051412,.34,.38),m=u(6051412,.34,.48),h=u(4406845,.39,.27),g=u(5722447,.57,.04),_=u(8617082,.44,.3),v=u(0xfa9a25,.27,.12,1.42),y=u(0xee7b17,.27,.12,.36),b=u(0xf97f0d,.27,.12,1.31),x=(e,t)=>{let n=u(0xfa9a25,.27,.12,2.1);return n.customProgramCacheKey=()=>`pulse-lens/`+e+t,n.onBeforeCompile=n=>{let r=`varying vec3 wtP;
+`;n.vertexShader=r+n.vertexShader.replace(`#include <begin_vertex>`,`#include <begin_vertex>
+wtP=position*`+(202/.9).toFixed(3)+`;`),n.fragmentShader=r+n.fragmentShader.replace(`#include <opaque_fragment>`,`float core=exp(-pow2(wtP.`+t+`*.53)-pow4(wtP.`+e+`*.118));
+outgoingLight*=.25+core*vec3(1.12,2.5,2.4);
+#include <opaque_fragment>`)},n},S=x(`x`,`y`),C=x(`z`,`x`);function w(e,t){e.userData.role=t;let n=t===`metal`,r=t===`team`;e.customProgramCacheKey=()=>`pulse/finish/1/`+t,e.onBeforeCompile=e=>{e.vertexShader=`varying vec3 ptP,ptEdge; varying vec4 ptDetail;
+attribute vec3 rimDistance; attribute vec4 trimData;
+`+e.vertexShader.replace(`#include <begin_vertex>`,`
+          #include <begin_vertex>
+          ptP=position*284.444444;
+          ptEdge=rimDistance;
+          ptDetail=trimData;
+        `),e.fragmentShader=`varying vec3 ptP,ptEdge; varying vec4 ptDetail;
+
+        ${a(`ptHash`)}
+        ${i(`ptNoise`,`ptHash`)}
+      `+e.fragmentShader.replace(`#include <roughnessmap_fragment>`,`
+        #include <roughnessmap_fragment>
+        vec2 st = ptP.xy+ptP.z*vec2(.71,-.92);
+        float px = max(.01,length(fwidth(ptP)));
+        float detail = 1.-smoothstep(.65,3.8,px);
+        float fleck = ptNoise(st*1.52);
+        float patchy = ptNoise(st*.26);
+        float rim = min(ptEdge.x,min(ptEdge.y,ptEdge.z));
+        vec2 cuts = abs(ptDetail.xy);
+        ${t===`ceramic`?`cuts=abs(cuts-ptDetail.zz);`:``}
+        float seam = min(cuts.x,cuts.y);
+        float line = 1.-smoothstep(.09,.28+.38*px,seam);
+        float edge = 1.-smoothstep(.05,.58+.28*px,rim);
+        float chip = smoothstep(.59,.82,.6*patchy+.4*fleck);
+        float dirt = (1.-smoothstep(.0,2.1,seam))*(.12+.14*patchy);
+        float scuff = (1.-smoothstep(.1,1.8,rim))*smoothstep(.67,.89,patchy)*detail;
+        float wear = edge*(.12+.72*chip)*detail;
+        float grain = (fleck-.5)*detail;
+        ${n?`
+          vec2 brush = vec2(dot(ptP,vec3(.08,.03,.063)),ptDetail.z*2.7);
+          float lines = (ptNoise(brush)-.5)*(1.-smoothstep(.16,1.7,fwidth(brush.y)*.37));
+          grain = .34*grain + 1.08*lines*detail;
+          diffuseColor.rgb *= 1.+.137*grain;
+        `:``}
+        diffuseColor.rgb *= ptDetail.w*(1.+(.05*grain+.045*(patchy-.5))*detail);
+        diffuseColor.rgb *= 1.-detail*(.57*line+dirt);
+        diffuseColor.rgb *= 1.-scuff*(.20+.28*fleck);
+        diffuseColor.rgb += diffuseColor.rgb*edge*.21*detail;
+        diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.72,.60,.48),wear*${r?`.70`:n?`.42`:`.16`});
+        diffuseColor.rgb *= 1.-.44*chip*edge*detail*smoothstep(.71,.91,fleck);
+        roughnessFactor = clamp(roughnessFactor+.052*grain+.11*wear+.12*line*detail,.18,.84);
+      `)}}w(d,`ceramic`),w(f,`team`);for(let e of[_,p,m,h])w(e,`metal`);w(g,`rubber`),b.userData.role=`glow`;for(let e of[v,y,S,C])e.userData.role=`lamp`;function T(e){if(e.material.emissiveIntensity)return;let t=e.geometry,n=t.attributes.position,i=n.count,a=new Float32Array(3*i).fill(100),o=new Float32Array(4*i),s=e.name.slice(e.name.lastIndexOf(`_`)+1),l=/Collar|shaft|bore|heatSink/.test(s);for(let t=0;t<i;t++){let r=n.getX(t)/c,i=n.getY(t)/c,u=n.getZ(t)/c,f=100,p=100,m=1;switch(s){case`arm`:f=u-6+.17*(i-25),p=u+35-.09*(i-32);break;case`bridgeCap`:f=u+88;break;case`hipCowl`:f=u-12;break;case`footArmour`:f=u-14,m=.85+.15*Math.min(1,(i-9)/10);break;case`rearShell`:f=r-42,p=r+42;break;case`casting`:f=r,p=u;break;case`sleeve`:a[3*t]=26.5+u,a[3*t+1]=26.5-u;break;case`ventSlots`:a[3*t]=Math.min(...[62,78,91,104].map(e=>Math.abs(e-u))),a[3*t+1]=Math.min(...[71,84,97,115].map(e=>Math.abs(e-u)));break;case`bearing`:f=i-150.8,p=i-99;break;case`bore`:m=.2;break;case`octagon`:a[3*t]=15+u,a[3*t+1]=15-u;break;case`lip`:m=u<171?.45:1;break;case`ventWell`:case`lampBezel`:m=.36;break;case`heatSink`:case`channel`:case`lampSeat`:m=.5}let h=e.material===d?s===`casting`?27:0:l?u:i;o[4*t]=f,o[4*t+1]=p,o[4*t+2]=h,o[4*t+3]=m}if(!t.index&&(t.type===`ExtrudeGeometry`||/octagon|lip|heel/.test(s))){let e=new Map,t=[new r.Vector3,new r.Vector3,new r.Vector3],o=new r.Vector3,s=new r.Vector3,l=e=>(Math.round(e.x*500)*131072+Math.round(e.y*500))*131072+Math.round(e.z*500);for(let u=0;u<i;u+=3){t.forEach((e,t)=>e.fromBufferAttribute(n,u+t).multiplyScalar(1/c));let i=new r.Vector3().crossVectors(o.subVectors(t[1],t[0]),s.subVectors(t[2],t[0])),d=i.length();if(d<1e-6)continue;i.normalize();let f=t.map(l);for(let n=0;n<3;n++){let r=(n+1)%3,o=(n+2)%3,s=Math.min(f[r],f[o]),c=Math.max(f[r],f[o]),l=e.get(s);l||e.set(s,l=new Map);let p=l.get(c);if(p&&i.dot(p.normal)>.944)continue;let m=d/t[r].distanceTo(t[o]);if(p)for(let e of[p,{i:u,j:n,h:m}])for(let t=0;t<3;t++)a[(e.i+t)*3+e.j]=t===e.j?e.h:0;else l.set(c,{normal:i,i:u,j:n,h:m})}}}t.setAttribute(`rimDistance`,new r.BufferAttribute(a,3)),t.setAttribute(`trimData`,new r.BufferAttribute(o,4))}function E(e,t,n=0,i=0,a=0,o=0){let s=new r.Group;return s.name=t,s.position.set(n*l,i*l,a*l),s.rotation.set(0,o,0,`YXZ`),e&&e.add(s),s}function D(e,t,n,i,a,o,s){let c=new r.Mesh(i.scale(l,l,l),n);return c.name=e.name+`_`+t,c.position.set(a*l,o*l,s*l),c.castShadow=c.receiveShadow=!0,e.add(c),c}function O(e,n,r,i,a,o,c,u,d,f=1){return D(e,n,r,new t(c,u,d,f>(l===s?5:4)?2:1,f),i,a,o)}function k(e,t,n,i,a,s,c,l,u=`x`,d=20){let f=new r.CylinderGeometry(c,c,l,d);return u===`x`&&f.rotateZ(o),u===`z`&&f.rotateX(o),D(e,t,n,f,i,a,s)}function A(e,t,n,i,a,s=`z`,c=0,l=4*o){let u=new r.LatheGeometry(i.map(([e,t])=>new r.Vector2(e,t)),a,c,l);return a===8&&(u=u.rotateY(o/4).toNonIndexed(),u.computeVertexNormals()),s===`z`&&u.rotateX(o),s===`x`&&u.rotateZ(-o),D(e,t,n,u,0,0,0)}function j(e,t,n,r,i,a){let o=A(e,t,m,[[0,-2],[a-1,-2],[a,-1],[a,1],[a-1,2.4],[a-2,2.8],[0,2.8]],20,`x`);o.position.set(n*l,r*l,i*l),n<0&&(o.rotation.y=Math.PI)}function M(e){return new r.Shape(e.map(([e,t])=>new r.Vector2(e,t)))}function N(e,t,n){let r=e/2,i=t/2;return M([[-r+n,-i],[r-n,-i],[r,n-i],[r,i-n],[r-n,i],[n-r,i],[-r,i-n],[-r,n-i]])}function P(e,t,n,i,a,c,u,d,f,p=`x`){let m=d-2*f,h=new r.ExtrudeGeometry(Array.isArray(u)?M(u):u,{depth:m,bevelThickness:f,bevelSize:f,bevelEnabled:f>0,bevelSegments:2,curveSegments:l===s?6:8});return h.translate(0,0,-m/2),p===`x`&&h.rotateY(-o),p===`y`&&h.rotateX(o),D(e,t,n,h,i,a,c)}function F(e,t,n,i,a){let o=[],s=[],c=[],l=new r.Vector3(0,1,0),u=new r.Vector3,d=new r.Quaternion,f=i.attributes.position,p=i.attributes.normal;for(let[e,t,n,r,m,h,g=1]of a){d.setFromUnitVectors(l,u.set(r,m,h).normalize());let a=o.length/3;for(let r=0;r<f.count;r++)u.fromBufferAttribute(f,r).applyQuaternion(d).multiplyScalar(g),o.push(u.x+e,u.y+t,u.z+n),u.fromBufferAttribute(p,r).applyQuaternion(d),s.push(u.x,u.y,u.z);if(i.index)for(let e of i.index.array)c.push(a+e)}let m=new r.BufferGeometry;return m.setAttribute(`position`,new r.Float32BufferAttribute(o,3)),m.setAttribute(`normal`,new r.Float32BufferAttribute(s,3)),c.length&&m.setIndex(c),D(e,t,n,m,0,0,0)}let ee=(e,t)=>new r.LatheGeometry(e.map(([e,t])=>new r.Vector2(e,t)),t),I=ee([[.98,-.38],[1,.04],[.84,.18],[.72,.05],[.61,.22],[.31,.22],[.23,.04],[0,.04]],10),L=(e,t,n=p)=>F(e,`fasteners`,n,I,t),R=[-1,1],z=E(null,`PulseTurret`),B=[];function V(e,t,n,r,i,a){A(e,t+r,n,i,a,`y`).rotation.z=-r*o}for(let e of[1,-1])for(let t of[-1,1]){let n=(e>0?`F`:`B`)+(t<0?`L`:`R`),i=Math.atan2(t,e),a=E(z,`mount_`+n,48*t,65,48*e,i);P(a,`socket`,p,0,0,3,N(44,44,10),17,3,`z`),O(a,`yoke`,m,0,4,17,30,31,26,5);let o=E(z,`leg_`+n,67*t,70,67*e,i),s=E(o,`knee_`+n,0,-40,20.5);O(o,`upperLink`,p,0,-20,10.25,28,46,24,4).rotation.x=-.474,P(o,`shinGuard`,f,0,0,0,[[16,8],[20,12],[25,12],[32,5],[42,-22],[42,-30],[37,-26],[31,-26],[26,-31],[16,-6]],36,3);let c=new r.Shape;c.moveTo(-17,14),c.lineTo(-14,23),c.lineTo(-7,27),c.lineTo(4,27),c.quadraticCurveTo(28,27,36,6),c.lineTo(38,1),c.lineTo(38,-3),c.lineTo(29,-3),c.quadraticCurveTo(19,17,5,17),c.lineTo(-8,17),c.closePath(),P(o,`hipCowl`,d,0,0,0,c,28,2.6);for(let e of[-1,1])k(o,`cowlPin`+e,m,e*8.5,2,40.1,1.35,2.4,`y`,8).rotation.x=1.16,V(o,`hipDisc`,p,e,[[0,10],[14,10],[16,12],[16,18],[14,20],[10,20],[9,18],[0,18]],24),V(o,`hubCap`,_,e,[[0,17],[9,17],[9,20],[7,22],[0,22]],20),V(s,`kneeDisc`,m,e,[[0,9],[10,9],[10,17],[8,19],[0,19]],20),V(s,`axleBolt`,_,e,[[0,18],[7,18],[7,20],[6,21],[0,21]],12);O(s,`ankle`,p,0,-5,4,26,24,23,4).rotation.x=-.58;let l=E(s,`foot_`+n,0,-30,13.2);P(l,`sole`,p,0,6,0,N(50,56,4),12,2,`y`),P(l,`footArmour`,d,0,0,0,[[-21,13],[-16,22],[-11,25],[13,25],[20,21],[24,13]],42,3),O(l,`toeSeat`,m,0,13,26,35,14,7,2).rotation.x=-.54,O(l,`toePlate`,f,0,13,28,31,11,7,2).rotation.x=-.54,F(o,`pistons`,m,ee([[0,10],[3.3,10],[3.3,17],[3,18],[2.25,18],[2.25,30],[3.3,30],[3.3,39],[0,39]],14),R.map(e=>[e*13.8,0,0,0,-40,20.5])),L(o,R.flatMap(e=>[[e*8.5,2.4,40.9,0,.38,1,1.92],[e*9,29.52,0,0,1,0,1.14]])),L(l,R.flatMap(e=>[[e*21,16,16,e,0,0,1.26],[e*21,16,-14,e,0,0,1.26],[e*15.3,25.55,18,0,1,.57,1.15]])),B.push([o,s,l])}l=c;let H=-.81,U=1.07,W=(e,t)=>s*(70-40*Math.cos(e)-20.5*Math.sin(e)-30*Math.cos(t)-13.2*Math.sin(t)),G=W(H,U),K=E(z,`skirt`);K.position.y=G,K.scale.set(.74,(92-G/c)/86,.74);function q(e,t,n,r,i,a,o,s=0){let l=P(K,e,t,0,i+a/2,0,N(2*n,2*n,r),a,o,`y`).geometry,u=l.attributes.position;for(let e=0;e<u.count;e++){let t=1-s*(u.getY(e)/c+a/2)/n;u.setX(e,t*u.getX(e)),u.setZ(e,t*u.getZ(e))}l.computeVertexNormals()}q(`footSlab`,p,102,45,0,15,2),q(`deckGasket`,g,95,41,14,5,1),q(`casting`,d,94,38,18,68,3,.285);function te(e){let t=e.attributes.position,n=[],i=32*c;function a(e){n.push(e.x,e.y,e.z-.35*Math.max(0,e.y-i))}for(let e=0;e<t.count;e+=3){let n=[0,1,2].map(n=>new r.Vector3().fromBufferAttribute(t,e+n));if(n.every(e=>e.y>=i)||n.every(e=>e.y<=i))n.forEach(a);else for(let e of[-1,1]){let t=[];for(let r=0;r<3;r++){let a=n[r],o=n[(r+1)%3];e*(a.y-i)>=0&&t.push(a),(a.y-i)*(o.y-i)<0&&t.push(a.clone().lerp(o,(i-a.y)/(o.y-a.y)))}for(let e=2;e<t.length;e++)[t[0],t[e-1],t[e]].forEach(a)}}e.clearGroups(),e.deleteAttribute(`uv`),e.deleteAttribute(`normal`),e.setAttribute(`position`,new r.Float32BufferAttribute(n,3)),e.computeVertexNormals()}for(let e=0;e<4;e++){let n=E(K,`bay_`+e,0,0,0,e*o);n.scale.x=.72;let r=(e,t,r,i,a)=>te(P(n,e,t,0,0,i-3.5,r,7,a,`z`).geometry),i=[[-53,17],[-53,34],[-36,72],[36,72],[53,34],[53,17]],a=[[-38,37],[-26,61],[26,61],[38,37],[27.8,37],[19.4,53.8],[-19.4,53.8],[-27.8,37]];r(`seal`,p,i,97.8,2.6);let s=[[-40,35],[-27,63],[27,63],[40,35],[26.8,35],[18.4,51.8],[-18.4,51.8],[-26.8,35]],c=M([...i,[41,17],[35,26],[-35,26],[-41,17]]);c.holes.push(M(s)),r(`armour`,f,c,100,1),r(`footRecess`,h,[[-40,16],[-34,25],[34,25],[40,16]],98.2,.6),r(`kickPlate`,f,[[-36,16],[-32,22],[32,22],[36,16]],99,.4),r(`channel`,h,s,98.1,0),r(`runningLight`,b,a,98.8,0);for(let e of[-1,1])k(n,`captivePin`+e,m,42*e,44,96,1.1,2,`z`,12).rotation.x=-.34;P(n,`ventWell`,h,0,20.45,99.55,[[-31,-3.6],[31,-3.6],[27,3.6],[-27,3.6]],1.3,.46,`z`),F(n,`ventFins`,m,new t(3,6.6,1.8,1,.46),[-24,-16,-8,0,8,16,24].map(e=>[e,20.5,100.45,-.14,1,0])),L(n,R.map(e=>[e*31,86,69,0,1,0,1.72]));let l=E(K,`buttress_`+e,0,0,0,(e+.5)*o);P(l,`foot`,d,0,25,92,[[-39,-15],[-39,4],[-28,17],[28,17],[39,4],[39,-15]],18,2,`y`);for(let t of[-1,1]){let n=E(l,`edge_`+e+`_`+t,0,0,0,t*o/2);te(P(n,`shoulder`,d,0,0,90,[[41,17],[58,17],[58,34],[42,78],[27,78],[41,34]].map(([e,n])=>[-t*e,n]),20,2,`z`).geometry),L(n,[[-t*48,25,100,0,0,1,1.65]]);let r=E(n,`seat_`+e+`_`+t,-t*47.7,41,97.5);r.rotation.x=-.34,P(r,`bezel`,h,0,0,0,[[-8,-5],[8,-5],[6,5],[-6,5]],4,.7,`z`),O(r,`marker`,v,0,0,2,10.5,5,3,1.2),P(r,`warning`,y,t*8,0,0,[[-5.2,13],[5.2,13],[0,23]],2,.3,`z`),P(r,`warningInset`,d,t*8,0,1.1,[[-2.5,15],[2.5,15],[0,20]],1,0,`z`)}}for(let e of[0,1,3]){let t=E(z,`race_`+e,0,0,0,e*o);O(t,`swivelRecess`,h,0,124,49,32,11.5,4,2),O(t,`swivelStrip`,S,0,124,51,26,8.25,2.4,1.1)}A(z,`baseRim`,g,[[0,90],[49,90],[52,92],[52,95],[50,97],[0,97]],40,`y`);let J=A(z,`bearing`,m,[[0,95],[48,95],[50,97],[50,99],[50,153],[0,153]],40,`y`).geometry.attributes.normal;for(let e=4;e<J.count;e+=6)J.setXYZ(e,J.getX(e-1),0,J.getZ(e-1));F(z,`bearingRivets`,m,I,Array.from({length:16},(e,t)=>{let n=(t+.5)*Math.PI/8,r=Math.sin(n),i=Math.cos(n);return[49.94*r,145,49.94*i,r,0,i,1.38]})),A(z,`bearingCap`,g,[[0,153],[50,153],[50,154],[48,157],[43,157],[43,160],[46,160],[47,162],[47,163],[47,168],[47,169],[45,171],[0,171]],40,`y`),k(z,`kingpin`,m,0,172,0,36,10,`y`,36);let Y=E(z,`head`,0,175,0),X=E(Y,`receiver`,0,36,0);P(X,`keel`,p,0,0,0,[[-96,-20],[-80,-34],[24,-34],[37,-29],[46,-12],[28,8],[-82,10]],83,3),O(X,`crossbeam`,p,0,1,-29,116,54,94,10),P(X,`rearShell`,f,0,-1,-77,N(148,52,19),46,5,`y`),O(X,`rearNotch`,h,0,-22,-98,49,26,26,4),O(X,`rearCatch`,m,0,-32,-97,44,11,22,2);let Z=new r.Shape;Z.moveTo(59,-21),Z.quadraticCurveTo(61,-8,59,1),Z.lineTo(46,1),Z.bezierCurveTo(35,26,30,35,8,36),Z.quadraticCurveTo(-31,39,-50,44),Z.lineTo(-58,23),Z.quadraticCurveTo(-39,19,1,18),Z.bezierCurveTo(18,18,20,3,27,-11),Z.lineTo(44,-11),Z.lineTo(45,-22),Z.closePath();for(let e of[-1,1]){let t=E(X,`cheek_`+e,0,0,0);P(t,`cradle`,p,e*60,0,0,[[-61,14],[-38,16],[-21,16],[12,26],[31,8],[54,-7],[53,-25],[4,-25],[-49,-17]],19,3);let n=P(t,`arm`,d,e*60.5,0,0,Z,22,3.5);n.rotation.y=e*.095,L(n,[[e*11,-16,54,e,0,0,1.48],[e*11,-4,49,e,0,0,1.05],[e*11,31,11,e,0,0,1.1],[e*11,35,-31,e,0,0,1.1],[e*11,28,-47,e,0,0,1.22]]),P(t,`flank`,f,e*67,0,0,[[14,-26],[6,-7],[-42,-5],[-55,14],[-62,19],[-79,19],[-84,14],[-84,-17],[-78,-20],[-42,-22],[-34,-30],[-2,-31]],26,3);let r=N(36,11,2.2);r.holes.push(N(29,7.3,1.6)),P(t,`lampBezel`,h,e*71.55,7,-21,r,2.55,.52),O(t,`lampSeat`,h,e*69.5,7,-21,5,9,34,2),O(t,`lamp`,b,e*72,7,-21,3,5.5,27,1.4),P(t,`bridgeCap`,d,e*36,0,0,[[-101,20],[-101,44],[-89,57],[-55,57],[-41,46],[-41,24]],21,3),L(t,[[e*46.5,48,-91,e,0,0,1.12],[e*46.5,47,-56,e,0,0,1.12],[e*36,53.27,-45.5,0,1,1,1.24],[e*80,-12,4,e,0,0,1.2],[e*80,12,-73,e,0,0,1.18]]),P(t,`trunnionSeat`,h,e*47,31,-74,N(32,26,5),6,1.6),j(t,`trunnion`,e*50,31,-74,9),k(t,`bolt`,p,e*52,31,-74,5,3,`x`,8)}P(X,`bridge`,h,0,0,0,[[-99,21],[-99,42],[-88,51],[-55,51],[-42,40],[-42,21]],56,2);let ne=N(51,38,3);for(let e of[-12,0,12]){let t=N(40,7,2).getPoints();for(let n of t)n.y+=e;ne.holes.push(new r.Path(t))}P(X,`topVents`,m,0,54,-71,ne,4,1,`y`),F(X,`ventSlats`,_,new t(43,1.95,3.7,1,.88),[-18,-6,6,18].map(e=>[0,55.55,e-71,0,1,0])),P(X,`grille`,h,0,33,-104,N(46,39,4),12,1.8,`z`);for(let e=0;e<4;e++)O(X,`louvre`+e,m,0,19+9*e,-110,40,4.4,5,1.2).rotation.x=.32;for(let e of[-1,1]){let t=E(Y,`gun_`+e,e*29,36,0);P(t,`breech`,f,0,0,0,[[-41,-19],[27,-19],[35,6],[30,25],[18,37],[-28,40],[-41,31]],43,5),O(t,`sight`,f,0,43,-6,25,6,43,3);let n=N(18.5,37,2);n.holes.push(N(12.5,33,1.5)),P(t,`sightCurb`,f,0,45.95,-6,n,2.35,.61,`y`),O(t,`chargeStrip`,C,0,47.25,-6,10,5,31,1.2),k(t,`shaft`,p,0,0,83,17.5,114,`z`,32),A(t,`recoilCollar`,m,[[17,30],[22,30],[23,33],[23,34],[23,40],[23,41],[20,44],[19,44],[19,45],[19,50],[19,51],[21,53],[21,54],[21,57],[19,60],[17,60]],32),A(t,`recoilSeal`,h,[[18.8,45],[19.65,45.5],[19.65,48.7],[18.8,49]],32),k(t,`heatSink`,h,0,0,88,21.6,53,`z`,32);let i=5*o/8;D(t,`sleeve`,f,new r.CylinderGeometry(23.5,23.5,53,22,1,!0,Math.PI+i,4*o-2*i).rotateX(o),0,0,88.5),A(t,`sleeveBase`,f,[[17,59],[20,59],[23.5,62]],32),A(t,`sleeveTip`,f,[[23.5,115],[20,118],[17,118]],32),A(t,`ventSlots`,f,[[23.5,62],[23.5,71],[21,72],[21,77],[23.5,78],[23.5,84],[21,85],[21,90],[23.5,91],[23.5,97],[21,98],[21,103],[23.5,104],[23.5,115]],10,`z`,Math.PI-i,2*i),A(t,`muzzleCollar`,m,[[17,125],[19,126],[19,132],[21,133],[21,134],[21,137],[21,138],[17,138]],24),A(t,`sleeveFerrule`,m,[[17.1,117],[18.2,118],[18.2,120],[17.1,121]],32),L(t,[[e*17,17,168,e,1,0,1.37],[e*17,17,146,e,1,0,1.04],[e*23.42,0,68,e,0,0,1.04],[e*23.42,0,111,e,0,0,1.04],[e*14.8,24.5,35.28,0,.26,1,1.17]]);let a=new r.CylinderGeometry(26,26,30,8,1,!0,o/4).rotateX(o).toNonIndexed();a.computeVertexNormals(),D(t,`octagon`,m,a,0,0,157),A(t,`heel`,m,[[19,136],[22,136],[26,142]],8),A(t,`lip`,m,[[26,172],[22,178],[17.5,178],[16,176],[16,169],[10,167],[10,164],[0,164]],8),k(t,`bore`,h,0,0,167,10,6,`z`,24);for(let n=0;n<4;n++){let r=N(18,28,2);r.holes.push(N(14,22,2)),P(t,`muzzleInset`+n,h,0,0,157,r,1.6,.45,`y`).geometry.translate(0,24.5*l,0).rotateZ(n*o),(n===0||n===(e>0?3:1))&&P(t,`muzzlePlate`+n,m,0,0,157,N(11.8,19.8,1.35),.86,.28,`y`).geometry.translate(0,24.23*l,0).rotateZ(n*o)}}let re=new Map;z.traverse(e=>{if(!e.isMesh)return;let t=e.name.replace(/^(mount|leg|knee|foot)_[FB][LR]_/,`$1_`).replace(/^(race|bay|buttress|edge|seat)_[0-3]_/,`$1_`);re.has(t)?e.geometry=re.get(t):(T(e),t!==e.name&&re.set(t,e.geometry))});let ie=z.children.map(e=>[e,e.position.y]);z.setDeployment=e=>{e=r.MathUtils.clamp(e,0,1);let t=H*e,n=U*e;for(let[e,r,i]of B)e.rotation.x=t,r.rotation.x=n-t,i.rotation.x=-n;let i=W(t,n);for(let[e,t]of ie)e.position.y=t-i};let ae=Y.getObjectByName(`gun_-1`),oe=Y.getObjectByName(`gun_1`),se=ae.position.z,ce=oe.position.z,le=16*c,ue=.04,Q=.16;z.setRecoil=(e=0,t=0)=>{ae.position.z=se-le*r.MathUtils.clamp(e,0,1),oe.position.z=ce-le*r.MathUtils.clamp(t,0,1)},z.recoilCurve=e=>{if(!(e>0&&e<Q))return 0;if(e<=ue)return 1-(1-e/ue)**2;let t=(e-ue)/.12;return .5+.5*Math.cos(Math.PI*t)};let $=[Q,Q],de=0;return z.fire=()=>{$[de]=0,de=1-de},z.update=e=>{(!Number.isFinite(e)||e<0)&&(e=0),$[0]=Math.min(Q,$[0]+e),$[1]=Math.min(Q,$[1]+e),z.setRecoil(z.recoilCurve($[0]),z.recoilCurve($[1]))},z.setDeployment(+!!n.rooted),z}var y=[`red`,`orange`,`yellow`,`green`,`cyan`,`blue`,`purple`],b=(e,t=0,n=1,r=0)=>({hue:e,turn:t,chroma:n,light:r}),x={temperature:0,tint:0,saturation:1,contrast:1,pivot:.6,lift:0,width:32,bands:{red:b(25),orange:b(65),yellow:b(100),green:b(140),cyan:b(195),blue:b(255),purple:b(310)}},S={temperature:-.2,tint:.09,saturation:1,contrast:1,pivot:.6,lift:0,width:32,bands:{red:b(25),orange:b(65,3,.84,-.017),yellow:b(100,0,1,.023),green:b(140,16,.75,-.073),cyan:b(195,0,1,.012),blue:b(255),purple:b(310)}},C={...S,bands:{...S.bands,green:{...S.bands.green,turn:0,chroma:1}}},w={sun:[.72,1.26,.57],sunColor:0xffefc6,sunIntensity:2.8,skyColor:0xb8c8ff,groundColor:0xf0bc9d,fillIntensity:1.42},T={sun:[.72,1.8,.57],sunColor:0xfff4e0,sunIntensity:2.75,skyColor:0xb8c8ff,groundColor:0xf0bc9d,fillIntensity:1.12},E={sun:[.72,1.8,.57],sunColor:0xffe3c6,sunIntensity:3.25,skyColor:0xa6beff,groundColor:0xf0bc9d,fillIntensity:1.12},D={cloudShade:0,cloudCover:.3,cloudSize:14,cloudSoftness:.1,cloudDrift:[.3,.12],lowHaze:0,lowHazeHeight:1.4,farHaze:1,grounding:0,groundVariation:0,bounce:0},O={cloudShade:.16,cloudCover:.3,cloudSize:10.5,cloudSoftness:.1,cloudDrift:[1.2,.48],lowHaze:.08,lowHazeHeight:1.7,farHaze:1.39,grounding:1.1,groundVariation:.94,bounce:1},k=[`light`,`clouds`,`grounding`,`haze`,`variation`,`bounce`];function A(e,t=null){if(e===`before`||e===`grade`||e===`light`)return{grade:e===`grade`?S:x,daylight:e===`light`?T:w,weather:D};if(e===`d388`)return{grade:S,daylight:T,weather:D};let n=new Set(t===null?k:t.split(`,`).map(e=>e.trim())),r=O,i=D;return{grade:S,daylight:n.has(`light`)?E:T,weather:{...r,cloudShade:n.has(`clouds`)?r.cloudShade:0,lowHaze:n.has(`haze`)?r.lowHaze:0,farHaze:n.has(`haze`)?r.farHaze:i.farHaze,grounding:n.has(`grounding`)?r.grounding:0,groundVariation:n.has(`variation`)?r.groundVariation:0,bounce:n.has(`bounce`)?r.bounce:0}}}var j=[.2126,.7152,.0722];function M(e,t){let n=[Math.exp(.5*e+.25*t),Math.exp(-.5*t),Math.exp(-.5*e+.25*t)],r=n[0]*j[0]+n[1]*j[1]+n[2]*j[2];return[n[0]/r,n[1]/r,n[2]/r]}function N(e){let t=Math.PI/180;return{balance:M(e.temperature,e.tint),tone:[e.saturation,e.contrast,e.pivot,e.lift],width:e.width*t,bands:y.map(n=>{let r=e.bands[n];return[r.hue*t,r.turn*t,r.chroma,r.light]})}}var P=`
+  uniform highp vec3 gradeBalance;
+  uniform highp vec4 gradeTone; // saturation, contrast, pivot, lift
+  uniform highp float gradeWidth;
+  uniform highp vec4 gradeBands[${y.length}]; // hue, turn, chroma, light
+  highp vec3 gradeToLinear(highp vec3 c) {
+    return mix(c / 12.92, pow((c + .055) / 1.055, vec3(2.4)), step(vec3(.04045), c));
+  }
+  highp vec3 gradeToDisplay(highp vec3 c) {
+    c = clamp(c, 0., 1.);
+    return mix(c * 12.92, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(vec3(.0031308), c));
+  }
+  highp vec3 lookGrade(highp vec3 display) {
+    highp vec3 lin = max(gradeToLinear(display) * gradeBalance, 0.);
+    highp vec3 lms = pow(mat3(.4122214708, .2119034982, .0883024619, .5363325363, .6806995451, .2817188376,
+      .0514459929, .1073969566, .6299787005) * lin, vec3(1. / 3.));
+    highp vec3 lab = mat3(.2104542553, 1.9779984951, .0259040371, .793617785, -2.428592205, .7827717662,
+      -.0040720468, .4505937099, -.808675766) * lms;
+    highp float C = length(lab.yz), h = atan(lab.z, lab.y);
+    highp float sum = 0., turn = 0., chroma = 0., light = 0.;
+    for (int i = 0; i < ${y.length}; i++) {
+      highp vec4 b = gradeBands[i];
+      highp float d = mod(h - b.x + 3.14159265, 6.28318531) - 3.14159265;
+      highp float w = exp(-d * d / (gradeWidth * gradeWidth));
+      sum += w; turn += w * b.y; chroma += w * b.z; light += w * b.w;
+    }
+    highp float k = smoothstep(.015, .06, C) * (1. - smoothstep(.115, .165, C) * (1. - smoothstep(.62, .95, abs(h - .96))));
+    h += turn / sum * k;
+    C *= (1. + (chroma / sum - 1.) * k) * gradeTone.x;
+    highp float L = lab.x + light / sum * k;
+    L = gradeTone.z + (L - gradeTone.z) * gradeTone.y;
+    L += gradeTone.w * (1. - L);
+    highp vec3 back = mat3(1., 1., 1., .3963377774, -.1055613458, -.0894841775,
+      .2158037573, -.0638541728, -1.291485548) * vec3(L, C * cos(h), C * sin(h));
+    back = back * back * back;
+    return gradeToDisplay(mat3(4.0767416621, -1.2684380046, -.0041960863, -3.3077115913, 2.6097574011, -.7034186147,
+      .2309699292, -.3413193965, 1.707614701) * back);
+  }
+`,F={matrix:[.792,.077,-.011,0,1.001,0,.017,-.054,.883],lift:[.027,.03,.035]},ee=e=>Math.min(1,Math.max(0,e));function I([e,t,n],{matrix:r,lift:i}=F){return[0,1,2].map(a=>ee(r[3*a]*e+r[3*a+1]*t+r[3*a+2]*n+i[a]))}var L=(e=typeof document<`u`&&!!document.documentElement?.hasAttribute(`data-true-paint`),t=typeof location>`u`?``:location.search)=>e&&new URLSearchParams(t).get(`truepaint`)!==`0`,{matrix:R,lift:z}=F,B=e=>e.toFixed(4),V=`diffuseColor.rgb = clamp( mat3( ${[0,3,6,1,4,7,2,5,8].map(e=>B(R[e])).join(`, `)} ) * diffuseColor.rgb + vec3( ${z.map(B).join(`, `)} ), 0., 1. );`,H=new WeakSet;function U(e){let t=e;if(!L()||H.has(e)||e.transparent||!t.emissive||t.emissiveIntensity*Math.max(t.emissive.r,t.emissive.g,t.emissive.b)>.12)return e;H.add(e);let n=e.onBeforeCompile,r=e.customProgramCacheKey;return e.onBeforeCompile=function(t,r){n.call(e,t,r),t.fragmentShader=t.fragmentShader.replace(`#include <color_fragment>`,`#include <color_fragment>\n${V}`)},e.customProgramCacheKey=()=>r.call(e)+`/true`,e}function W(e){return L()&&e.traverse(e=>{if(e instanceof t)for(let t of[e.material].flat())U(t)}),e}var G=e=>L()?I(e):e,K;function q(){let{recoilCurve:i}=K??=v(e,r,{}),a=Object.assign(K.clone(!0),{recoilCurve:i}),o=new Map,s=new Map,c=(e,t,n)=>{let r=e.get(t);return r||e.set(t,r=n()),r};return a.traverse(e=>{if(!(e instanceof t))return;let{geometry:r,material:i}=e;e.geometry=c(o,r,()=>new n().copy(r)),e.material=c(s,i,()=>{let e=i.clone();return e.onBeforeCompile=i.onBeforeCompile,e.customProgramCacheKey=i.customProgramCacheKey,l()&&_(e),U(e)})}),a}export{l as _,S as a,P as c,w as d,N as f,u as g,d as h,G as i,C as l,v as m,W as n,y as o,A as p,U as r,D as s,q as t,x as u,_ as v,c as y};
