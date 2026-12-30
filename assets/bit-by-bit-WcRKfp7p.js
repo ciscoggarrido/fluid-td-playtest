@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+var e=1e6;function t(e){for(;;){let t=e.next();if(t.done)return t.value}}function n(e,t){for(;t>0;){let n=e.next();if(n.done)return n.value;t-=n.value}}export{t as n,n as r,e as t};

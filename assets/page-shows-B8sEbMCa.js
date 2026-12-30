@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+var e=new Map;function t(t,n,r){let i=e.get(t)??new Set;e.set(t,i),i.has(n)!==r&&(r?i.add(n):i.delete(n),document.documentElement.dataset.shows=[...e].filter(([,e])=>e.size).map(([e])=>e).join(` `))}var n=e=>r(`card`,e,e=>e.dataset.anchor!==`offscreen`&&e.dataset.targeting!==`true`,[`data-anchor`,`data-targeting`]);function r(e,n,r=()=>!0,i=[]){let a=()=>t(e,n,!n.hidden&&r(n));new MutationObserver(a).observe(n,{attributes:!0,attributeFilter:[`hidden`,...i]}),a()}export{t as n,r,n as t};

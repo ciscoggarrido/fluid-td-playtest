@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+var{max:e,abs:t,sqrt:n}=Math;function r(e){let t=new e.constructor(2*e.length);return t.set(e),t}function i(r,i){let a=e(t(r),t(i));return a?(r/=a,i/=a,n(r*r+i*i)*a):0}function a(r,i,a){let o=e(t(r),t(i),t(a));if(!o)return 0;r/=o,i/=o,a/=o;let s=r*r,c=i*i,l=s+c;return n(l+(a*a-(l-s-c)))*o}export{a as n,r,i as t};
