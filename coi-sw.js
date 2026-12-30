@@ -14,6 +14,8 @@ self.addEventListener('activate', event => event.waitUntil(self.clients.claim())
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (!NEED.includes(request.destination) || new URL(request.url).origin !== self.location.origin) return;
+  // Static imports have destination 'worker' too. They use CORS and start no new client, so keep the browser's script cache.
+  if (request.destination === 'worker' && request.mode === 'cors' && event.resultingClientId === '') return;
   if (request.cache === 'only-if-cached' && request.mode !== 'same-origin') return;
   event.respondWith(fetch(request).then(response => {
     if (response.status === 0 || response.type === 'opaque' || response.type === 'opaqueredirect') return response;
