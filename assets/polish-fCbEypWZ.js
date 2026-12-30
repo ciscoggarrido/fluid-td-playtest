@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{f as e}from"./big-small-Bpqolwmc.js";var t=e&&(typeof location>`u`||new URLSearchParams(location.search).get(`polish`)!==`0`),n=t&&(typeof location>`u`||new URLSearchParams(location.search).get(`edge`)!==`0`),r=t&&(typeof location>`u`||new URLSearchParams(location.search).get(`plants`)!==`old`),i=t&&(typeof location>`u`||new URLSearchParams(location.search).get(`trees`)!==`old`),a=typeof location>`u`||new URLSearchParams(location.search).get(`wither`)!==`0`,o=[1,1.2,.58];export{a,r as i,i as n,t as o,n as r,o as t};
