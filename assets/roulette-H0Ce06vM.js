@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{t as e}from"./progress-pace-QDFGrBAN.js";var t=`coda-hub`;function n(n=typeof location==`object`?location.search:``){let r=new URLSearchParams(n).get(`hub`),i=null;try{r!==null&&sessionStorage.setItem(t,r),i=sessionStorage.getItem(t)}catch{}return e&&(r??i)!==`old`}var r=`coda-roulette`;function i(e=typeof location==`object`?location.search:``){let t=new URLSearchParams(e).get(`roulette`),n=null;try{t!==null&&sessionStorage.setItem(r,t),n=sessionStorage.getItem(r)}catch{}return(t??n)===`1`}var a=i()||!n();export{n,a as t};
